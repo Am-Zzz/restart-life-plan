@@ -377,6 +377,9 @@
   .ecard.rand{border-color:#EFD9A8;background:#FAEEDA;color:#854F0B}
   .ecard.rand:hover{background:#F5E3BC}
   .ecard .tag{font-size:9px;opacity:.72;border-left:1px solid currentColor;padding-left:5px}
+  .ecard .qty{font-size:9.5px;font-weight:700;border-radius:5px;padding:0 4px;background:#fff;color:#2A6650;border:1px solid #BFD6AE;flex:none}
+  .ecard.rand .qty{color:#8B6B2A;border-color:#EFD9A8}
+  .ecard .qty.full{background:#F6E7E2;color:#A63D2B;border-color:#E4BDB3}
   .ecard .x{font-size:11px;opacity:.6;margin-left:1px}
   .ecard .x:hover{opacity:1;color:#B23B2E}
   .ecard .pen{font-size:11px;opacity:.55;margin-left:1px}
@@ -400,6 +403,8 @@
   .pending .prow{display:inline-flex;align-items:center;gap:5px;margin:0 5px 5px 0;border:1px solid #EFD9A8;background:#fff;border-radius:7px;padding:3px 6px;font-size:10.5px;color:#7A6427;cursor:pointer}
   .pending .prow:hover{background:#FAEEDA}
   .pending .pempty{font-size:10.5px;color:#A29980}
+  .pending .prow em{font-style:normal;font-size:9.5px;opacity:.75}
+  .pending .prow.done{opacity:.55;cursor:default}
   .dragover{outline:2px dashed #639922;outline-offset:-2px;background:#F4F8F0!important}
   .timeline{position:relative;padding-left:60px}
   .timeline:before{content:"";position:absolute;left:52px;top:8px;bottom:8px;border-left:1px solid #DDE0D8}
@@ -723,8 +728,16 @@
     <div class="fld" id="cdCatFld"><label>所属板块</label><div class="chips" id="cdCatChips"></div></div>
     <div class="fld" id="cdSlotFld"><label>默认时段</label><div class="chips" id="cdSlotChips"></div></div>
     <div class="fld"><label>默认时间</label><input id="cdTime" type="time"></div>
+    <div class="fld"><label>每周次数（留空＝不限次数）</label><input id="cdQty" type="number" min="0" max="99" placeholder="例如：5（一周排 5 天）"></div>
     <div class="fld"><label>归属线</label><div class="chips" id="cdLineChips"></div></div>
     <div class="mact"><button class="pill" id="cdCancel">取消</button><button class="pill primary" id="cdSave">保存</button></div>
+  </div>
+</div>
+<div class="mask" id="quotaMask" hidden>
+  <div class="modal" style="max-width:360px">
+    <h3>本周次数用完了</h3>
+    <p id="quotaMsg" style="font-size:12px;color:#6E6D67;line-height:1.7;margin:0 0 4px"></p>
+    <div class="mact"><button class="pill" id="quotaCancel">取消</button><button class="pill primary" id="quotaAdd">临时加 1 张并排入</button></div>
   </div>
 </div>
 <div class="mask" id="histMask" hidden>
@@ -1570,6 +1583,7 @@
     cardSlotPick=src?(src.slot||''):(pre.slot||'');
     cardLinePick=src?(src.line||'personal'):(pre.line||'personal');
     document.getElementById('cdTime').value=src?(src.time||''):(pre.time||'');
+    document.getElementById('cdQty').value=src?(src.qty||''):(pre.qty||'');
     document.getElementById('cdKindFld').hidden=!isW;
     document.getElementById('cdCatFld').hidden=isW;
     document.getElementById('cdSlotFld').hidden=isW;
@@ -1593,15 +1607,17 @@
     var name=document.getElementById('cdName').value.trim();
     if(!name){toast('名称不能为空');return;}
     var time=document.getElementById('cdTime').value||'';
+    var qty=parseInt(document.getElementById('cdQty').value,10);
+    if(!(qty>0))qty=0;
     var isW=cardCtx.type==='week',arr=isW?state.weekCards:state.dayCards;
-    var o={t:name,line:cardLinePick};
+    var o={t:name,line:cardLinePick,qty:qty};
     if(isW)o.k=cardKindPick;
     else{o.cat=cardCatPick;o.slot=cardSlotPick;o.time=time;}
     if(cardCtx.mode==='add'){
-      o.id=nid();arr.push(o);toast('已新建卡片：'+name);
+      o.id=nid();arr.push(o);toast('已新建卡片：'+name+(qty?('，每周 '+qty+' 次'):''));
     }else{
-      arr.forEach(function(c){if(c.id===cardCtx.id){c.t=o.t;c.line=o.line;if(isW)c.k=o.k;else{c.cat=o.cat;c.slot=o.slot;c.time=o.time;}}});
-      toast('已保存卡片：'+name);
+      arr.forEach(function(c){if(c.id===cardCtx.id){c.t=o.t;c.line=o.line;c.qty=o.qty;if(isW)c.k=o.k;else{c.cat=o.cat;c.slot=o.slot;c.time=o.time;}}});
+      toast('已保存卡片：'+name+(qty?('，每周 '+qty+' 次'):''));
     }
     save();document.getElementById('cardMask').hidden=true;cardCtx=null;renderCardLibs();
   }
@@ -1614,28 +1630,28 @@
     document.getElementById('dayLibCnt').textContent=state.dayCards.length+' 张';
     var wh='',fixed=state.weekCards.filter(function(c){return c.k==='fixed';}),rand=state.weekCards.filter(function(c){return c.k!=='fixed';});
     var pending=weeklyPending();
-    wh+='<div class="newrow"><button class="cardadd" data-wcardadd="fixed">＋ 新建周卡</button><span class="newhint">点这里填名字就建好；建完拖到月历某天，或点卡片排进当天</span></div>';
-    wh+='<div class="pending"><h6>本周待排 · 固定卡还没安排到这周的</h6>';
-    wh+=pending.length?pending.map(function(c){return '<span class="prow" data-placeweek="'+c.id+'" title="点一下排到选中日期">'+esc(c.t)+' ＋</span>';}).join(''):'<span class="pempty">本周固定卡都排好了</span>';
+    wh+='<div class="newrow"><button class="cardadd" data-wcardadd="fixed">＋ 新建周卡</button><span class="newhint">点这里填名字和每周次数；建完拖到月历某天，或点卡片排进当天</span></div>';
+    wh+='<div class="pending"><h6>本周待排 · 固定卡还差几次</h6>';
+    wh+=pending.length?pending.map(function(c){var q=cardQty(c),u=cardUsed(c.id,state.cal.cursor),left=q?Math.max(0,q-u):1;return '<span class="prow" data-placeweek="'+c.id+'" title="点一下排到选中日期">'+esc(c.t)+(q?' <em>'+u+'/'+q+'</em>':'')+' ＋</span>';}).join(''):'<span class="pempty">本周固定卡都排好了</span>';
     wh+='</div>';
     wh+='<div class="cardgrps">';
     [['fixed','每周固定'],['random','偶尔发生']].forEach(function(g){
       var list=g[0]==='fixed'?fixed:rand;
       wh+='<div class="cardgrp"><h6>'+g[1]+'</h6><div class="cardrow">';
-      wh+=list.map(function(c){return '<span class="ecard'+(c.k==='random'?' rand':'')+'" draggable="true" data-wcard="'+c.id+'" title="拖到日历格子，或点一下排到选中日期">'+esc(c.t)+'<button class="put" data-put="W:'+c.id+'" title="排入某天">排入 ›</button><span class="pen" data-wcardedit="'+c.id+'" title="编辑这张卡">✎</span><span class="x" data-wcarddel="'+c.id+'">×</span></span>';}).join('');
+      wh+=list.map(function(c){var q=cardQty(c),u=cardUsed(c.id,state.cal.cursor),badge=q?'<span class="qty'+(u>=q?' full':'')+'">'+u+'/'+q+'</span>':'';return '<span class="ecard'+(c.k==='random'?' rand':'')+'" draggable="true" data-wcard="'+c.id+'" title="'+esc(c.t)+(q?('　本周 '+u+'/'+q+' 次'):'')+'（拖到日历格子，或点一下排到选中日期）">'+esc(c.t)+badge+'<button class="put" data-put="W:'+c.id+'" title="排入某天">排入 ›</button><span class="pen" data-wcardedit="'+c.id+'" title="编辑这张卡">✎</span><span class="x" data-wcarddel="'+c.id+'">×</span></span>';}).join('');
       wh+='<button class="cardadd" data-wcardadd="'+g[0]+'">＋ 新建</button></div></div>';
     });
-    wh+='</div><p class="cardhint">把卡片拖到月历 / 周历的某天，或点卡片排到选中日期。排进去就是那天的主题，卡本身可反复用。点 × 删除卡片（不影响已排的）。</p>';
+    wh+='</div><p class="cardhint">填了「每周次数」的卡，角标显示本周已用/总额：排一天消耗一张，删掉那天自动退回，下周一自动补满；排满了会问你要不要临时加一张。留空则不限次数。点 × 删除卡片（不影响已排的）。</p>';
     document.getElementById('weekLibBody').innerHTML=wh;
 
     var dh='<div class="cardgrps">';
     DAY_CATS.forEach(function(cat){
       var list=state.dayCards.filter(function(c){return c.cat===cat;});
       dh+='<div class="cardgrp"><h6>'+cat+'</h6><div class="cardrow">';
-      dh+=list.map(function(c){return '<span class="ecard" draggable="true" data-dcard="'+c.id+'" title="拖到某一段，或点一下塞进当天">'+esc(c.t)+'<button class="put" data-put="D:'+c.id+'" title="排入某天某段">排入 ›</button><span class="pen" data-dcardedit="'+c.id+'" title="编辑这张卡">✎</span><span class="x" data-dcarddel="'+c.id+'">×</span></span>';}).join('');
+      dh+=list.map(function(c){var q=cardQty(c),u=cardUsed(c.id,state.cal.cursor),badge=q?'<span class="qty'+(u>=q?' full':'')+'">'+u+'/'+q+'</span>':'';return '<span class="ecard" draggable="true" data-dcard="'+c.id+'" title="'+esc(c.t)+(q?('　本周 '+u+'/'+q+' 次'):'')+'（拖到某一段，或点一下塞进当天）">'+esc(c.t)+badge+'<button class="put" data-put="D:'+c.id+'" title="排入某天某段">排入 ›</button><span class="pen" data-dcardedit="'+c.id+'" title="编辑这张卡">✎</span><span class="x" data-dcarddel="'+c.id+'">×</span></span>';}).join('');
       dh+='<button class="cardadd" data-dcardadd="'+cat+'">＋ 新建</button></div></div>';
     });
-    dh+='</div><p class="cardhint">把动作卡拖到当天某一段，或点卡片选段。塞进去就是那天的细节，卡本身可反复用。</p>';
+    dh+='</div><p class="cardhint">把动作卡拖到当天某一段，或点卡片选段。填了「每周次数」同样按周计数、排一天消耗一张；删掉那天自动退回，下周一自动补满。留空则不限次数。</p>';
     document.getElementById('dayLibBody').innerHTML=dh;
     renderSupplyLib();
   }
@@ -1723,29 +1739,57 @@
     openModal('add',null,branchOfLine(lk),{title:card.t,line:lk,layer:'cycle',freq:'',role:'theme',date:state.cal.cursor,time:'',slot:'',rtype:'once',scope:'day',cardId:card.id});
     toast('在弹窗里确认派送到哪天，保存后自动进日历当主题');
   }
+  /* ---- 卡片每周次数：按「本周这张卡排进了几天」自动算；删掉自动退回，跨周自动满额 ---- */
+  function cardQty(c){return c&&c.qty>0?c.qty:0;}
+  function cardUsed(cardId,date){
+    var wk=mondayOf(pds(date)),we=addDays(wk,6),from=ds(wk),to=ds(we),cnt=0;
+    (function w(n){if(n.id!=='root'&&n.cardId===cardId&&n.date&&n.date>=from&&n.date<=to)cnt++;n.children.forEach(w);})(state.root);
+    return cnt;
+  }
+  var quotaCtx=null;
+  function openQuotaModal(type,id,date,slot,q){
+    quotaCtx={type:type,id:id,date:date,slot:slot};
+    document.getElementById('quotaMsg').textContent='这张卡本周 '+q+' 次已经排满了。可以「临时加 1 张」，把这周改成 '+(q+1)+' 次再排进去。';
+    document.getElementById('quotaMask').hidden=false;
+  }
+  function closeQuota(){document.getElementById('quotaMask').hidden=true;quotaCtx=null;}
+  function quotaAddAndPlace(){
+    if(!quotaCtx)return;
+    var ctx=quotaCtx,arr=ctx.type==='week'?state.weekCards:state.dayCards,card=null;
+    arr.forEach(function(c){if(c.id===ctx.id)card=c;});
+    if(card){card.qty=(card.qty||0)+1;save();}
+    closeQuota();
+    if(ctx.type==='week')placeWeekCard(ctx.id,ctx.date,ctx.slot,true);
+    else placeDayCard(ctx.id,ctx.date,ctx.slot,true);
+    renderCardLibs();
+  }
   function weeklyPending(){
     var wk=mondayOf(pds(state.cal.cursor)),we=addDays(wk,6),from=ds(wk),to=ds(we);
     var placed={};(function w(n){if(n.id!=='root'&&n.cardId&&n.date>=from&&n.date<=to)placed[n.cardId]=1;n.children.forEach(w);})(state.root);
-    return state.weekCards.filter(function(c){return c.k==='fixed'&&!placed[c.id];});
+    return state.weekCards.filter(function(c){if(c.k!=='fixed')return false;var q=cardQty(c);return q?cardUsed(c.id,state.cal.cursor)<q:!placed[c.id];});
   }
-  function placeWeekCard(cardId,date,slot){
+  function placeWeekCard(cardId,date,slot,force){
     var card=null;state.weekCards.forEach(function(c){if(c.id===cardId)card=c;});
     if(!card)return;
+    var q=cardQty(card);
+    if(!force&&q&&cardUsed(cardId,date)>=q){openQuotaModal('week',cardId,date,slot,q);return;}
     var dup=false;(function w(n){if(n.id!=='root'&&n.cardId===cardId&&n.date===date)dup=true;n.children.forEach(w);})(state.root);
     if(dup){toast('这天已经排过这张卡了');return;}
     var parent=find(branchOfLine(card.line||'personal')).node;
     var n=node(card.t,'',[],{freq:'',layer:'cycle',line:card.line||'personal',date:date,time:'',slot:'',role:'theme',cardId:card.id});
     parent.collapsed=false;parent.children.push(n);
-    save();renderAll();toast('已排到 '+date.slice(5)+' · '+card.t);
+    save();renderAll();toast('已排到 '+date.slice(5)+' · '+card.t+(q?('（本周 '+cardUsed(cardId,date)+'/'+q+'）'):''));
   }
-  function placeDayCard(cardId,date,slot){
+  function placeDayCard(cardId,date,slot,force){
     var card=null;state.dayCards.forEach(function(c){if(c.id===cardId)card=c;});
     if(!card)return;
+    var q=cardQty(card);
+    if(!force&&q&&cardUsed(cardId,date)>=q){openQuotaModal('day',cardId,date,slot,q);return;}
     if(slot===undefined||slot===null)slot=card.slot||'';
     var parent=find(branchOfLine(card.line||'personal')).node;
     var n=node(card.t,'',[],{freq:'',layer:'daily',line:card.line||'personal',date:date,time:card.time||'',slot:slot,role:'detail',cardId:card.id});
     parent.collapsed=false;parent.children.push(n);
-    save();renderAll();toast('已塞进当天 · '+card.t);
+    save();renderAll();toast('已塞进当天 · '+card.t+(q?('（本周 '+cardUsed(cardId,date)+'/'+q+'）'):''));
   }
   /* ---- 每周规划：决策项按类落进 7 天，同 planK+date 只有一条，重复填=覆盖 ---- */
   var planOn=false,planCat='meal-b',planCtx=null;
@@ -2738,6 +2782,9 @@
   document.getElementById('mSave').onclick=saveModal;
   document.getElementById('cdCancel').onclick=function(){document.getElementById('cardMask').hidden=true;cardCtx=null;};
   document.getElementById('cdSave').onclick=saveCardModal;
+  document.getElementById('quotaCancel').onclick=closeQuota;
+  document.getElementById('quotaAdd').onclick=quotaAddAndPlace;
+  document.getElementById('quotaMask').addEventListener('click',function(e){if(e.target===this)closeQuota();});
   document.getElementById('cardMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;cardCtx=null;}});
   /* 全局搜索 */
   document.getElementById('searchClose').onclick=function(){document.getElementById('searchMask').hidden=true;};
