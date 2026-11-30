@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1C4B3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<title>家庭饮食管理</title>
+<style>
+  :root{
+    --bg:#F6F5F1;--panel:#FFFFFF;--ink:#1D1D1B;--muted:#8C8C86;--line:#E9E7E0;
+    --green:#1C4B3A;--green2:#2A6650;
+    --beige:#EFE2CE;--beigei:#5A4526;--greenbg:#E1ECD9;--greeni:#35462D;
+    --blue:#DDE8F3;--bluei:#2C4054;--purple:#EAE2F2;--purplei:#433553;--yellow:#F2E9CE;--yellowi:#4C4326;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;padding:18px 14px 60px}
+  .shell{max-width:820px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .top .back{color:var(--green);font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:#fff;white-space:nowrap}
+  .top .back:hover{border-color:#BFD3B3}
+  .top h1{margin:0;font-size:19px;font-weight:650}
+  .top p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+  .tabs{display:flex;background:#ECEBE5;border-radius:11px;padding:3px;gap:2px;margin-bottom:13px;overflow-x:auto}
+  .tabs button{border:0;background:transparent;color:#77766F;font-size:12px;padding:8px 12px;border-radius:8px;cursor:pointer;font-family:inherit;white-space:nowrap;min-height:36px}
+  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:600}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 24px rgba(40,38,28,.035)}
+  [hidden]{display:none !important}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .bar h2{margin:0;font-size:14px;font-weight:650}
+  .bar .sub{font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}
+  .btn{border:0;border-radius:9px;padding:8px 13px;font-size:11.5px;cursor:pointer;font-family:inherit;min-height:36px;background:#EEEEE9;color:#4C4B46}
+  .btn:hover{background:#E5E5DE}
+  .btn.primary{background:var(--green);color:#fff}
+  .btn.primary:hover{background:var(--green2)}
+  .btn.danger{background:#F8EAE8;color:#A24A3E}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:11.5px;cursor:pointer;color:#6E6D67;min-height:32px}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+  .note{background:#F7F6F1;border-radius:10px;padding:10px 12px;font-size:11.5px;color:#6E6D67;line-height:1.75;margin-bottom:13px}
+  .note b{color:var(--green2)}
+  .dishgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .dish{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;position:relative}
+  .dish:hover{border-color:#C9D4C8}
+  .dish .nm{font-size:13px;font-weight:600;padding-right:8px}
+  .dish .tps{position:absolute;right:10px;top:10px;display:flex;gap:3px}
+  .dish .tp{font-size:10px;border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .dish .ig{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.6}
+  .dish .nt{font-size:10.5px;color:#7E7D76;margin-top:3px}
+  .dish .tm{display:inline-block;font-size:10px;background:#F0EFEA;color:#6E6D67;border-radius:6px;padding:1px 6px;margin-top:5px}
+  .dish .ed{position:absolute;right:10px;bottom:9px;font-size:10.5px;color:var(--green);cursor:pointer;background:none;border:0;font-family:inherit;padding:3px}
+  .tp-早餐{background:#F2E9CE;color:#4C4326}.tp-荤菜{background:#FAECE7;color:#993C1D}.tp-素菜{background:#E1ECD9;color:#35462D}.tp-汤{background:#DDE8F3;color:#2C4054}.tp-主食{background:#EAE2F2;color:#433553}
+  .dish .nutags{display:flex;gap:3px;flex-wrap:wrap;margin-top:6px}
+  .dish .nb{font-size:9.5px;border-radius:5px;padding:2px 5px;background:#EEF3E8;color:#456135;border:1px solid #DCE8D2;white-space:nowrap}
+  .dish .nb.fit{background:#EDF1F7;color:#3F566F;border-color:#D6E0EC}
+  .nfilter{margin:-3px 0 12px}
+  .nfilter .nrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+  .nfilter .nl{font-size:10.5px;color:var(--muted);margin-right:1px;min-width:52px}
+  .chip.nchip{font-size:10px;padding:4px 8px;min-height:27px;background:#F5F8F1;border-color:#DCE8D2;color:#5A704E}
+  .chip.nchip.on{background:#DDEBD3;border-color:#AFC9A0;color:#2F4527;font-weight:600}
+  .chip.nchip.fit{background:#F2F5FA;border-color:#D6E0EC;color:#4B627C}
+  .chip.nchip.fit.on{background:#DCE6F3;border-color:#AFC4DC;color:#2F4861;font-weight:600}
+  .fld .ntitle{font-size:10px;color:var(--muted);margin:2px 0 5px}
+  .meal .mt{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+  .pick .pt{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+  .btime{display:inline-block;font-size:10px;background:#F0EFEA;color:#6E6D67;border-radius:6px;padding:1px 6px;margin-bottom:5px}
+  .bcombo{font-size:11.5px;color:#5E5D57;line-height:1.7}
+  .bcombo span{color:var(--ink)}
+  .bswap{border:0;background:none;color:var(--green);font-size:10.5px;cursor:pointer;padding:5px 0 0;font-family:inherit}
+  .bswap:hover{text-decoration:underline}
+  .search{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12px;font-family:inherit;background:#FDFDFC;outline:none;margin-bottom:11px}
+  .search:focus{border-color:#9FB89E}
+  .pantrycat{margin-bottom:15px}
+  .pantrycat h3{margin:0 0 8px;font-size:12px;font-weight:650;color:var(--green2)}
+  .psub{font-size:10.5px;color:var(--muted);margin:8px 0 4px;padding-left:2px;letter-spacing:.3px}
+  .grade{font-size:9px;border-radius:5px;padding:1px 5px;white-space:nowrap;flex:none}
+  .grade.A{background:#FAEEDA;color:#854F0B}
+  .grade.B{background:#E6F1FB;color:#185FA5}
+  .grade.C{background:#F1EFE8;color:#5F5E5A}
+  .prow{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:5px;background:#fff}
+  .prow .pn{flex:1;font-size:12.5px}
+  .prow .pnb{display:flex;gap:3px;flex-wrap:wrap;max-width:52%}
+  .stat{background:#F3F3EE;border-radius:9px;padding:7px 11px;font-size:11.5px;color:#5E5D57}
+  .stat b{color:var(--ink)}
+  .locsel{border:1px solid var(--line);background:#FDFDFC;border-radius:7px;font-size:10.5px;padding:5px 4px;color:#5E5D57;font-family:inherit;max-width:104px;min-height:30px;cursor:pointer}
+  .locsel:focus{border-color:#9FB89E}
+  .seg3{display:flex;gap:4px}
+  .seg3 button{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:10.5px;padding:5px 8px;cursor:pointer;color:#77766F;font-family:inherit;min-height:30px}
+  .seg3 button.have{background:#E1ECD9;color:#35462D;border-color:#BED3B3}
+  .seg3 button.need{background:#FAECE7;color:#993C1D;border-color:#F5C4B3}
+  .seg3 button.skip{background:#F0EFEA;color:#77766F}
+  .week{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
+  .week th,.week td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;min-width:104px}
+  .week th{background:#F7F6F1;font-weight:600;font-size:11.5px;color:#5E5D57}
+  .week td.day{background:#FBFBF8;font-weight:600;white-space:nowrap;color:var(--green2)}
+  .meal{display:block;width:100%;text-align:left;border:0;background:#F9F9F6;border-radius:7px;padding:6px 7px;margin-bottom:4px;font-size:11.5px;cursor:pointer;font-family:inherit;color:var(--ink);min-height:34px}
+  .meal:hover{background:#EDF3E9}
+  .meal.mode{background:#F2E9CE;color:#4C4326;cursor:default}
+  .meal.empty{color:#A5A49D}
+  .wtable{overflow-x:auto}
+  .modebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+  .segmode{display:flex;background:#ECEBE5;border-radius:10px;padding:3px;gap:2px}
+  .segmode button{border:0;background:transparent;color:#77766F;font-size:11.5px;padding:7px 12px;border-radius:8px;cursor:pointer;font-family:inherit;min-height:34px;white-space:nowrap}
+  .segmode button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:600}
+  .modehint{border-radius:10px;padding:9px 12px;font-size:11px;margin-bottom:12px;line-height:1.75;border:1px solid #D8E4CE;background:#EFF4EA;color:#4B5E3E}
+  .modehint.random{border-color:#E6DCC9;background:#F7F1E4;color:#6B5A35}
+  .modehint b{color:var(--green2)}
+  .modehint.random b{color:#8A6B28}
+  .shoprow{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff}
+  .shoprow input{margin-top:3px;accent-color:var(--green);width:16px;height:16px}
+  .shoprow .sx{flex:1}
+  .shoprow .sx b{font-size:12.5px;font-weight:600;display:block}
+  .shoprow .sx small{font-size:10.5px;color:var(--muted)}
+  .shoprow.done .sx b{text-decoration:line-through;color:#A5A49D}
+  .stag{font-size:10px;border-radius:6px;padding:2px 6px;white-space:nowrap;background:#F0EFEA;color:#6E6D67}
+  .stag.need{background:#FAECE7;color:#993C1D}.stag.have{background:#E1ECD9;color:#35462D}.stag.skip{background:#F0EFEA;color:#77766F}
+  .fridge{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:4px}
+  .zslot{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fff}
+  .zslot.cold{background:#F4F8FA;border-color:#D8E6EE}
+  .zslot.frozen{background:#F3F5FA;border-color:#D9DEEC}
+  .zslot .zh{font-size:11.5px;font-weight:650;color:var(--green2)}
+  .zslot .zu{font-size:10px;color:var(--muted);line-height:1.5;margin-top:2px;min-height:26px}
+  .zslot .zc{font-size:10px;color:#5E5D57;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line)}
+  .zslot .zc b{color:var(--green2)}
+  .zslot .zc.empty{color:#A5A49D;border:0;padding:0;margin:0;font-size:10px}
+  .locbtn{border:0;background:#EEF3E8;color:#456135;border-radius:6px;font-size:10px;padding:3px 7px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .locbtn:hover{background:#DDEBD3}
+  .prio{background:#FBF4E8;border:1px solid #EAD9B4;border-radius:11px;padding:10px 12px;font-size:11.5px;color:#6B5A35;margin-bottom:13px}
+  .prio b{color:#8A6B28}
+  .prio .pl{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .prio .pit{background:#fff;border:1px solid #EAD9B4;border-radius:6px;padding:3px 7px;font-size:10.5px}
+  .sunday{background:#F1F5EE;border:1px solid #D8E4CE;border-radius:11px;padding:11px 13px;margin-bottom:13px}
+  .sunday h4{margin:0 0 3px;font-size:12px;color:var(--green2)}
+  .sunday .sd{font-size:10.5px;color:var(--muted);margin-bottom:8px}
+  .srow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed #D8E4CE;font-size:11.5px}
+  .srow input{accent-color:var(--green);width:15px;height:15px;margin:0}
+  .srow.done span{text-decoration:line-through;color:#A5A49D}
+  .review{background:#F7F6F1;border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin-top:14px}
+  .review h4{margin:0 0 8px;font-size:12px;color:var(--green2)}
+  .review label{display:block;font-size:10.5px;color:var(--muted);margin:7px 0 3px}
+  .review input{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:11.5px;font-family:inherit;background:#FDFDFC;outline:none}
+  .review input:focus{border-color:#9FB89E}
+  .empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:12px}
+  .mask{position:fixed;inset:0;background:rgba(24,24,20,.34);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal{background:#fff;border-radius:17px;width:100%;max-width:430px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.2);max-height:86vh;overflow:auto}
+  .modal h3{margin:0 0 13px;font-size:15px}
+  .fld{margin-bottom:12px}
+  .fld label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+  .fld input,.fld textarea,.fld select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:13px;font-family:inherit;color:var(--ink);background:#FDFDFC;outline:none}
+  .fld input:focus,.fld textarea:focus{border-color:#9FB89E}
+  .fld textarea{resize:vertical;min-height:52px}
+  .mact{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+  .picklist{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .pick{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 10px;font-size:12px;cursor:pointer;text-align:left;font-family:inherit;min-height:42px}
+  .pick:hover{border-color:#9FB89E;background:#F7FAF4}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#262622;color:#fff;font-size:12px;padding:9px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:600px){.dishgrid{grid-template-columns:1fr}body{padding:14px 10px 50px}.panel{padding:12px}.picklist{grid-template-columns:1fr}.fridge{grid-template-columns:1fr}}
+
+  @media(max-width:640px){
+    body{padding:12px 10px calc(30px + env(safe-area-inset-bottom));font-size:13.5px}
+    .panel{padding:12px;border-radius:16px}
+    input,select,textarea,button{font-size:15px!important}
+    button{padding:8px 11px!important}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <div><h1>家庭饮食管理</h1><p>食材库 · 菜品库 · 冰箱与库存 · 每周菜单 · 采购清单　|　每周日＝家庭饮食管理日</p></div>
+    <a class="back" href="./index.html">← 回思维树</a>
+  </div>
+  <div class="tabs">
+    <button data-tab="ingredients" class="on">食材库</button>
+    <button data-tab="dishes">菜品库</button>
+    <button data-tab="fridge">冰箱与库存</button>
+    <button data-tab="week">每周菜单</button>
+    <button data-tab="shop">采购清单</button>
+  </div>
+
+  <div class="panel" id="tabIngredients">
+    <div class="bar"><h2>食材库 <span class="sub" id="ingCount"></span></h2></div>
+    <div class="note"><b>家庭常购食材库 V2.1</b>｜平时会买、会吃的食材总目录，<b>不代表当前库存</b>（当前库存去「冰箱与库存」勾）。按「大类 → 子类 → 食材」。等级：<b>A 常购</b>（定期查、按需补）、<b>B 灵活</b>（按菜单买）、<b>C 偶尔</b>（想吃再买）。食材后小标签＝营养属性（绿＝食物类别，蓝＝营养元素），后台搭配菜单用。</div>
+    <div class="stat" id="ingStat" style="display:inline-block;margin-bottom:12px"></div>
+    <input class="search" id="ingSearch" placeholder="搜索食材，例如：番茄 / 酱油" aria-label="搜索食材">
+    <div id="ingList"></div>
+  </div>
+
+  <div class="panel" id="tabDishes" hidden>
+    <div class="bar"><h2>菜品库 <span class="sub" id="dishCount"></span></h2><div><button class="btn" data-act="dish-gen">🎲 自动生成一道菜</button> <button class="btn primary" data-act="dish-add">＋ 自己添加</button></div></div>
+    <div class="note"><b>家庭菜品库</b>。按分类浏览：<b>早餐类</b>（三明治、快手早餐组合等）／猪肉牛肉鸡 / 水产 / 蔬菜豆制品 / 鸡蛋蒸菜 / 汤 / 主食简餐。每张菜上的餐次标签（早餐/主食/荤菜/素菜/汤）决定进哪一餐，可多标。营养标签在「食材库」，后台搭配用、不显示。</div>
+    <div class="chips" id="dishFilter"></div>
+    <div class="dishgrid" id="dishGrid"></div>
+  </div>
+
+  <div class="panel" id="tabFridge" hidden>
+    <div class="bar"><h2>冰箱与库存 <span class="sub" id="fridgeCount"></span></h2><button class="btn" data-act="fridge-reset">清空标记</button></div>
+    <div class="note"><b>冰箱固定分区（简化版·收纳建议，非温度标准）</b>｜生肉水产密封放，避免汁液接触熟食；实际以冰箱温度和说明书为准。点食材名选它的固定位置，再勾「有 / 补 / 不买」。标了「有」且放冷藏的，就是<b>优先吃掉</b>的。</div>
+    <div class="fridge" id="fridgeMap"></div>
+    <div class="stat" id="fridgeStat" style="display:inline-block;margin:12px 0"></div>
+    <div class="prio" id="prioBox"></div>
+    <input class="search" id="fridgeSearch" placeholder="搜索食材，例如：猪肉 / 鸡蛋" aria-label="搜索食材">
+    <div id="fridgeList"></div>
+  </div>
+
+  <div class="panel" id="tabWeek" hidden>
+    <div class="bar"><h2>每周菜单 <span class="sub" id="weekModeLabel"></span></h2><button class="btn" data-act="clear-week">清空</button></div>
+    <div class="sunday" id="sundayBox"></div>
+    <div class="note">三餐定位：<b>早餐</b>快手、营养、孩子方便吃（按类目凑一组 2～4 类，每类最多一样）；<b>午餐</b>妈妈一人食为主、尽量简单；<b>晚餐</b>一家三口共享、荤素搭配（一荤一素一汤）。早餐点「换一组」重配，其他格子点一下单独换菜。</div>
+    <div class="modebar">
+      <div class="segmode" id="weekMode">
+        <button data-wmode="fridge" class="on">用现有食材生成</button>
+        <button data-wmode="random">随机生成 + 采购清单</button>
+      </div>
+      <button class="btn primary" data-act="gen-week">生成一周菜单</button>
+    </div>
+    <div class="modehint" id="modeHint"></div>
+    <div class="wtable" id="weekWrap"></div>
+    <div class="review" id="reviewBox"></div>
+  </div>
+
+  <div class="panel" id="tabShop" hidden>
+    <div class="bar"><h2>本周采购清单 <span class="sub" id="shopCount"></span></h2><button class="btn primary" data-act="gen-shop">按菜单重新生成</button></div>
+    <div class="note">从本周菜单自动汇总需要的食材（含调料），并读取库存标记。<b>标了「有库存」的不会列入</b>；买好了就打勾。等级：<b>A 常购</b>标了「补」会自动进清单（不必等菜单用到），B/C 按菜单汇总。清单按「需补货优先、同级 A→B→C」排序。</div>
+    <div id="shopList"></div>
+  </div>
+</div>
+
+<div class="mask" id="mask" hidden>
+  <div class="modal">
+    <h3 id="mTitle">编辑</h3>
+    <div id="mBody"></div>
+    <div class="mact"><button class="btn danger" id="mDel" hidden>删除</button><button class="btn" id="mCancel">取消</button><button class="btn primary" id="mSave">保存</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='familyFood.v1';
+var DISH_SET=2; /* 菜品库版本：1=旧47道，2=第一版52道。换版时替换种子菜、保留用户自建菜 */
+var BF_SET=1;   /* 早餐类回归版本：把「早餐分类」的菜补回菜品库（纯增量，只加不删） */
+var DAYS=['周一','周二','周三','周四','周五','周六','周日'];
+var TYPES=['早餐','荤菜','素菜','汤','主食'];
+/* 家庭菜品库第一版：六类分类（用户定稿）。餐次标签仍用于菜单生成，分类用于浏览筛选。 */
+var DISH_CATS=['早餐类','猪肉牛肉鸡类','水产类','蔬菜豆制品类','鸡蛋蒸菜类','汤类','主食简餐类'];
+/* 冰箱固定分区（收纳建议，非温度标准）。位置是食材的「固定摆放位」，与库存状态分开。 */
+var ZONES=[
+ {k:'c1',n:'冷藏第1层',u:'早餐、奶制品、即食食品',t:'cold'},
+ {k:'c2',n:'冷藏第2层',u:'鸡蛋、豆制品、日常备菜',t:'cold'},
+ {k:'c3',n:'冷藏第3层',u:'熟食、剩菜、待处理食材',t:'cold'},
+ {k:'cl',n:'冷藏左抽屉',u:'蔬菜',t:'cold'},
+ {k:'cr',n:'冷藏右抽屉',u:'水果',t:'cold'},
+ {k:'door',n:'左右门架',u:'调味品、酱料、饮品等',t:'cold'},
+ {k:'f1',n:'冷冻左1',u:'猪肉类',t:'frozen'},
+ {k:'f2',n:'冷冻左2',u:'牛羊肉类',t:'frozen'},
+ {k:'f3',n:'冷冻左3',u:'鸡肉、水产',t:'frozen'},
+ {k:'f4',n:'冷冻右1',u:'丸类、加工肉',t:'frozen'},
+ {k:'f5',n:'冷冻右2',u:'水饺、馄饨、汤圆、包子等',t:'frozen'},
+ {k:'f6',n:'冷冻右3',u:'手抓饼、瑞士卷及其他速冻食品',t:'frozen'}
+];
+function zoneName(k){for(var i=0;i<ZONES.length;i++)if(ZONES[i].k===k)return ZONES[i].n;return '';}
+/* 按食材类别给一个默认建议位置（用户可改），只在大类里推断，不瞎猜具体温度 */
+var ZONE_GUESS={
+ '01 肉类与水产':'f1','02 蔬菜与豆制品':'cl','03 蛋奶类与早餐搭配':'c1',
+ '04 面包与谷物':'door','05 日常主食':'door','06 水果与鲜食蔬果':'cr',
+ '07 调味品与厨房材料':'door','08 菌菇、干货与汤料':'c2',
+ '09 冷冻食品与半成品':'f5','10 方便食品与偶尔购买':'door'
+};
+function guessZone(p){return ZONE_GUESS[p.cat]||'';}
+/* ===== 早餐搭配规则 =====
+   四类：主食 / 蛋白质 / 果蔬 / 饮品。
+   · 每类最多出现一次，类目之间不重复
+   · 每次用 2 / 3 / 4 类自由组合
+   · 下面每类只列「早餐真正常吃」的食材，避免把炒菜食材（圆椒、黄豆酱…）拉进来
+   · 一样食材只归一类：牛奶/酸奶归饮品，奶酪/芝士片归蛋白质，玉米/红薯归主食 */
+/* 早餐候选白名单：只收早餐真正会吃的食材（正餐食材如内酯豆腐/香干/虾等一律不进） */
+var BCATS=[
+ {k:'staple',n:'主食',items:['吐司','面包','贝果','牛角包','燕麦','三明治','包子','馒头','花卷','小馄饨','馄饨','饺子','手抓饼','面条','米线','玉米面条','玉米','红薯']},
+ {k:'protein',n:'蛋白质',items:['鸡蛋','奶酪','芝士片','即食鸡胸肉','肉松','培根','海苔']},
+ {k:'fruit',n:'果蔬',items:['香蕉','苹果','橙子','蓝莓','草莓','火龙果','西瓜','牛油果','小番茄','小黄瓜','黄瓜','圣女果','玉米粒','豌豆']},
+ {k:'drink',n:'饮品',items:['牛奶','豆浆','酸奶','咖啡（成人）']}
+];
+/* 早餐食材 → 类目（唯一归属，优先于通用 catOf） */
+var BF_CAT={};
+BCATS.forEach(function(c){c.items.forEach(function(n){BF_CAT[n]=c.k;});});
+function bfCatOf(n){return BF_CAT[n]||null;}
+function catOf(n){
+  /* 按营养映射的第一个「食物类别」标签归类，让肉类等新食材自动归到蛋白质 */
+  var ks=ING_NUTRI[n]||[];
+  /* 早餐白名单优先：一样食材在早餐里只有一个类目归属 */
+  if(BF_CAT[n])for(var b=0;b<BCATS.length;b++)if(BCATS[b].k===BF_CAT[n])return BCATS[b];
+  /* 豆浆/牛奶=饮品 */
+  if(n==='豆浆'||n==='牛奶')return BCATS[3];
+  for(var j=0;j<ks.length;j++){
+    var k=ks[j];
+    if(NUTRI_DEF[k]&&NUTRI_DEF[k].g!=='cat')continue;
+    var kk=({protein:'protein',staple:'staple',veg:'fruit',fruit:'fruit',dairy:'drink',bean:'protein'})[k];
+    if(kk)for(var m=0;m<BCATS.length;m++)if(BCATS[m].k===kk)return BCATS[m];
+  }
+  for(var i=0;i<BCATS.length;i++)if(BCATS[i].items.indexOf(n)>=0)return BCATS[i];
+  return null;
+}
+/* 营养标签：与餐次标签并列的第二维度。两组视角：食物类别 + 营养元素（营养师/健身） */
+var NUTRI=[
+ {k:'protein',n:'蛋白质',g:'cat',desc:'肉蛋鱼虾 · 优质蛋白'},
+ {k:'staple', n:'主食',  g:'cat',desc:'米面薯 · 供能'},
+ {k:'veg',    n:'蔬菜',  g:'cat',desc:'叶菜瓜果菌菇'},
+ {k:'fruit',  n:'水果',  g:'cat',desc:'鲜果'},
+ {k:'dairy',  n:'奶类',  g:'cat',desc:'奶与奶制品'},
+ {k:'bean',   n:'豆类',  g:'cat',desc:'豆与豆制品'},
+ {k:'carb',   n:'碳水',  g:'fit',desc:'米面薯糖 · 供能'},
+ {k:'fiber',  n:'膳食纤维',g:'fit',desc:'蔬菜粗粮 · 饱腹'},
+ {k:'calcium',n:'高钙',  g:'fit',desc:'奶豆虾皮 · 骨骼'},
+ {k:'vitamin',n:'维生素',g:'fit',desc:'深色蔬果'},
+ {k:'fat',    n:'优质脂肪',g:'fit',desc:'坚果牛油果 · 不饱和脂肪'},
+ {k:'iron',   n:'补铁',  g:'fit',desc:'红肉动物血 · 造血'}
+];
+var NUTRI_NAME={},NUTRI_DEF={};NUTRI.forEach(function(x){NUTRI_NAME[x.k]=x.n;NUTRI_DEF[x.k]=x;});
+var NUTRI_CAT=NUTRI.filter(function(x){return x.g==='cat';});
+var NUTRI_FIT=NUTRI.filter(function(x){return x.g==='fit';});
+/* 食材 → 营养标签（多值，营养师视角：既标食物类别，也标营养元素） */
+var ING_NUTRI={
+  /* 蛋白质来源：红肉兼补铁 */
+  '猪肉':['protein','iron'],'牛肉':['protein','iron'],'牛肉卷':['protein','iron'],
+  '羊肉':['protein','iron'],'羊肉卷':['protein','iron'],'牛排':['protein','iron'],'羊排':['protein','iron'],
+  '鸡肉':['protein'],'鸡翅':['protein'],'鸡腿':['protein'],'鸡胸肉':['protein'],
+  '鸡蛋':['protein'],'虾仁':['protein','calcium'],'花甲':['protein','iron'],
+  '牛肉丸':['protein','iron'],'牛筋丸':['protein'],'撒尿牛丸':['protein'],
+  '火腿肠':['protein'],'午餐肉':['protein'],
+  /* 主食 / 碳水：燕麦玉米红薯兼膳食纤维 */
+  '米饭':['staple','carb'],'面条':['staple','carb'],'米线':['staple','carb'],'玉米面条':['staple','carb'],
+  '馒头':['staple','carb'],'饺子':['staple','carb'],'馄饨':['staple','carb'],'小馄饨':['staple','carb'],
+  '包子':['staple','carb'],'三明治':['staple','carb'],'吐司':['staple','carb'],'面包':['staple','carb'],
+  '牛角包':['staple','carb','fat'],'贝果':['staple','carb'],'手抓饼':['staple','carb'],
+  '花卷':['staple','carb'],'面粉':['staple','carb'],
+  '燕麦':['staple','carb','fiber'],'玉米':['staple','carb','fiber'],'红薯':['staple','carb','fiber'],
+  /* 蔬菜：多数有纤维，深色补维生素，海藻补钙，木耳补铁 */
+  '生菜':['veg','fiber'],'油麦菜':['veg','fiber','vitamin'],'包心菜':['veg','fiber'],
+  '娃娃菜':['veg','fiber'],'白菜':['veg','fiber'],'青菜':['veg','fiber','vitamin'],
+  '土豆':['veg','carb','fiber'],'莲藕':['veg','carb','fiber'],'豌豆':['veg','carb','fiber'],
+  '胡萝卜':['veg','fiber','vitamin'],'莴笋':['veg','fiber'],'白萝卜':['veg','fiber'],'冬瓜':['veg','fiber'],
+  '番茄':['veg','vitamin','fiber'],'青椒':['veg','vitamin','fiber'],'圆椒':['veg','vitamin','fiber'],
+  '白辣椒':['veg','vitamin'],'花菜':['veg','fiber','vitamin'],'西兰花':['veg','fiber','vitamin'],
+  '黄瓜':['veg','fiber'],'茄子':['veg','fiber'],'丝瓜':['veg','fiber'],'四季豆':['veg','fiber'],
+  '毛豆':['veg','fiber','protein'],'豆芽':['veg','fiber','vitamin'],
+  '鲜香菇':['veg','fiber'],'干香菇':['veg','fiber'],'金针菇':['veg','fiber'],
+  '芹菜':['veg','fiber'],'蒜苔':['veg','fiber'],'洋葱':['veg','fiber'],
+  '鲜海带':['veg','fiber','calcium'],'海带丝':['veg','fiber','calcium'],
+  '裙带菜':['veg','fiber','calcium'],'紫菜':['veg','calcium','vitamin'],
+  '木耳':['veg','fiber','iron'],'榨菜':['veg'],'咸菜':['veg'],
+  /* 水果 */
+  '香蕉':['fruit','carb','fiber'],'苹果':['fruit','fiber','vitamin'],'橙子':['fruit','vitamin'],
+  '火龙果':['fruit','fiber'],'西瓜':['fruit'],'蓝莓':['fruit','vitamin'],'草莓':['fruit','vitamin'],
+  '牛油果':['fruit','fat','fiber'],'小番茄':['fruit','vitamin'],'小黄瓜':['fruit','fiber'],
+  /* 奶类：高钙 */
+  '牛奶':['dairy','calcium','protein'],'酸奶':['dairy','calcium','protein'],
+  '奶酪':['dairy','calcium','protein','fat'],'炼乳':['dairy','calcium'],
+  /* 豆类：植物蛋白 + 钙 */
+  '内酯豆腐':['bean','protein','calcium'],'香干':['bean','protein','calcium'],
+  '豆浆':['bean','protein'],'豆腐乳':['bean','protein'],'黄豆酱':['bean','protein'],
+  /* 坚果：优质脂肪 */
+  '坚果':['fat','fiber','protein'],
+  /* V2.1 新增肉类与水产：红肉兼补铁，海鲜高钙 */
+  '排骨':['protein','iron'],'五花夹心肉':['protein','fat'],'肉馅':['protein','iron'],
+  '鸡翅根':['protein'],'中翅':['protein'],'翅尖':['protein'],'培根':['protein','fat','iron'],
+  '虾':['protein','calcium'],'芝士片':['dairy','calcium','protein'],
+  /* V2.1 早餐搭配 / 干货 / 方便食品 */
+  '肉松':['protein'],'即食鸡胸肉':['protein'],'海苔':['veg','calcium','vitamin'],'玉米粒':['staple','carb','fiber'],
+  '香菇':['veg','fiber'],'方便面':['staple','carb','fat'],'咖喱块':['veg','fat'],'酸辣粉':['staple','carb']
+};
+/* 按食材汇总营养标签，顺序按 NUTRI 定义走，保证展示稳定 */
+function nutriOf(ings){
+  var hit={};(ings||[]).forEach(function(n){
+    (ING_NUTRI[n]||[]).forEach(function(k){hit[k]=1;});
+  });
+  return NUTRI.filter(function(x){return hit[x.k];}).map(function(x){return x.k;});
+}
+function nutriOfGroup(ings,g){
+  return nutriOf(ings).filter(function(k){return NUTRI_DEF[k]&&NUTRI_DEF[k].g===g;});
+}
+function nutriTags(d){
+  if(d&&Array.isArray(d.nutri))return d.nutri;
+  return nutriOf(d?d.ings:[]);
+}
+/* 早餐类菜品：原菜品库里的早餐分类内容，全部保留并回归菜品库
+   结构：[菜名, 餐次主标签, 食材, 备注, 时长, 附加餐次标签, 六类分类] */
+var SEED_BREAKFAST=[
+ /* 6 套快手早餐组合 */
+ ['鸡蛋吐司（西式）','早餐',['吐司','鸡蛋','牛奶','香蕉'],'吐司＋煎蛋＋牛奶＋香蕉','5～10 分钟',null,'早餐类'],
+ ['酸奶碗（西式）','早餐',['酸奶','燕麦','蓝莓'],'酸奶＋燕麦＋蓝莓＋坚果','3～5 分钟',null,'早餐类'],
+ ['包子早餐（中式）','早餐',['包子','鸡蛋','苹果'],'包子＋鸡蛋＋豆浆＋水果','5～8 分钟',null,'早餐类'],
+ ['馄饨早餐（中式）','早餐',['馄饨','青菜','鸡蛋'],'馄饨＋青菜＋鸡蛋','8～12 分钟',null,'早餐类'],
+ ['粗粮早餐','早餐',['红薯','鸡蛋','牛奶','苹果'],'红薯或玉米＋鸡蛋＋牛奶＋水果，提前准备更省事','提前准备',null,'早餐类'],
+ ['番茄鸡蛋面（中式）','早餐',['面条','鸡蛋','番茄','青菜'],'面条＋鸡蛋＋番茄＋青菜','10～15 分钟',null,'早餐类'],
+ /* 简单早餐搭配 */
+ ['三明治','早餐',['吐司','鸡蛋','生菜'],'可提前做好，早上加热','5～8 分钟',null,'早餐类'],
+ ['鸡蛋牛奶','早餐',['鸡蛋','牛奶'],'最快手','3 分钟',null,'早餐类'],
+ ['小馄饨','早餐',['小馄饨'],'提前包好冷冻','8 分钟',null,'早餐类'],
+ ['包子配牛奶','早餐',['包子','牛奶'],'', '5 分钟',null,'早餐类'],
+ ['青菜面条','早餐',['面条','白菜'],'', '8 分钟',null,'早餐类'],
+ ['燕麦牛奶','早餐',['燕麦','牛奶'],'前一晚泡好，早上直接吃','3 分钟',null,'早餐类'],
+ ['贝果酸奶','早餐',['贝果','酸奶'],'', '3 分钟',null,'早餐类'],
+ ['手抓饼','早餐',['手抓饼','鸡蛋'],'加蛋更抗饿','8 分钟',null,'早餐类'],
+ /* 早餐主食类（主食＋早餐双标签，午餐也能用） */
+ ['蒸玉米','主食',['玉米'],'蒸或煮均可','10 分钟',['早餐'],'早餐类'],
+ ['蒸红薯','主食',['红薯'],'蒸或烤均可','15 分钟',['早餐'],'早餐类'],
+ ['煎饺','主食',['饺子'],'不粘锅少油煎','10 分钟',['早餐'],'早餐类'],
+ ['水饺','主食',['饺子'],'', '12 分钟',['早餐'],'早餐类'],
+ ['馒头','主食',['馒头'],'', '5 分钟',['早餐'],'早餐类'],
+ ['面条','主食',['面条'],'', '8 分钟',['早餐'],'早餐类']
+];
+/* 家庭菜品库第一版 · 52 道（用户定稿）
+   结构：[菜名, 餐次主标签, 食材, 备注, 时长, 附加餐次标签, 六类分类]
+   餐次标签供菜单生成/卡片显示；六类分类供菜品库浏览筛选。 */
+var SEED_DISHES=[
+ /* ① 猪肉、牛肉、鸡肉类 15 */
+ ['芹菜炒肉','荤菜',['芹菜','猪肉'],'','15～25 分钟',null,'猪肉牛肉鸡类'],
+ ['小炒肉','荤菜',['猪肉','青椒'],'','15～25 分钟',null,'猪肉牛肉鸡类'],
+ ['青椒炒肉','荤菜',['青椒','猪肉'],'','15～25 分钟',null,'猪肉牛肉鸡类'],
+ ['肉末蒜苔','荤菜',['猪肉','蒜苔'],'','15～25 分钟',null,'猪肉牛肉鸡类'],
+ ['红烧肉','荤菜',['猪肉','生抽','白糖'],'','40～60 分钟',null,'猪肉牛肉鸡类'],
+ ['香菇炒肉','荤菜',['鲜香菇','猪肉'],'','15～25 分钟',null,'猪肉牛肉鸡类'],
+ ['肉末甜豆','荤菜',['猪肉','豌豆'],'','15～25 分钟',null,'猪肉牛肉鸡类'],
+ ['毛豆炒肉','荤菜',['毛豆','猪肉'],'','15～25 分钟',null,'猪肉牛肉鸡类'],
+ ['青椒小炒鸡','荤菜',['青椒','鸡肉'],'','15～25 分钟',null,'猪肉牛肉鸡类'],
+ ['葱油手撕鸡','荤菜',['鸡肉','香油'],'','25～35 分钟',null,'猪肉牛肉鸡类'],
+ ['香煎鸡胸肉','荤菜',['鸡胸肉'],'','15～20 分钟',null,'猪肉牛肉鸡类'],
+ ['凉拌鸡丝','荤菜',['鸡胸肉','黄瓜'],'','15～20 分钟',null,'猪肉牛肉鸡类'],
+ ['小炒黄牛肉','荤菜',['牛肉','青椒'],'','15～25 分钟',null,'猪肉牛肉鸡类'],
+ ['卤牛肉','荤菜',['牛肉','生抽'],'','40～60 分钟',null,'猪肉牛肉鸡类'],
+ ['香肠炒白菜','荤菜',['火腿肠','白菜'],'','10～15 分钟',null,'猪肉牛肉鸡类'],
+ /* ② 水产类 3 */
+ ['红烧虾','荤菜',['虾','生抽'],'','15～20 分钟',null,'水产类'],
+ ['白灼虾','荤菜',['虾'],'','10～15 分钟',null,'水产类'],
+ ['红烧花甲','荤菜',['花甲'],'','15～20 分钟',null,'水产类'],
+ /* ③ 蔬菜、豆制品类 22 */
+ ['土豆丝胡萝卜','素菜',['土豆','胡萝卜'],'','10～15 分钟',null,'蔬菜豆制品类'],
+ ['土豆丝','素菜',['土豆'],'','10～15 分钟',null,'蔬菜豆制品类'],
+ ['辣椒炒香干','素菜',['青椒','香干'],'','10～15 分钟',null,'蔬菜豆制品类'],
+ ['干锅球菜','素菜',['包心菜'],'','10～15 分钟',null,'蔬菜豆制品类'],
+ ['清炒豆芽','素菜',['豆芽'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ ['清炒青菜','素菜',['青菜'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ ['酸辣土豆丝','素菜',['土豆','醋','干辣椒'],'','10～15 分钟',null,'蔬菜豆制品类'],
+ ['酸辣藕丁','素菜',['莲藕','醋','干辣椒'],'','10～15 分钟',null,'蔬菜豆制品类'],
+ ['清炒莴笋','素菜',['莴笋'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ ['红烧茄子','素菜',['茄子'],'','15～20 分钟',null,'蔬菜豆制品类'],
+ ['凉拌海带丝','素菜',['海带丝'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ ['凉拌海带皮','素菜',['海带'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ ['凉拌豆腐','素菜',['内酯豆腐'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ ['红烧豆腐','素菜',['内酯豆腐'],'','10～15 分钟',null,'蔬菜豆制品类'],
+ ['鸡蛋豆腐','素菜',['鸡蛋','内酯豆腐'],'','10～15 分钟',null,'蔬菜豆制品类'],
+ ['红烧花菜','素菜',['花菜'],'','10～15 分钟',null,'蔬菜豆制品类'],
+ ['白灼西兰花','素菜',['西兰花'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ ['醋溜娃娃菜','素菜',['娃娃菜','醋'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ ['红烧冬瓜','素菜',['冬瓜'],'','10～15 分钟',null,'蔬菜豆制品类'],
+ ['凉拌黄瓜','素菜',['黄瓜'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ ['白灼生菜','素菜',['生菜'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ ['蒜香油麦菜','素菜',['油麦菜'],'','5～10 分钟',null,'蔬菜豆制品类'],
+ /* ④ 鸡蛋、蒸菜类 4（可进早餐） */
+ ['蒸鸡蛋羹','素菜',['鸡蛋'],'','10～15 分钟',['早餐'],'鸡蛋蒸菜类'],
+ ['香肠蒸蛋','素菜',['火腿肠','鸡蛋'],'','10～15 分钟',['早餐'],'鸡蛋蒸菜类'],
+ ['番茄炒蛋','素菜',['番茄','鸡蛋'],'','10～15 分钟',['早餐'],'鸡蛋蒸菜类'],
+ ['黄瓜炒蛋','素菜',['黄瓜','鸡蛋'],'','10～15 分钟',['早餐'],'鸡蛋蒸菜类'],
+ /* ⑤ 汤类 5 */
+ ['榨菜肉丝汤','汤',['榨菜','猪肉'],'','10～15 分钟',null,'汤类'],
+ ['清蒸肉汤','汤',['猪肉'],'','20～30 分钟',null,'汤类'],
+ ['冬瓜汤','汤',['冬瓜'],'','10～15 分钟',null,'汤类'],
+ ['黄瓜蛋汤','汤',['黄瓜','鸡蛋'],'','10～15 分钟',null,'汤类'],
+ ['莲藕排骨汤','汤',['莲藕','排骨'],'','40～60 分钟',null,'汤类'],
+ /* ⑥ 主食、简餐类 3 */
+ ['蛋炒饭','主食',['米饭','鸡蛋'],'','10～15 分钟',null,'主食简餐类'],
+ ['清汤面','主食',['面条'],'','10～15 分钟',['早餐'],'主食简餐类'],
+ ['凉米线','主食',['米线'],'','10～15 分钟',null,'主食简餐类']
+];
+/* 标签补全：第 6 位为附加餐次标签 */
+function tagsOf(d){
+  var t=[d[1]];
+  if(d[5])d[5].forEach(function(x){if(t.indexOf(x)<0)t.push(x);});
+  return t;
+}
+/* 家庭常购食材库 V2.1：大类 → 子类 → 食材；grade: A常购 / B灵活 / C偶尔（默认 B） */
+var PANTRY_V21=[
+ ['01 肉类与水产',[
+   ['猪肉类',['排骨','五花夹心肉','肉馅','猪肉']],
+   ['牛肉类',['牛肉','牛肉卷','牛排']],
+   ['羊肉类',['羊排','羊肉卷']],
+   ['鸡肉类',['鸡腿','鸡翅','鸡翅根','中翅','翅尖','鸡胸肉','鸡肉']],
+   ['丸类',['牛肉丸','牛筋丸','撒尿牛丸']],
+   ['加工肉类',['火腿肠','午餐肉','培根']],
+   ['水产类',['虾','虾仁','花甲']]
+ ]],
+ ['02 蔬菜与豆制品',[
+   ['叶菜类',['生菜','油麦菜','包心菜','娃娃菜','白菜']],
+   ['根茎类',['土豆','胡萝卜','莴笋','莲藕','白萝卜','冬瓜']],
+   ['瓜果类',['番茄','黄瓜','茄子','丝瓜','青椒','圆椒','白辣椒']],
+   ['豆类与豆芽',['四季豆','豌豆','毛豆','豆芽']],
+   ['其他蔬菜',['芹菜','蒜苔','花菜','西兰花','洋葱','海带']],
+   ['豆制品',['内酯豆腐','香干']]
+ ]],
+ ['03 蛋奶类与早餐搭配',[
+   ['蛋类',['鸡蛋']],
+   ['奶类',['牛奶','酸奶']],
+   ['奶酪类',['芝士片','奶酪']],
+   ['早餐搭配',['肉松','即食鸡胸肉','海苔','玉米粒','豆浆']]
+ ]],
+ ['04 面包与谷物',[
+   ['谷物',['吐司','面包','燕麦','牛角包','贝果']]
+ ]],
+ ['05 日常主食',[
+   ['米类与杂粮',['米饭','玉米','红薯']],
+   ['面条类',['面条','米线','玉米面条']],
+   ['面点类',['馒头','花卷','饺子','馄饨','小馄饨','包子']],
+   ['组合主食',['三明治']]
+ ]],
+ ['06 水果与鲜食蔬果',[
+   ['水果',['香蕉','苹果','橙子','火龙果','西瓜','蓝莓','草莓','牛油果','坚果']],
+   ['鲜食蔬果',['小番茄','小黄瓜']]
+ ]],
+ ['07 调味品与厨房材料',[
+   ['油脂类',['食用油','猪油','香油','麻油','黄油']],
+   ['基础调味',['盐','酱油','生抽','老抽','醋','蚝油','料酒','鸡精','咖啡（成人）']],
+   ['糖类',['白糖','红糖','冰糖']],
+   ['香辛料',['椒盐','胡椒','辣椒粉','辣椒面','干辣椒','小米辣','花椒','茴香','桂皮','麻辣鲜']],
+   ['酱料与蘸料',['芝麻酱','黄豆酱','野山椒','番茄酱','沙拉酱','日式烘焙酱','油醋汁']],
+   ['甜味酱料',['炼乳','草莓酱','蓝莓酱']],
+   ['粉类',['面粉','淀粉']]
+ ]],
+ ['08 菌菇、干货与汤料',[
+   ['菌菇类',['香菇','鲜香菇','干香菇','金针菇']],
+   ['干货类',['木耳','粉丝','粉条','紫菜','虾皮']],
+   ['海藻类',['海带丝','裙带菜','鲜海带']],
+   ['腌制类',['豆腐乳','咸菜','榨菜']]
+ ]],
+ ['09 冷冻食品与半成品',[
+   ['冷冻丸类',['冷冻牛肉丸','冷冻牛筋丸','冷冻撒尿牛丸']],
+   ['冷冻面点',['冷冻水饺','冷冻馄饨','冷冻汤圆','速冻包子','手抓饼','冷冻馒头']],
+   ['冷冻肉类',['冷冻鸡腿','冷冻鸡翅','冷冻鸡胸肉','冷冻牛排','冷冻羊排']],
+   ['冷冻甜点',['瑞士卷']]
+ ]],
+ ['10 方便食品与偶尔购买',[
+   ['常购（A类）',['方便面','青菜']],
+   ['偶尔购买（C类）',['咖喱块','酸辣粉']]
+ ]]
+];
+/* 旧库里存在、V2.1 未逐项列出的常购食材：保留归位，不丢失 */
+var PANTRY_KEEP={奶酪:'奶酪类',豆浆:'早餐搭配',坚果:'水果',青菜:'常购（A类）',鲜香菇:'菌菇类',干香菇:'菌菇类',鲜海带:'海藻类','咖啡（成人）':'基础调味',冷冻馒头:'冷冻面点',冷冻牛排:'冷冻肉类',冷冻羊排:'冷冻肉类'};
+/* 显式标注的等级：方便面=A，咖喱块/酸辣粉=C，其余默认 B */
+var GRADE_OVERRIDE={'方便面':'A','咖喱块':'C','酸辣粉':'C'};
+function pantryIndex(){
+  var idx={};
+  PANTRY_V21.forEach(function(g){
+    g[1].forEach(function(s){
+      var sub=s[0],grade=/A类/.test(sub)?'A':(/C类/.test(sub)?'C':'B');
+      s[1].forEach(function(n){
+        if(n.indexOf('、')>=0){n.split('、').forEach(function(x){idx[x]={cat:g[0],sub:sub,grade:grade};});return;}
+        idx[n]={cat:g[0],sub:sub,grade:grade};
+      });
+    });
+  });
+  Object.keys(PANTRY_KEEP).forEach(function(n){
+    if(!idx[n])PANTRY_V21.some(function(g){return g[1].some(function(s){if(s[0]===PANTRY_KEEP[n]){idx[n]={cat:g[0],sub:s[0],grade:'B'};return true;}});});
+  });
+  Object.keys(GRADE_OVERRIDE).forEach(function(n){if(idx[n])idx[n].grade=GRADE_OVERRIDE[n];});
+  return idx;
+}
+var uid=0;
+function nid(){uid++;return 'f'+Date.now().toString(36)+uid.toString(36);}
+function seed(){
+  uid=0;
+  return {version:1,
+    dishes:SEED_DISHES.concat(SEED_BREAKFAST).map(function(d){
+      var o={id:nid(),name:d[0],type:d[1],tags:tagsOf(d),ings:d[2],note:d[3],time:d[4]||'',cat:d[6]||''};
+      o.nutri=nutriOf(o.ings);return o;
+    }),
+    pantry:(function(){
+      var idx=pantryIndex(),a=[],seen={};
+      PANTRY_V21.forEach(function(g){g[1].forEach(function(s){s[1].forEach(function(n){
+        if(n.indexOf('、')>=0){n.split('、').forEach(function(x){if(!seen[x]){seen[x]=1;a.push({id:nid(),name:x,cat:g[0],sub:s[0],grade:idx[x].grade,status:''});}});return;}
+        if(seen[n])return;seen[n]=1;
+        a.push({id:nid(),name:n,cat:g[0],sub:s[0],grade:idx[n].grade,status:''});
+      });});});
+      return a;
+    })(),
+    week:null,bought:{},dishFilter:'全部',nutriFilter:'',weekMode:'fridge',genInfo:null,dishSet:DISH_SET,bfSet:BF_SET,
+    fridge:{},sunday:[false,false,false,false],review:{left:'',love:'',next:''}
+  };
+}
+var state,modalCtx=null;
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.dishes&&d.pantry){
+    if(!d.weekMode)d.weekMode='fridge';
+    if(d.nutriFilter===undefined)d.nutriFilter='';
+    /* 菜品库换版：种子菜整体替换为新版 52 道 + 早餐类；用户自建菜（不在旧种子/新种子里）保留。
+       用户对种子菜的手动改动会随版本升级重置——这是「全部替换」的预期行为。 */
+    if(!d.dishSet||d.dishSet<DISH_SET){
+      var stdNames={};
+      SEED_DISHES.concat(SEED_BREAKFAST).forEach(function(x){stdNames[x[0]]=1;});
+      /* 旧种子菜名单：旧47道 + 6套快手早餐，这些算「系统自带」，升级时丢弃 */
+      var legacy={};
+      SEED_BREAKFAST.forEach(function(b){legacy[b[0]]=1;});
+      ['鸡蛋吐司（西式）','酸奶碗（西式）','包子早餐（中式）','馄饨早餐（中式）','粗粮早餐','番茄鸡蛋面（中式）',
+       '三明治','鸡蛋牛奶','小馄饨','包子配牛奶','青菜面条','燕麦牛奶','贝果酸奶','手抓饼',
+       '番茄炒蛋','青椒肉丝','土豆炖牛肉','香菇滑鸡','红烧鸡翅','胡萝卜炒肉','洋葱炒牛肉','肉末豆腐','香干炒肉','清蒸鸡腿',
+       '蒜蓉生菜','清炒油麦菜','上汤娃娃菜','酸辣土豆丝','清炒西兰花','家常豆腐','清炒豆芽','清炒莴笋','凉拌黄瓜','番茄花菜',
+       '番茄蛋汤','紫菜蛋花汤','冬瓜鸡汤','萝卜鸡汤','菌菇汤','海带豆腐汤',
+       '米饭','面条','馒头','煎饺','水饺','蒸玉米','蒸红薯'].forEach(function(n){legacy[n]=1;});
+      var custom=d.dishes.filter(function(x){return !legacy[x.name]&&!stdNames[x.name];});
+      d.dishes=SEED_DISHES.map(function(x){
+        var o={id:nid(),name:x[0],type:x[1],tags:tagsOf(x),ings:x[2],note:x[3],time:x[4]||'',cat:x[6]||''};
+        o.nutri=nutriOf(o.ings);return o;
+      }).concat(custom);
+      d.dishSet=DISH_SET;
+    }
+    /* 补分类字段：用户自建菜没有 cat 时按餐次推断 */
+    d.dishes.forEach(function(x){
+      if(x.time===undefined)x.time='';
+      if(!x.tags||!x.tags.length)x.tags=[x.type||'主食'];
+      if(!x.cat)x.cat=({荤菜:'猪肉牛肉鸡类',素菜:'蔬菜豆制品类',汤:'汤类',主食:'主食简餐类',早餐:'早餐类'})[x.type]||'其他';
+      var inferred=nutriOf(x.ings);
+      if(!Array.isArray(x.nutri))x.nutri=inferred;
+      else NUTRI_FIT.forEach(function(f){if(inferred.indexOf(f.k)>=0&&x.nutri.indexOf(f.k)<0)x.nutri.push(f.k);});
+    });
+    /* 早餐类回归：把「早餐分类」的菜补回菜品库。
+       纯增量——只补缺的名字，不删任何已有菜（52 道、自建菜、用户改过的种子菜全部保留）。 */
+    if(!d.bfSet||d.bfSet<BF_SET){
+      var haveDish={};
+      d.dishes.forEach(function(x){haveDish[x.name]=1;});
+      SEED_BREAKFAST.forEach(function(x){
+        if(haveDish[x[0]])return;
+        var o={id:nid(),name:x[0],type:x[1],tags:tagsOf(x),ings:x[2],note:x[3],time:x[4]||'',cat:x[6]||'早餐类'};
+        o.nutri=nutriOf(o.ings);
+        d.dishes.push(o);
+        haveDish[x[0]]=1;
+      });
+      d.bfSet=BF_SET;
+    }
+    /* 冰箱分区 / 周日流程 / 每周复盘：新字段补默认值 */
+    if(!d.fridge)d.fridge={};
+    if(!Array.isArray(d.sunday)||d.sunday.length!==4)d.sunday=[false,false,false,false];
+    if(!d.review)d.review={left:'',love:'',next:''};
+    /* V2.1 食材库迁移：按名字补 subclass / 等级，加入新食材，保留用户已标记的库存状态 */
+    var idx=pantryIndex(),haveName={};
+    d.pantry.forEach(function(p){haveName[p.name]=1;});
+    /* 旧库独有项按归位表补进来（如鲜香菇、冷冻牛排） */
+    d.pantry.forEach(function(p){
+      var m=idx[p.name];
+      if(m){p.cat=m.cat;if(!p.sub||PANTRY_KEEP[p.name])p.sub=m.sub;if(!p.grade)p.grade=m.grade;}
+      else{p.sub=p.sub||'其他';p.grade=p.grade||'B';}
+    });
+    /* 新清单里的新食材补齐，去重 */
+    Object.keys(idx).forEach(function(n){
+      if(haveName[n])return;
+      var m=idx[n];
+      d.pantry.push({id:nid(),name:n,cat:m.cat,sub:m.sub,grade:m.grade,status:''});
+      haveName[n]=1;
+    });
+    return d;
+  }}}catch(e){}
+  return seed();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('保存失败');}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function findDish(name){for(var i=0;i<state.dishes.length;i++)if(state.dishes[i].name===name)return state.dishes[i];return null;}
+
+/* 早餐组合：从菜品库的早餐菜里取，凑一组，不固定几样 */
+function rand(a){return a[Math.floor(Math.random()*a.length)];}
+function hasTag(d,t){return (d.tags||[d.type]).indexOf(t)>=0;}
+/* 早餐项展开：复合早餐菜（三明治、手抓饼…）展开成它的食材，
+   同时带出它占用的类目，避免「三明治 + 鸡蛋」这种同类重复。 */
+function expandBF(n){
+  var d=findDish(n);
+  if(d&&(d.ings||[]).length>1){
+    var ings=[],cats=[];
+    d.ings.forEach(function(i){
+      if(ings.indexOf(i)<0)ings.push(i);
+      var c=bfCatOf(i);
+      if(c&&cats.indexOf(c)<0)cats.push(c);
+    });
+    if(cats.length)return {ings:ings,cats:cats};
+  }
+  var c=bfCatOf(n);
+  return {ings:[n],cats:c?[c]:[]};
+}
+/* ===== 早餐生成：类目优先 =====
+   规则：主食/蛋白质/果蔬/饮品 四类，每类最多出现一次；
+        每次随机决定用 2 / 3 / 4 类，每类各选一样，类目内绝不重复。 */
+function breakfastPool(fridge,have,sea){
+  var arr=state.dishes.filter(function(d){return hasTag(d,'早餐')&&(d.ings||[]).length;});
+  if(fridge){
+    var fit=arr.filter(function(d){return dishFit(d,have,sea).level>=1;});
+    if(fit.length)arr=fit;
+  }
+  return arr;
+}
+/* 每个类目的候选食材：早餐白名单 ∩ 食材库里真实有的（食材库没有的不选） */
+function catCandidates(ck){
+  var base=[];
+  for(var i=0;i<BCATS.length;i++)if(BCATS[i].k===ck)base=BCATS[i].items.slice();
+  var inPantry=base.filter(function(n){return state.pantry.some(function(p){return p.name===n;});});
+  /* 食材库里存在就用真实的；都不存在时退回白名单（保证随机模式也有得选） */
+  return inPantry.length?inPantry:base;
+}
+/* 类目 → 该类能提供的营养元素，用于「同餐互补」：优先挑还没覆盖到的营养 */
+function catNutri(ck){
+  if(ck==='staple')return ['carb'];
+  if(ck==='protein')return ['protein','calcium','iron'];
+  if(ck==='fruit')return ['vitamin','fiber'];
+  if(ck==='drink')return ['calcium'];
+  return [];
+}
+/* 生成一组早餐：先定用几个类目，再每类各选一样 */
+function genBreakfast(fridge,have,sea,avoid){
+  avoid=avoid||[];
+  /* 1) 决定这次用哪几个类目：2/3/4 类随机，主食与蛋白质优先入选（保证有碳水和蛋白） */
+  var want=2+Math.floor(Math.random()*3);   /* 2~4 */
+  var order=['staple','protein','fruit','drink'];
+  /* 主食、蛋白质先选；果蔬、饮品按 want 补齐 */
+  var chosen=order.slice(0,Math.min(2,want));
+  var rest=order.slice(2);
+  while(chosen.length<want&&rest.length){
+    /* 偏向补还没覆盖的营养，但保留随机性 */
+    var i=Math.floor(Math.random()*rest.length);
+    chosen.push(rest[i]);rest.splice(i,1);
+  }
+  /* 2) 每个类目各选一样，类目内不重复 */
+  var items=[],used={},cover={},guard=0;
+  for(var ci=0;ci<chosen.length&&guard<40;ci++){
+    var ck=chosen[ci];
+    if(used[ck])continue;
+    var cand=catCandidates(ck).filter(function(n){return items.indexOf(n)<0;});
+    /* 一周内尽量不重样：优先排除已用过的食材（若全被排除则放宽） */
+    if(avoid.length){
+      var fresh=cand.filter(function(n){return avoid.indexOf(n)<0;});
+      if(fresh.length)cand=fresh;
+    }
+    /* 冰箱模式：优先选有库存的 */
+    if(fridge){
+      var inHouse=cand.filter(function(n){return have[n];});
+      if(inHouse.length)cand=inHouse;
+    }
+    if(!cand.length)continue;
+    /* 优先选能补上「还没覆盖到的营养」的食材 */
+    var wantN=catNutri(ck);
+    var bonus=cand.filter(function(n){
+      var ns=ING_NUTRI[n]||[];
+      for(var q=0;q<ns.length;q++)if(wantN.indexOf(ns[q])>=0&&!cover[ns[q]])return true;
+      return false;
+    });
+    if(bonus.length)cand=bonus;
+    /* 选中的若是复合早餐菜（三明治等），展开成食材并占掉它涉及的类目，
+       避免后面再选到同类的蛋白质/果蔬，造成「三明治 + 鸡蛋」这种重复 */
+    var pick=rand(cand),ex=expandBF(pick);
+    var clash=ex.cats.some(function(c2){return used[c2];});
+    if(clash&&cand.length>1){
+      /* 与已用类目冲突 → 换一个候选 */
+      var alt=cand.filter(function(n){return n!==pick;});
+      if(alt.length){
+        pick=rand(alt);ex=expandBF(pick);
+        clash=ex.cats.some(function(c2){return used[c2];});
+      }
+    }
+    if(clash)continue;
+    /* 展开后总项数别超太多（最多 5 样），超了就跳过这个候选 */
+    if(items.length+ex.ings.length>5)continue;
+    ex.ings.forEach(function(i){if(items.indexOf(i)<0)items.push(i);});
+    ex.cats.forEach(function(c2){used[c2]=1;});
+    (ING_NUTRI[pick]||[]).forEach(function(k){cover[k]=1;});
+    ex.ings.forEach(function(i){(ING_NUTRI[i]||[]).forEach(function(k){cover[k]=1;});});
+    guard++;
+  }
+  if(!items.length){
+    /* 兜底：实在没得选，回到菜品库里的现成早餐菜（按类目去重，至少 2 类） */
+    var pool=breakfastPool(fridge,have,sea);
+    if(!pool.length)return {items:[],time:''};
+    var c2=pool.filter(function(d){return avoid.indexOf(d.name)<0;});
+    if(!c2.length)c2=pool;
+    var d=rand(c2);
+    var fs=[],fu={};
+    (d.ings||[]).forEach(function(n){
+      var cc=bfCatOf(n);
+      if(cc){if(fu[cc])return;fu[cc]=1;fs.push(n);}
+      else if(fs.indexOf(n)<0)fs.push(n);
+    });
+    if(fs.length<2){
+      /* 单样早餐 → 用白名单补一类，保证至少 2 类 */
+      var add1=catCandidates('protein').filter(function(n){return fs.indexOf(n)<0;});
+      if(add1.length)fs.push(rand(add1));
+    }
+    if(!fs.length)return {items:[],time:''};
+    return {items:fs,time:d.time||'',from:d.name,cats:Object.keys(fu)};
+  }
+  /* 3) 时长：按实际选中的食材估，最花时间的那样决定总时长 */
+  var BF_MIN={'吐司':3,'面包':3,'贝果':3,'牛角包':3,'燕麦':5,'三明治':5,'包子':5,'馒头':3,'花卷':5,'小馄饨':8,'馄饨':10,'饺子':10,'手抓饼':8,'面条':10,'米线':10,'玉米面条':10,'玉米':10,'红薯':15,'米饭':2,
+   '鸡蛋':5,'奶酪':2,'芝士片':2,'内酯豆腐':5,'香干':8,'即食鸡胸肉':2,'肉松':2,'虾':10,'虾仁':5,'海苔':2,'豆芽':5,
+   '香蕉':2,'苹果':2,'橙子':3,'蓝莓':2,'草莓':2,'火龙果':3,'西瓜':3,'牛油果':2,'小番茄':2,'小黄瓜':2,'黄瓜':2,'圣女果':2,'玉米粒':3,'豌豆':3,
+   '牛奶':1,'豆浆':3,'酸奶':2,'水':1,'咖啡（成人）':2};
+  var maxMin=2;
+  items.forEach(function(n){var m=BF_MIN[n];if(m&&m>maxMin)maxMin=m;});
+  var time=(maxMin<=3?'3～5 分钟':(maxMin<=6?'5～8 分钟':(maxMin<=10?'8～12 分钟':'12～18 分钟')));
+  /* 4) 名称：给这一组起个名字，方便识别 */
+  var nm=items.slice(0,2).join('＋')+(items.length>2?' 等 '+items.length+' 样':'');
+  return {items:items,time:time,from:nm,cats:chosen.filter(function(ck){return used[ck];})};
+}
+
+/* 自动生成菜品：从食材库里取真实食材，按家常菜规则起名 */
+var GEN_MEAT=['猪肉','牛肉','鸡肉','鸡翅','鸡腿','鸡胸肉'];
+var GEN_VEG=['番茄','土豆','青椒','洋葱','胡萝卜','白菜','芹菜','西兰花','花菜','莴笋','黄瓜','豆芽','包心菜','生菜'];
+var GEN_SOUP=['番茄','冬瓜','白萝卜','紫菜','鲜香菇','金针菇','海带丝','娃娃菜'];
+var GEN_STAPLE=['米饭','面条','馒头','玉米','红薯','饺子'];
+function genDish(){
+  var have=state.pantry.map(function(p){return p.name;});
+  var pool=function(arr){return arr.filter(function(n){return have.indexOf(n)>=0;});};
+  var meat=pool(GEN_MEAT),veg=pool(GEN_VEG),soup=pool(GEN_SOUP),staple=pool(GEN_STAPLE);
+  var kinds=[],t=Math.random();
+  if(meat.length&&veg.length)kinds.push('荤菜');
+  if(veg.length)kinds.push('素菜');
+  if(soup.length)kinds.push('汤');
+  if(staple.length)kinds.push('主食');
+  if(!kinds.length){toast('食材库里还没有可用的食材');return;}
+  var type=rand(kinds),name='',ings=[],time='';
+  if(type==='荤菜'){
+    var m=rand(meat),v=rand(veg);
+    var w=rand(['炒','炖','烧']);
+    name=v+w+m;
+    ings=[m,v,'生抽'];time='15～25 分钟';
+  }else if(type==='素菜'){
+    var vg=rand(veg),vw=rand(['清炒','蒜蓉','白灼','炒']);
+    name=vw+vg;ings=[vg];time='5～10 分钟';
+  }else if(type==='汤'){
+    var sp=rand(soup),partner=rand(['鸡蛋','内酯豆腐','鸡肉']);
+    name=sp+(partner==='鸡蛋'?'蛋花汤':partner+'汤');ings=[sp,partner];time='10～15 分钟';
+  }else{
+    var st=rand(staple);
+    name='蒸'+st;ings=[st];time=st==='米饭'||st==='馒头'?'20～30 分钟':'10～15 分钟';
+  }
+  if(state.dishes.some(function(d){return d.name===name;})){genDish();return;}
+  var autoTags=[type];
+  if(type==='主食'&&['面条','馒头','煎饺','蒸玉米','蒸红薯'].indexOf(name)>=0)autoTags.push('早餐');
+  var autoCat=({荤菜:'猪肉牛肉鸡类',素菜:'蔬菜豆制品类',汤:'汤类',主食:'主食简餐类'})[type]||'其他';
+  state.dishes.push({id:nid(),name:name,type:type,cat:autoCat,tags:autoTags,ings:ings,note:'自动生成',time:time,nutri:nutriOf(ings)});
+  state.dishFilter='全部';save();renderAll();toast('已生成：'+name);
+}
+
+/* 菜品库 */
+function renderDishes(){
+  document.getElementById('dishCount').textContent='共 '+state.dishes.length+' 道';
+  var f=state.dishFilter||'全部';
+  document.getElementById('dishFilter').innerHTML=['全部'].concat(DISH_CATS).map(function(t){
+    var n=t==='全部'?state.dishes.length:state.dishes.filter(function(d){return (d.cat||'')===t;}).length;
+    return '<span class="chip'+(f===t?' on':'')+'" data-dfilter="'+t+'">'+t+' '+n+'</span>';
+  }).join('');
+  var list=state.dishes.filter(function(d){return f==='全部'||(d.cat||'')===f;});
+  document.getElementById('dishGrid').innerHTML=list.length?list.map(function(d){
+    var tags=(d.tags||[d.type]).map(function(t){return '<span class="tp tp-'+t+'">'+t+'</span>';}).join('');
+    return '<div class="dish"><div class="nm">'+esc(d.name)+'</div><span class="tps">'+tags+'</span>'+
+      '<div class="ig">主料：'+esc((d.ings||[]).join('、')||'—')+'</div>'+
+      (d.note?'<div class="nt">'+esc(d.note)+'</div>':'')+
+      (d.time?'<span class="tm">⏱ '+esc(d.time)+'</span>':'')+
+      '<button class="ed" data-dedit="'+d.id+'">编辑</button></div>';
+  }).join(''):'<div class="empty" style="grid-column:1/-1">这个分类下还没有菜，换个分类或点右上角添加。</div>';
+}
+
+/* 食材库（只读目录：常购清单 + 营养标签，不显示库存/位置） */
+function renderIngredients(){
+  var cA=0,cB=0,cC=0;
+  state.pantry.forEach(function(p){var g=p.grade||'B';if(g==='A')cA++;else if(g==='C')cC++;else cB++;});
+  document.getElementById('ingCount').textContent='共 '+state.pantry.length+' 项';
+  document.getElementById('ingStat').innerHTML='<span class="grade A">A 常购 '+cA+'</span> <span class="grade B">B 灵活 '+cB+'</span> <span class="grade C">C 偶尔 '+cC+'</span>';
+  var q=(document.getElementById('ingSearch').value||'').trim();
+  var html='',groups={};
+  state.pantry.forEach(function(p){if(q&&p.name.indexOf(q)<0)return;(groups[p.cat]=groups[p.cat]||[]).push(p);});
+  Object.keys(groups).forEach(function(cat){
+    html+='<div class="pantrycat"><h3>'+esc(cat)+' · '+groups[cat].length+'</h3>';
+    var subs={},order=[];
+    groups[cat].forEach(function(p){var s=p.sub||'其他';if(!subs[s]){subs[s]=[];order.push(s);}subs[s].push(p);});
+    order.forEach(function(s){
+      html+='<div class="psub">'+esc(s)+'</div>';
+      subs[s].forEach(function(p){
+        var pnb=(ING_NUTRI[p.name]||[]).map(function(k){
+          return '<span class="nb'+(NUTRI_DEF[k]&&NUTRI_DEF[k].g==='fit'?' fit':'')+'">'+NUTRI_NAME[k]+'</span>';
+        }).join('');
+        var g=p.grade||'B';
+        html+='<div class="prow"><span class="grade '+g+'">'+g+'</span><span class="pn">'+esc(p.name)+'</span>'+
+          (pnb?'<span class="pnb">'+pnb+'</span>':'')+'</div>';
+      });
+    });
+    html+='</div>';
+  });
+  document.getElementById('ingList').innerHTML=html||'<div class="empty">没找到这个食材</div>';
+}
+
+/* 冰箱与库存：分区可视化 + 固定位置 + 当前库存 + 优先吃掉 */
+function renderFridge(){
+  var have=0,need=0,skip=0;
+  state.pantry.forEach(function(p){if(p.status==='have')have++;else if(p.status==='need')need++;else if(p.status==='skip')skip++;});
+  document.getElementById('fridgeCount').textContent='有 '+have+' · 补 '+need+' · 不买 '+skip;
+  /* 分区图：每格列出放在这格的食材（最多显示 6 个 + 剩余数） */
+  var byZone={};
+  state.pantry.forEach(function(p){
+    var z=state.fridge[p.id]||guessZone(p);
+    if(!z)return;(byZone[z]=byZone[z]||[]).push(p);
+  });
+  document.getElementById('fridgeMap').innerHTML=ZONES.map(function(z){
+    var arr=byZone[z.k]||[];
+    var haveArr=arr.filter(function(p){return p.status==='have';});
+    var show=arr.slice(0,6).map(function(p){
+      return esc(p.name)+(p.status==='have'?'<span style="color:#35462D">●</span>':p.status==='need'?'<span style="color:#993C1D">○</span>':'');
+    }).join('、');
+    var more=arr.length>6?' 等 '+arr.length+' 项':'';
+    var body=arr.length?(show+more+'<br><b>'+haveArr.length+' 项有库存</b>'):'<span class="empty">还没放食材</span>';
+    return '<div class="zslot '+z.t+'"><div class="zh">'+z.n+'</div><div class="zu">'+z.u+'</div>'+
+      '<div class="zc'+(arr.length?'':' empty')+'">'+body+'</div></div>';
+  }).join('');
+  /* 优先吃掉：标了「有」且放在冷藏（c*）的 */
+  var prio=state.pantry.filter(function(p){
+    if(p.status!=='have')return false;
+    var z=state.fridge[p.id]||guessZone(p);
+    return z&&z.indexOf('c')===0;
+  });
+  document.getElementById('prioBox').innerHTML='<b>优先吃掉</b>：标了「有」且放冷藏的食材（熟食剩菜、蔬菜水果先吃）。'+
+    (prio.length?'<div class="pl">'+prio.map(function(p){return '<span class="pit">'+esc(p.name)+' · '+esc(zoneName(state.fridge[p.id]||guessZone(p)))+'</span>';}).join('')+'</div>':'<div style="margin-top:6px;color:#8A6B28">还没标记，去下面勾「有」并选好位置。</div>');
+  document.getElementById('fridgeStat').innerHTML='有库存 <b>'+have+'</b>　需要补货 <b>'+need+'</b>　暂不购买 <b>'+skip+'</b>　未标记 <b>'+(state.pantry.length-have-need-skip)+'</b>';
+  /* 食材行：选位置 + 勾库存 */
+  var q=(document.getElementById('fridgeSearch').value||'').trim();
+  var html='',groups={};
+  state.pantry.forEach(function(p){if(q&&p.name.indexOf(q)<0)return;(groups[p.cat]=groups[p.cat]||[]).push(p);});
+  Object.keys(groups).forEach(function(cat){
+    html+='<div class="pantrycat"><h3>'+esc(cat)+' · '+groups[cat].length+'</h3>';
+    var subs={},order=[];
+    groups[cat].forEach(function(p){var s=p.sub||'其他';if(!subs[s]){subs[s]=[];order.push(s);}subs[s].push(p);});
+    order.forEach(function(s){
+      html+='<div class="psub">'+esc(s)+'</div>';
+      subs[s].forEach(function(p){
+        var cur=state.fridge[p.id]||guessZone(p);
+        var opts='<option value="">未定位</option>'+ZONES.map(function(z){
+          return '<option value="'+z.k+'"'+(cur===z.k?' selected':'')+'>'+z.n+'</option>';
+        }).join('');
+        var g=p.grade||'B';
+        html+='<div class="prow"><span class="grade '+g+'">'+g+'</span><span class="pn">'+esc(p.name)+'</span>'+
+          '<select data-loc="'+p.id+'" class="locsel" aria-label="'+esc(p.name)+'的位置">'+opts+'</select>'+
+          '<span class="seg3">'+
+          '<button data-status="'+p.id+':have" class="'+(p.status==='have'?'have':'')+'">有</button>'+
+          '<button data-status="'+p.id+':need" class="'+(p.status==='need'?'need':'')+'">补</button>'+
+          '<button data-status="'+p.id+':skip" class="'+(p.status==='skip'?'skip':'')+'">不买</button>'+
+          '</span></div>';
+      });
+    });
+    html+='</div>';
+  });
+  document.getElementById('fridgeList').innerHTML=html||'<div class="empty">没找到这个食材</div>';
+}
+
+/* 生成模式：现有食材 / 随机 */
+function haveSet(){
+  var s={};state.pantry.forEach(function(p){if(p.status==='have')s[p.name]=1;});return s;
+}
+function seasoningSet(){
+  var s={};state.pantry.forEach(function(p){if(p.cat==='调味品与厨房材料')s[p.name]=1;});return s;
+}
+function dishFit(d,have,sea){
+  var core=(d.ings||[]).filter(function(x){return x&&!sea[x];});
+  var missCore=core.filter(function(x){return !have[x];});
+  var missAll=(d.ings||[]).filter(function(x){return x&&!have[x];});
+  var level=missAll.length===0?2:(missCore.length===0?1:0);
+  return {level:level,miss:missAll,missCore:missCore};
+}
+function stockSig(){
+  return state.pantry.filter(function(p){return p.status==='have';}).map(function(p){return p.name;}).sort().join('|');
+}
+function renderMode(){
+  var m=state.weekMode==='random'?'random':'fridge';
+  document.getElementById('weekModeLabel').textContent='· '+(m==='random'?'随机生成 + 采购清单':'用现有食材生成');
+  document.querySelectorAll('#weekMode button').forEach(function(b){b.classList.toggle('on',b.dataset.wmode===m);});
+  var h=document.getElementById('modeHint'),g=state.genInfo;
+  h.className='modehint'+(m==='random'?' random':'');
+  if(m==='random'){
+    h.innerHTML='<b>随机模式</b>：不考虑家里现有食材，按一荤一素一汤随机搭配，生成后到「采购清单」一键汇总要买的东西。';
+  }else if(!g||g.mode!=='fridge'){
+    h.innerHTML='<b>现有食材模式</b>：只从你勾选「有库存」的食材能做出来的菜里生成，缺的调料会列进采购清单。先去「冰箱与库存」勾选，再点生成。';
+  }else if(Object.keys(haveSet()).length===0){
+    h.innerHTML='你还没勾选任何「有库存」的食材，本次先按随机生成了。去「冰箱与库存」勾选现有的菜和调料后再点生成，就能按现有食材配菜；或切到<b>随机生成 + 采购清单</b>模式。';
+  }else if(g.sig!==stockSig()){
+    h.innerHTML='库存标记有更新，点「生成一周菜单」按新库存重新配菜。上次生成：<b>'+g.ready+'/'+g.total+'</b> 道完全用现有食材。';
+  }else{
+    h.innerHTML='已按现有食材生成：本周 <b>'+g.ready+'/'+g.total+'</b> 道菜完全用现有食材做'+
+      (g.miss.length?'，还需补：<b>'+esc(g.miss.slice(0,10).join('、'))+(g.miss.length>10?' 等':'')+'</b>（已进采购清单）':'，调料也都齐，无需采购。');
+  }
+}
+function setMode(m){
+  state.weekMode=m;save();renderMode();
+  toast(m==='random'?'已切到随机生成 + 采购清单':'已切到用现有食材生成');
+}
+
+/* 一周菜单 */
+function renderWeek(){
+  if(!state.week){document.getElementById('weekWrap').innerHTML='<div class="empty">还没有本周菜单，点「生成一周菜单」开始。</div>';return;}
+  var h='<table class="week"><tr><th>日期</th><th>早餐</th><th>午餐</th><th>晚餐（一荤一素一汤）</th></tr>';
+  state.week.forEach(function(d,i){
+    h+='<tr><td class="day">'+d.day+'</td>';
+    h+='<td>'+breakfastCell(d,i)+'</td>';
+    h+='<td><button class="meal mode">'+esc(d.lunchMode)+'</button>'+d.lunch.map(function(n){return mealBtn(i,'lunch',n);}).join('')+'</td>';
+    h+='<td>'+d.dinner.map(function(n){return mealBtn(i,'dinner',n);}).join('')+'</td></tr>';
+  });
+  document.getElementById('weekWrap').innerHTML=h+'</table>';
+}
+function breakfastCell(d,i){
+  if(!d.breakfast||!d.breakfast.length)return '<button class="meal empty" data-bswap="'+i+'">＋ 生成一组</button>';
+  var names=d.breakfast.map(function(n){return '<span>'+esc(n)+'</span>';}).join('、');
+  var tm=d.btime?'<span class="btime">⏱ '+esc(d.btime)+'</span>':'';
+  return tm+'<div class="bcombo">'+names+'</div><button class="bswap" data-bswap="'+i+'">换一组</button>';
+}
+function swapBreakfast(i){
+  var fridge=state.weekMode!=='random',have=haveSet(),sea=seasoningSet();
+  /* avoid = 本周其他天已用过的早餐食材，保证换一组也不与别天重样 */
+  var bItems=[];
+  state.week.forEach(function(d,j){if(j!==i)(d.breakfast||[]).forEach(function(x){if(bItems.indexOf(x)<0)bItems.push(x);});});
+  var b=genBreakfast(fridge,have,sea,bItems);
+  if(!b.items.length){toast('没有可用的早餐搭配');return;}
+  var day=state.week[i];
+  day.breakfast=b.items;day.btime=b.time;day.bfrom=b.from||'';
+  state.genInfo=null;save();renderWeek();renderShop();renderMode();toast(day.day+'早餐已换成：'+b.items.join(' + '));
+}
+function mealBtn(i,meal,name){
+  if(!name)return '';
+  var d=findDish(name),tm=d&&d.time?'<small class="mt">⏱ '+esc(d.time)+'</small>':'';
+  return '<button class="meal" data-meal="'+i+':'+meal+':'+esc(name)+'">'+esc(name)+tm+'</button>';
+}
+function genWeek(){
+  var fridge=state.weekMode!=='random';
+  var have=haveSet(),sea=seasoningSet();
+  var pools={};TYPES.forEach(function(t){pools[t]=state.dishes.filter(function(d){return hasTag(d,t);});});
+  var used={},missAll={},ready=0,total=0;
+  /* 营养搭配只在生成时用，不写进菜单显示。原则：同一餐营养互补、一周覆盖均衡。 */
+  var cover={};
+  function fitScore(d,slot){
+    var s=0,n=0;
+    nutriTags(d).forEach(function(k){
+      if(!NUTRI_DEF[k]||NUTRI_DEF[k].g!=='fit')return;
+      n++;
+      var c=cover[k]||0;
+      s+=(c?0:5)+(5-Math.min(5,c));
+      if(slot.indexOf(k)>=0)s-=4;
+    });
+    return s+(n?0:1);
+  }
+  function pick(t,slot){
+    slot=slot||[];
+    var arr=pools[t]||[];if(!arr.length)return null;
+    var cand=arr;
+    if(fridge){
+      var good=arr.filter(function(d){return dishFit(d,have,sea).level>=1;});
+      if(good.length)cand=good;
+    }
+    var min=Math.min.apply(null,cand.map(function(d){return used[d.id]||0;}));
+    var c0=cand.filter(function(d){return (used[d.id]||0)===min;});
+    var best=Math.max.apply(null,c0.map(function(d){return fitScore(d,slot);}));
+    var c=rand(c0.filter(function(d){return fitScore(d,slot)===best;}));
+    used[c.id]=(used[c.id]||0)+1;
+    nutriTags(c).forEach(function(k){if(NUTRI_DEF[k]&&NUTRI_DEF[k].g==='fit')cover[k]=(cover[k]||0)+1;});
+    if(fridge){
+      total++;
+      var fit=dishFit(c,have,sea);
+      if(fit.level===2)ready++;
+      fit.miss.forEach(function(x){missAll[x]=1;});
+    }
+    return c;
+  }
+  function names(arr){return arr.filter(Boolean).map(function(d){return d.name;});}
+  function slotOf(arr){
+    var s=[];
+    arr.filter(Boolean).forEach(function(d){nutriTags(d).forEach(function(k){if(s.indexOf(k)<0)s.push(k);});});
+    return s;
+  }
+  var modes=['一人食','一人食','面食简餐','外出/灵活','一人食','外出/灵活','一人食'];
+  var bItems=[];
+  state.week=DAYS.map(function(day,i){
+    var mode=modes[i],lunch=[];
+    if(mode==='一人食'){
+      var st=pick('主食'),vg=pick('素菜',st?slotOf([st]):[]);
+      lunch=[st,vg].filter(Boolean);
+    }else if(mode==='面食简餐'){
+      lunch=[pick('主食')].filter(Boolean);
+    }
+    var b=genBreakfast(fridge,have,sea,bItems);
+    b.items.forEach(function(x){if(bItems.indexOf(x)<0)bItems.push(x);});
+    if(fridge&&b.items.length){
+      total++;
+      var allHave=b.items.every(function(x){return have[x];});
+      if(allHave)ready++;
+      else b.items.forEach(function(x){if(!have[x])missAll[x]=1;});
+    }
+    var mn=pick('荤菜'),vn=pick('素菜',mn?slotOf([mn]):[]),sn=pick('汤',slotOf([mn,vn]));
+    return {day:day,breakfast:b.items,btime:b.time,bfrom:b.from||'',lunch:names(lunch),lunchMode:mode,dinner:names([mn,vn,sn])};
+  });
+  state.genInfo=fridge?{mode:'fridge',sig:stockSig(),ready:ready,total:total,miss:Object.keys(missAll)}:{mode:'random'};
+  state.bought={};save();renderWeek();renderShop();renderMode();
+  toast(fridge?'已按营养搭配生成（用现有食材），点格子可换菜':'已按营养搭配随机生成，点格子可换菜');
+}
+
+/* 采购清单 */
+function needList(){
+  var need={},pmap={};
+  state.pantry.forEach(function(p){pmap[p.name]=p;});
+  function add(ing,src){
+    if(!need[ing])need[ing]={name:ing,from:[],status:'',grade:(pmap[ing]&&pmap[ing].grade)||'B'};
+    if(need[ing].from.indexOf(src)<0)need[ing].from.push(src);
+  }
+  if(state.week)state.week.forEach(function(d){
+    /* 早餐是「类目组合」，每一项本身是食材；若命中菜品库里的菜（三明治等），展开成它的食材 */
+    (d.breakfast||[]).forEach(function(n){
+      var bd=findDish(n);
+      if(bd&&(bd.ings||[]).length&&bd.ings.length!==1){
+        bd.ings.forEach(function(ing){add(ing,bd.name);});
+      }else{
+        add(n,'早餐');
+      }
+    });
+    [d.lunch,d.dinner].forEach(function(meal){
+      (meal||[]).forEach(function(n){
+        var dish=findDish(n);
+        var ings=dish?(dish.ings||[]):[n];
+        ings.forEach(function(ing){add(ing,dish?dish.name:n);});
+      });
+    });
+  });
+  /* A 类常购：标了「需补货」的，即使不在本周菜单里也进清单（定期检查、按需补货） */
+  state.pantry.forEach(function(p){if(p.grade==='A'&&p.status==='need')add(p.name,'常购补货');});
+  state.pantry.forEach(function(p){if(need[p.name]){need[p.name].status=p.status;need[p.name].grade=p.grade||'B';}});
+  var order={need:0,'':1,skip:2,have:3},gorder={A:0,B:1,C:2};
+  return Object.keys(need).map(function(k){return need[k];}).sort(function(a,b){
+    var s=(order[a.status]==null?1:order[a.status])-(order[b.status]==null?1:order[b.status]);
+    if(s)return s;
+    return (gorder[a.grade]==null?1:gorder[a.grade])-(gorder[b.grade]==null?1:gorder[b.grade]);
+  });
+}
+function renderShop(){
+  var list=needList().filter(function(x){return x.status!=='have';});
+  document.getElementById('shopCount').textContent=list.length+' 项待买';
+  document.getElementById('shopList').innerHTML=list.length?list.map(function(x){
+    var key=x.name;
+    return '<div class="shoprow'+(state.bought[key]?' done':'')+'">'+
+      '<input type="checkbox" data-buy="'+esc(key)+'"'+(state.bought[key]?' checked':'')+'>'+
+      '<div class="sx"><b>'+esc(x.name)+'</b><small>用于：'+esc(x.from.join('、'))+'</small></div>'+
+      '<span class="grade '+(x.grade||'B')+'">'+(x.grade||'B')+'</span>'+
+      '<span class="stag '+(x.status||'')+'">'+(x.status==='need'?'需补货':x.status==='skip'?'暂不购买':'待确认')+'</span></div>';
+  }).join(''):'<div class="empty">还没有菜单，或需要买的都已标记「有库存」。</div>';
+}
+
+/* 弹窗 */
+function openDish(id){
+  modalCtx={kind:'dish',id:id};
+  var d=id?state.dishes.filter(function(x){return x.id===id;})[0]:null;
+  document.getElementById('mTitle').textContent=d?'编辑菜品':'添加菜品';
+  var curTags=d?(d.tags||[d.type]):['早餐'];
+  window._tagPick=curTags.slice();
+  var curNutri=d?nutriTags(d):[];
+  window._nutriPick=curNutri.slice();
+  var curCat=d?(d.cat||DISH_CATS[0]):DISH_CATS[0];
+  document.getElementById('mBody').innerHTML=
+    '<div class="fld"><label>菜名</label><input id="dName" value="'+esc(d?d.name:'')+'" placeholder="例如：番茄炒蛋"></div>'+
+    '<div class="fld"><label>菜品分类</label><select id="dCat">'+DISH_CATS.map(function(c){
+      return '<option value="'+c+'"'+(curCat===c?' selected':'')+'>'+c+'</option>';
+    }).join('')+'</select></div>'+
+    '<div class="fld"><label>餐次标签（可多选，决定进哪一餐）</label><div class="chips" id="tagChips">'+TYPES.map(function(t){
+      return '<span class="chip'+(curTags.indexOf(t)>=0?' on':'')+'" data-tag="'+t+'">'+t+'</span>';
+    }).join('')+'</div></div>'+
+    '<div class="fld"><label>营养标签（可多选，两组视角）</label>'+
+      '<div class="ntitle">食物类别</div><div class="chips" id="nutriChips">'+NUTRI_CAT.map(function(x){
+        return '<span class="chip nchip'+(curNutri.indexOf(x.k)>=0?' on':'')+'" data-ntag="'+x.k+'" title="'+x.desc+'">'+x.n+'</span>';
+      }).join('')+'</div>'+
+      '<div class="ntitle">营养元素（营养师 / 健身视角）</div><div class="chips" id="nutriFitChips">'+NUTRI_FIT.map(function(x){
+        return '<span class="chip nchip fit'+(curNutri.indexOf(x.k)>=0?' on':'')+'" data-ntag="'+x.k+'" title="'+x.desc+'">'+x.n+'</span>';
+      }).join('')+'</div></div>'+
+    '<div class="fld"><label>主要食材（用顿号或逗号分隔）</label><input id="dIng" value="'+esc(d?(d.ings||[]).join('、'):'')+'" placeholder="番茄、鸡蛋"></div>'+
+    '<div class="fld"><label>制作时长（可留空）</label><input id="dTime" value="'+esc(d?d.time||'':'')+'" placeholder="例如：5～10 分钟 / 提前准备"></div>'+
+    '<div class="fld"><label>备注</label><textarea id="dNote" placeholder="可留空">'+esc(d?d.note:'')+'</textarea></div>';
+  document.getElementById('mDel').hidden=!d;
+  document.getElementById('mask').hidden=false;
+}
+function openPick(i,meal,name){
+  modalCtx={kind:'pick',i:i,meal:meal,name:name};
+  var d=findDish(name),tags=d?(d.tags||[d.type]):['早餐'];
+  /* 列出与当前菜任一标签相同的菜（多标签 → 更多可换选项） */
+  var list=state.dishes.filter(function(x){return (x.tags||[x.type]).some(function(t){return tags.indexOf(t)>=0;});});
+  if(!list.length)list=state.dishes;
+  document.getElementById('mTitle').textContent='换一道'+(meal==='dinner'?'（晚餐格）':'')+'：'+tags.join('/');
+  document.getElementById('mBody').innerHTML='<div class="picklist">'+list.map(function(x){
+    return '<button class="pick" data-pick="'+x.id+'">'+esc(x.name)+(x.time?'<small class="pt">⏱ '+esc(x.time)+'</small>':'')+'</button>';
+  }).join('')+'</div>';
+  document.getElementById('mDel').hidden=true;
+  document.getElementById('mask').hidden=false;
+}
+function closeModal(){document.getElementById('mask').hidden=true;modalCtx=null;}
+function saveModal(){
+  if(!modalCtx||modalCtx.kind!=='dish')return;
+  var n=document.getElementById('dName').value.trim();
+  if(!n){toast('菜名不能为空');return;}
+  var tags=window._tagPick&&window._tagPick.length?window._tagPick.slice():['主食'];
+  var t=tags[0];
+  var nutri=(window._nutriPick||[]).slice();
+  var cat=document.getElementById('dCat').value;
+  var ings=document.getElementById('dIng').value.split(/[、,，]/).map(function(x){return x.trim();}).filter(Boolean);
+  var note=document.getElementById('dNote').value.trim();
+  var time=document.getElementById('dTime').value.trim();
+  if(modalCtx.id){
+    var d=state.dishes.filter(function(x){return x.id===modalCtx.id;})[0];
+    d.name=n;d.type=t;d.cat=cat;d.tags=tags;d.ings=ings;d.note=note;d.time=time;d.nutri=nutri;
+  }else{
+    state.dishes.push({id:nid(),name:n,type:t,cat:cat,tags:tags,ings:ings,note:note,time:time,nutri:nutri});
+  }
+  save();closeModal();renderAll();toast('已保存');
+}
+function delDish(id){
+  var d=state.dishes.filter(function(x){return x.id===id;})[0];if(!d)return;
+  if(!confirm('删除菜品「'+d.name+'」？'))return;
+  state.dishes=state.dishes.filter(function(x){return x.id!==id;});
+  save();closeModal();renderAll();toast('已删除');
+}
+
+/* 周日家庭饮食管理日：4 步固定流程（可勾选） */
+var SUNDAY_STEPS=['盘点冰箱库存（看现有食材、优先消耗什么）','制定 7 天菜单（早餐＋午餐＋晚餐）','生成采购清单（缺什么买什么，避免重复囤货）','采购与食材整理（分装、冷藏、冷冻、备餐）'];
+function renderSunday(){
+  var done=0;state.sunday.forEach(function(x){if(x)done++;});
+  document.getElementById('sundayBox').innerHTML='<h4>每周日 · 家庭饮食管理日　'+done+'/4</h4>'+
+    '<div class="sd">周日统一规划，周一至周六按菜单灵活执行、优先消耗现有食材。</div>'+
+    SUNDAY_STEPS.map(function(s,i){
+      return '<label class="srow'+(state.sunday[i]?' done':'')+'"><input type="checkbox" data-sun="'+i+'"'+(state.sunday[i]?' checked':'')+'><span>'+(i+1)+'. '+esc(s)+'</span></label>';
+    }).join('');
+}
+/* 每周复盘 */
+function renderReview(){
+  document.getElementById('reviewBox').innerHTML='<h4>每周复盘</h4>'+
+    '<label>哪些食材没用完？</label><input data-review="left" value="'+esc(state.review.left)+'" placeholder="例如：香菜、半棵白菜">'+
+    '<label>哪些菜品受欢迎？</label><input data-review="love" value="'+esc(state.review.love)+'" placeholder="例如：番茄炒蛋、莲藕排骨汤">'+
+    '<label>下周采购和菜单怎么调整？</label><input data-review="next" value="'+esc(state.review.next)+'" placeholder="例如：少买叶菜，多备鸡蛋">';
+}
+function renderAll(){renderIngredients();renderDishes();renderFridge();renderWeek();renderShop();renderMode();renderSunday();renderReview();}
+function setTab(t){
+  ['ingredients','dishes','fridge','week','shop'].forEach(function(x){document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)).hidden=(x!==t);});
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var tb=t.closest('.tabs button');if(tb){setTab(tb.dataset.tab);return;}
+  var df=t.closest('[data-dfilter]');if(df){state.dishFilter=df.dataset.dfilter;save();renderDishes();return;}
+  var de=t.closest('[data-dedit]');if(de){openDish(de.dataset.dedit);return;}
+  var tg=t.closest('[data-tag]');if(tg&&window._tagPick){
+    var name=tg.dataset.tag,ix=window._tagPick.indexOf(name);
+    if(ix<0)window._tagPick.push(name);else if(window._tagPick.length>1)window._tagPick.splice(ix,1);
+    document.querySelectorAll('#tagChips .chip').forEach(function(b){b.classList.toggle('on',window._tagPick.indexOf(b.dataset.tag)>=0);});
+    return;
+  }
+  var nt=t.closest('[data-ntag]');if(nt&&window._nutriPick){
+    var nk=nt.dataset.ntag,ix2=window._nutriPick.indexOf(nk);
+    if(ix2<0)window._nutriPick.push(nk);else window._nutriPick.splice(ix2,1);
+    document.querySelectorAll('#nutriChips .chip,#nutriFitChips .chip').forEach(function(b){b.classList.toggle('on',window._nutriPick.indexOf(b.dataset.ntag)>=0);});
+    return;
+  }
+  var st=t.closest('[data-status]');if(st){var a=st.dataset.status.split(':'),p=state.pantry.filter(function(x){return x.id===a[0];})[0];p.status=(p.status===a[1]?'':a[1]);save();renderFridge();renderShop();renderMode();return;}
+  var wm=t.closest('[data-wmode]');if(wm){setMode(wm.dataset.wmode);return;}
+  var bs=t.closest('[data-bswap]');if(bs){swapBreakfast(+bs.dataset.bswap);return;}
+  var ml=t.closest('[data-meal]');if(ml){var b=ml.dataset.meal.split(':');openPick(+b[0],b[1],b[2]);return;}
+  var pk=t.closest('[data-pick]');if(pk){
+    var d=state.dishes.filter(function(x){return x.id===pk.dataset.pick;})[0];
+    var day=state.week[modalCtx.i],arr=day[modalCtx.meal];
+    var idx=arr.indexOf(modalCtx.name);if(idx<0)arr.push(d.name);else arr[idx]=d.name;
+    state.genInfo=null;save();closeModal();renderWeek();renderShop();renderMode();toast('已换成：'+d.name);return;
+  }
+  var by=t.closest('[data-buy]');if(by){state.bought[by.dataset.buy]=by.checked;save();renderShop();return;}
+  var ac=t.closest('[data-act]');if(ac){act(ac.dataset.act);}
+});
+function act(a){
+  switch(a){
+    case 'dish-gen':genDish();break;
+    case 'dish-add':openDish(null);break;
+    case 'gen-week':genWeek();break;
+    case 'clear-week':if(confirm('清空本周菜单？')){state.week=null;state.bought={};state.genInfo=null;save();renderWeek();renderShop();renderMode();toast('已清空');}break;
+    case 'gen-shop':renderShop();toast('已按当前菜单和库存更新');break;
+    case 'fridge-reset':if(confirm('清空所有库存标记？（冰箱位置保留）')){state.pantry.forEach(function(p){p.status='';});save();renderFridge();renderShop();renderMode();toast('已清空标记');}break;
+  }
+}
+document.getElementById('ingSearch').addEventListener('input',renderIngredients);
+document.getElementById('fridgeSearch').addEventListener('input',renderFridge);
+document.addEventListener('change',function(e){
+  var el=e.target;
+  var ls=el.closest?el.closest('[data-loc]'):null;
+  if(ls){state.fridge[ls.dataset.loc]=ls.value;save();renderFridge();return;}
+  var su=el.closest?el.closest('[data-sun]'):null;
+  if(su){state.sunday[+su.dataset.sun]=su.checked;save();renderSunday();return;}
+  var rv=el.closest?el.closest('[data-review]'):null;
+  if(rv){state.review[rv.dataset.review]=rv.value;save();return;}
+});
+document.getElementById('mCancel').onclick=closeModal;
+document.getElementById('mSave').onclick=saveModal;
+document.getElementById('mDel').onclick=function(){if(modalCtx&&modalCtx.kind==='dish')delDish(modalCtx.id);};
+document.getElementById('mask').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+state=load();renderAll();setTab('ingredients');save();
+})();
+</script>
+</body>
+</html>
