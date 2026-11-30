@@ -73,6 +73,18 @@
   .bswap:hover{text-decoration:underline}
   .search{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12px;font-family:inherit;background:#FDFDFC;outline:none;margin-bottom:11px}
   .search:focus{border-color:#9FB89E}
+  .mybox{background:linear-gradient(180deg,#F3F8EF,#FBFDF9);border:1px solid #CFE0C2;border-radius:12px;padding:12px 13px;margin-bottom:14px}
+  .mybox h3{margin:0 0 3px;font-size:13px;color:var(--green2);font-weight:700}
+  .mybox .mh{font-size:10.5px;color:#6E7D60;margin-bottom:9px;line-height:1.6}
+  .mybox .mchips{display:flex;flex-wrap:wrap;gap:6px}
+  .mybox .mchip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #BED3B3;border-radius:8px;padding:5px 8px;font-size:11.5px;color:#35462D}
+  .mybox .mchip .mx{border:0;background:none;color:#9AA890;font-size:13px;cursor:pointer;padding:0 1px;line-height:1}
+  .mybox .mchip .mx:hover{color:#993C1D}
+  .mybox .mempty{font-size:11px;color:#8A9A7E;padding:6px 0}
+  .addingest{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+  .addingest textarea{flex:1;min-width:150px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;font-family:inherit;background:#fff;outline:none;resize:vertical;min-height:36px;max-height:120px}
+  .addingest textarea:focus{border-color:#9FB89E}
+  .btn.sm{padding:7px 12px;font-size:11.5px;min-height:36px}
   .pantrycat{margin-bottom:15px}
   .pantrycat h3{margin:0 0 8px;font-size:12px;font-weight:650;color:var(--green2)}
   .psub{font-size:10.5px;color:var(--muted);margin:8px 0 4px;padding-left:2px;letter-spacing:.3px}
@@ -82,7 +94,9 @@
   .grade.C{background:#F1EFE8;color:#5F5E5A}
   .prow{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:5px;background:#fff}
   .prow .pn{flex:1;font-size:12.5px}
-  .prow .pnb{display:flex;gap:3px;flex-wrap:wrap;max-width:52%}
+  .prow .pnb{display:flex;gap:3px;flex-wrap:wrap;max-width:35%}
+  .prow .ihave{border:1px solid #CFE0C2;background:#F4F8F0;color:#5A704E;border-radius:7px;font-size:10.5px;padding:5px 8px;cursor:pointer;font-family:inherit;min-height:30px;white-space:nowrap;flex:none}
+  .prow .ihave.on{background:#DDEBD3;color:#2F4527;border-color:#AFC9A0;font-weight:600}
   .stat{background:#F3F3EE;border-radius:9px;padding:7px 11px;font-size:11.5px;color:#5E5D57}
   .stat b{color:var(--ink)}
   .locsel{border:1px solid var(--line);background:#FDFDFC;border-radius:7px;font-size:10.5px;padding:5px 4px;color:#5E5D57;font-family:inherit;max-width:104px;min-height:30px;cursor:pointer}
@@ -184,6 +198,15 @@
 
   <div class="panel" id="tabIngredients">
     <div class="bar"><h2>食材库 <span class="sub" id="ingCount"></span></h2></div>
+    <div class="mybox">
+      <h3>🛒 本周现有食材（我的食材）</h3>
+      <div class="mh">标了「有」的食材都集中在这里——生成菜单就优先用这些。从下面大纲点「＋我有」，或直接在这里添加。</div>
+      <div class="mchips" id="myIngChips"></div>
+      <div class="addingest">
+        <textarea id="myIngInput" rows="1" placeholder="添加我的食材，例如：西兰花（一行一个，可批量粘贴）" aria-label="添加我的食材"></textarea>
+        <button class="btn primary sm" data-act="mying-add">＋ 添加</button>
+      </div>
+    </div>
     <div class="note"><b>家庭常购食材库 V2.1</b>｜平时会买、会吃的食材总目录，<b>不代表当前库存</b>（当前库存去「冰箱与库存」勾）。按「大类 → 子类 → 食材」。等级：<b>A 常购</b>（定期查、按需补）、<b>B 灵活</b>（按菜单买）、<b>C 偶尔</b>（想吃再买）。食材后小标签＝营养属性（绿＝食物类别，蓝＝营养元素），后台搭配菜单用。</div>
     <div class="stat" id="ingStat" style="display:inline-block;margin-bottom:12px"></div>
     <input class="search" id="ingSearch" placeholder="搜索食材，例如：番茄 / 酱油" aria-label="搜索食材">
@@ -868,15 +891,41 @@ function renderDishes(){
 }
 
 /* 食材库（只读目录：常购清单 + 营养标签，不显示库存/位置） */
+/* 添加「我的食材」：大纲没有的新食材也进总库（cat=我的食材），默认算现有（status=have）。
+   已存在的名字不重复建，只标成「有」；支持换行/逗号/顿号/分号批量粘贴。 */
+function addMyIngredient(){
+  var el=document.getElementById('myIngInput');
+  var raw=(el.value||'').trim();
+  if(!raw){toast('先输入食材名');el.focus();return;}
+  var names=raw.split(/[\n,，、;；]+/).map(function(s){return s.trim();}).filter(Boolean);
+  var added=0,already=0;
+  names.forEach(function(nm){
+    var found=null;
+    state.pantry.forEach(function(p){if(p.name===nm)found=p;});
+    if(found){if(found.status!=='have'){found.status='have';added++;}else already++;return;}
+    state.pantry.push({id:nid(),name:nm,cat:'我的食材',sub:'我添加的',grade:'B',status:'have'});
+    added++;
+  });
+  el.value='';
+  save();renderIngredients();renderFridge();renderShop();renderMode();
+  toast('已加入现有食材 '+added+' 项'+(already?'（'+already+' 项本来就有）':''));
+}
 function renderIngredients(){
-  var cA=0,cB=0,cC=0;
-  state.pantry.forEach(function(p){var g=p.grade||'B';if(g==='A')cA++;else if(g==='C')cC++;else cB++;});
-  document.getElementById('ingCount').textContent='共 '+state.pantry.length+' 项';
+  var cA=0,cB=0,cC=0,have=0;
+  state.pantry.forEach(function(p){var g=p.grade||'B';if(g==='A')cA++;else if(g==='C')cC++;else cB++;if(p.status==='have')have++;});
+  document.getElementById('ingCount').textContent='共 '+state.pantry.length+' 项 · 现有 '+have+' 项';
   document.getElementById('ingStat').innerHTML='<span class="grade A">A 常购 '+cA+'</span> <span class="grade B">B 灵活 '+cB+'</span> <span class="grade C">C 偶尔 '+cC+'</span>';
+  /* 本周现有食材：所有标「有」的集中显示，点 × 可移出 */
+  var mine=state.pantry.filter(function(p){return p.status==='have';});
+  document.getElementById('myIngChips').innerHTML=mine.length
+    ?mine.map(function(p){return '<span class="mchip">'+esc(p.name)+'<button class="mx" data-mydel="'+p.id+'" title="移出现有食材">×</button></span>';}).join('')
+    :'<div class="mempty">还没有现有食材。从下面大纲点「＋我有」，或在上面输入添加。</div>';
   var q=(document.getElementById('ingSearch').value||'').trim();
   var html='',groups={};
   state.pantry.forEach(function(p){if(q&&p.name.indexOf(q)<0)return;(groups[p.cat]=groups[p.cat]||[]).push(p);});
-  Object.keys(groups).forEach(function(cat){
+  var cats=Object.keys(groups);
+  cats.sort(function(a,b){if(a==='我的食材')return -1;if(b==='我的食材')return 1;return 0;});
+  cats.forEach(function(cat){
     html+='<div class="pantrycat"><h3>'+esc(cat)+' · '+groups[cat].length+'</h3>';
     var subs={},order=[];
     groups[cat].forEach(function(p){var s=p.sub||'其他';if(!subs[s]){subs[s]=[];order.push(s);}subs[s].push(p);});
@@ -888,7 +937,8 @@ function renderIngredients(){
         }).join('');
         var g=p.grade||'B';
         html+='<div class="prow"><span class="grade '+g+'">'+g+'</span><span class="pn">'+esc(p.name)+'</span>'+
-          (pnb?'<span class="pnb">'+pnb+'</span>':'')+'</div>';
+          (pnb?'<span class="pnb">'+pnb+'</span>':'')+
+          '<button class="ihave'+(p.status==='have'?' on':'')+'" data-ihave="'+p.id+'" title="标为现有食材 / 取消">'+(p.status==='have'?'✓已有':'＋我有')+'</button></div>';
       });
     });
     html+='</div>';
@@ -1265,7 +1315,15 @@ document.addEventListener('click',function(e){
     document.querySelectorAll('#nutriChips .chip,#nutriFitChips .chip').forEach(function(b){b.classList.toggle('on',window._nutriPick.indexOf(b.dataset.ntag)>=0);});
     return;
   }
-  var st=t.closest('[data-status]');if(st){var a=st.dataset.status.split(':'),p=state.pantry.filter(function(x){return x.id===a[0];})[0];p.status=(p.status===a[1]?'':a[1]);save();renderFridge();renderShop();renderMode();return;}
+  var md=t.closest('[data-mydel]');if(md){
+    var mp=state.pantry.filter(function(x){return x.id===md.dataset.mydel;})[0];
+    if(mp){mp.status='';save();renderIngredients();renderFridge();renderShop();renderMode();toast('已移出现有食材：'+mp.name);}return;
+  }
+  var ih=t.closest('[data-ihave]');if(ih){
+    var ip=state.pantry.filter(function(x){return x.id===ih.dataset.ihave;})[0];
+    if(ip){ip.status=(ip.status==='have'?'':'have');save();renderIngredients();renderFridge();renderShop();renderMode();toast(ip.status==='have'?'已加入现有食材：'+ip.name:'已移出现有食材：'+ip.name);}return;
+  }
+  var st=t.closest('[data-status]');if(st){var a=st.dataset.status.split(':'),p=state.pantry.filter(function(x){return x.id===a[0];})[0];p.status=(p.status===a[1]?'':a[1]);save();renderIngredients();renderFridge();renderShop();renderMode();return;}
   var wm=t.closest('[data-wmode]');if(wm){setMode(wm.dataset.wmode);return;}
   var bs=t.closest('[data-bswap]');if(bs){swapBreakfast(+bs.dataset.bswap);return;}
   var ml=t.closest('[data-meal]');if(ml){var b=ml.dataset.meal.split(':');openPick(+b[0],b[1],b[2]);return;}
@@ -1280,15 +1338,17 @@ document.addEventListener('click',function(e){
 });
 function act(a){
   switch(a){
+    case 'mying-add':addMyIngredient();break;
     case 'dish-gen':genDish();break;
     case 'dish-add':openDish(null);break;
     case 'gen-week':genWeek();break;
     case 'clear-week':if(confirm('清空本周菜单？')){state.week=null;state.bought={};state.genInfo=null;save();renderWeek();renderShop();renderMode();toast('已清空');}break;
     case 'gen-shop':renderShop();toast('已按当前菜单和库存更新');break;
-    case 'fridge-reset':if(confirm('清空所有库存标记？（冰箱位置保留）')){state.pantry.forEach(function(p){p.status='';});save();renderFridge();renderShop();renderMode();toast('已清空标记');}break;
+    case 'fridge-reset':if(confirm('清空所有库存标记？（冰箱位置保留）')){state.pantry.forEach(function(p){p.status='';});save();renderIngredients();renderFridge();renderShop();renderMode();toast('已清空标记');}break;
   }
 }
 document.getElementById('ingSearch').addEventListener('input',renderIngredients);
+document.getElementById('myIngInput').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addMyIngredient();}});
 document.getElementById('fridgeSearch').addEventListener('input',renderFridge);
 document.addEventListener('change',function(e){
   var el=e.target;
