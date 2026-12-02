@@ -383,6 +383,17 @@
   .tipbody .tipl em{font-style:normal;font-weight:600;flex:0 0 50px;color:#4F6B45}
   .tipbody .tiptheme em{color:#7A6A9C}.tipbody .tipshoot em{color:#B4883F}
   .tipbody .pickup{color:#A24A3E;margin-top:4px}
+  /* 全天灵活主题活动：只读参考区，无勾选框、不生成任务、不进统计 */
+  .flexzone{margin:0 0 12px;border:1px solid #E6DCC6;border-radius:10px;background:#FFFDF7;padding:8px 11px}
+  .flexzone .fxhead{font-size:10.5px;color:#8B8A82;cursor:pointer;user-select:none;display:flex;gap:8px;align-items:center}
+  .flexzone .fxhead b{color:#6E6D67;font-weight:600}
+  .flexzone .fxhead .tiparw{margin-left:auto;color:#B0AFA6;transition:transform .15s}
+  .flexzone.open .fxhead .tiparw{transform:rotate(180deg)}
+  .flexzone .fxbody{display:none;margin-top:7px}
+  .flexzone.open .fxbody{display:block}
+  .flexzone .fxgrp{display:flex;gap:7px;align-items:flex-start;margin-bottom:5px;font-size:10px;line-height:1.6}
+  .flexzone .fxgrp em{font-style:normal;font-weight:600;color:#4F6B45;flex:0 0 62px}
+  .flexzone .fxgrp span{color:#7A7972}
   .mini.theme{background:#FBF3DF;border-color:#E8D5A8;color:#8B6B2A;font-weight:600}
   .rhyentry{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
   .rhyentry button{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:10px;padding:3px 8px;color:#5E5D57;cursor:pointer;font-family:inherit}
@@ -920,7 +931,7 @@
 
 /* ===== 版本更新中心（独立模块，不依赖页面内部函数） ===== */
 (function(){
-  var APP_INFO={"v": "1.4.2", "date": "2026-12-02 23:25", "notes": [{"v": "1.4.2", "date": "2026-12-02 23:25", "t": "修正上一版理解偏差：月/周视图按需求只显示主题（🎯），隐藏全部执行细节与「+N 项（含细节）」提示；日常执行细节仍在日视图时段格完整呈现。"},{"v": "1.4.1", "date": "2026-12-02 23:05", "t": "修复月/周视图只显示主题、不显示细节：主题和细节拆成独立显示名额，有主题日时细节不再被挤掉；带时间的 weekly / monthly 重复任务不再被误判成主题；主题带🎯金色标签、细节按归属线着色。"},{"v": "1.4.0", "date": "2026-12-02 22:50", "t": "日历升级第一阶段：①8 个固定板块改为「01 晨间安排 07:00–07:25 / 02 早餐 07:25–08:20 / 03 上午活动 08:20–11:30 / 04 午餐 11:30–12:10 / 05 下午活动 12:10–17:30 / 06 晚餐 17:30–18:00 / 07 晚间活动 18:00–21:00 / 08 睡前安排 21:00–23:00」，板块 key 不变旧数据零迁移；②每板块新增生活安排/可选主题/拍摄提示三类参考提示（可折叠、无勾选框、不生成任务、不进任务清单），下午板块附接娃时间提示；③日视图每板块底部三个入口：＋添加事项（预填本板块）、＋从卡片库选择（卡片可自由排进当前板块，默认时段仅作参考）、＋从SOP选择（保留位置暂未开放）；④预置任务调整：自己的早餐并入早餐 08:00、删除窗口 A/B、改名自媒体工作；⑤修复月/周视图事项不显示；⑥修复自定义时段失效（改存 slotDefs，加恢复标准 8 格）；⑦饮食页时段键兼容 noon→lunch、eve→postd。本阶段未做 SOP 功能、拍摄记录关联、双端同步。"}, {"v": "1.3.9", "date": "2026-12-02 15:15", "t": "卡片直通日历（打通重复感）：卡片下钻页里每个具体条目显示排期状态（绿色=已排，如「每天 · 餐前安排」；灰色=未排期），点「📅 排期」一键填好重复方式+时段，保存后自动出现在日历对应时段格，频率标签自动打好、任务清单自动归组——不用再去日历建一遍。长按条目也可选「编辑 / 排进日历 / 取消排期」。取消排期只从日历拿走，卡片记录保留。"}, {"v": "1.3.8", "date": "2026-12-02 14:25", "t": "操作方式升级：①主题日文字与同名周卡标签去重，统一成同一样式小标签，不再重复显示；②「改 / ✎ / ×」等修改按钮只在编辑模式出现，清单模式界面更清爽；③新增长按操作——长按主题日、任务条、清单项、卡片直接弹出「编辑 / 删除 / 移动」，单条任务长按直接进编辑，不用先点右上「✎ 编辑」；任务条长按菜单里还可「移到其他时段」和「今天不做」；④拖动移动——时段格里的任务可拖到其他时段格，「未定时段」任务可直接拖进格子归位，清单项可拖动排序（电脑用鼠标拖，手机用长按菜单里的移动/上下移）。"}, {"v": "1.3.7", "date": "2026-12-02 14:12", "t": "主题日栏合并：手填主题与周卡插入的主题卡显示在同一条主题日栏里（周卡显示为白色小标签，可单独✕删除并退回额度），删掉重复的「当天主题」独立区，栏内可换行。"}, {"v": "1.3.6", "date": "2026-12-02 14:05", "t": "修复周卡排入落点：点「排入」或拖到某天，卡片现在成为该天「当天主题」（显示在主题日栏下方的当天主题区，可勾选可编辑），不再落到「未定时段」；明确拖进某个时段格才作为普通任务。额度消耗/退回、去重、临时加 1 张逻辑不变。"}, {"v": "1.3.5", "date": "2026-12-02 13:50", "t": "日视图新增「主题日」标题栏：在时段格上方，没设置时显示空白虚线栏、点一下填写；设置后琥珀色显示，可改可清除，按日期各存各的。「已记想法」输入框和折叠条移到计划清单区顶部，日历上方不再放想法箱；板块之间加了缝隙。"}, {"v": "1.3.4", "date": "2026-12-02 00:35", "t": "记录层改为「系统先猜 + 只确认」：记下想法立刻猜周期与归属（如每周·家庭），点确认直接进对应层清单、点改可调整、点待定留箱；取消「做成卡」。四库收进底部单抽屉「计划源 · 日常动作库」，首页不再并列四个库。想法箱移到日历标题下方。"}, {"v": "1.3.3", "date": "2026-12-02 00:15", "t": "按一日安排图填充时段格：①格名「活动」改「安排」（餐前安排/上午安排/下午安排/晚餐后安排）②每格填入时间段并常显③把图里的固定动作做成每天自动出现的预置任务，可编辑可删、不写死。三餐仍独立，菜单同步照旧。"}, {"v": "1.3.2", "date": "2026-12-02 00:05", "t": "时段格合并为 8 格：餐前活动/早餐/上午活动/午餐/下午活动/晚餐/晚餐后活动/睡前。上午整块＝原早餐后活动＋午餐前活动；下午整块＝原午餐后活动＋下午＋晚餐前活动。三餐仍各自独立（同步菜单），晚餐不与晚间合并；起床并入餐前活动、睡眠并入睡前；旧任务自动迁移。"}, {"v": "1.3.1", "date": "2026-12-01 23:58", "t": "时段格改为 11 格简单标题：餐前活动/早餐/早餐后活动/午餐前活动/午餐/午餐后活动/下午/晚餐前活动/晚餐/晚餐后活动/睡前；三餐各自独立（同步菜单），晚餐不与晚间合并；删除重复的「上午」格，其内容并入早餐后活动；起床并入餐前活动、睡眠并入睡前；旧任务自动迁移。"}, {"v": "1.3.0", "date": "2026-12-01 23:45", "t": "日计划从六段改为 12 个详细时段格：晨间/早餐/早餐后/上午/午餐前/午餐/午餐后/下午/晚餐前/晚餐/晚餐后/睡前，起床并入晨间、睡眠并入睡前；空时段时间和内容留空并显示未安排；打开默认进今天；旧卡片与已排任务自动迁移。"}, {"v": "1.2.1", "date": "2026-12-01 22:45", "t": "计划清单移到日历下方，避免挡住日期；取消年度回顾统计块；供给卡里的「季度目标回顾 / 年度回顾」改为「季度目标校准 / 年度方向规划」。"}, {"v": "1.2.0", "date": "2026-12-01 22:20", "t": "版本更新中心上线：版本与更新时间显示、检查更新、更新记录；修复离线缓存导致手机拿不到新版；饮食页备份导入；菜品库按菜/按食材双视图与常做菜星标优先；冰箱库存新增先吃榜；生成菜单前弹「现有食材确认」面板，可现场补勾添加；家庭饮食管理日可关联日历排期（周卡/重复日程）；食材库上线清单/编辑双模式、现有食材按分类分组；添加食材自动归入分类，「我的食材」独立分类取消；食材库清单模式只显示我有的食材并按大类分组，新增食材弹窗自动同步大纲，编辑模式大纲默认折叠。清单模式改为分类标题在上、食材在下的纵向排列，去掉食材大边框。取消「今日主题」概念：周卡排进日历变普通任务；新增年/季/月/周/日五层计划清单，放对应日历层；上层定额自动下发下层消耗，删除任务额度退回。"}, {"v": "1.1.0", "date": "2026-11-30", "t": "食材改名可迁移营养标签、营养标签可编辑；采购勾选回写冰箱库存；菜单交付到日历时段格并标注来源。"}]};
+  var APP_INFO={"v": "1.5.0", "date": "2026-12-02 23:58", "notes": [{"v": "1.5.0", "date": "2026-12-02 23:58", "t": "第二轮检查修复5项：①排期弹窗改用生效时段；②删周计划窗口A/B入口（保留旧数据识别）；③新增全天灵活主题折叠展示区（7组只读）；④接娃按星期拆分、入睡区分孩子/本人；⑤旧时段迁移按key映射+先备份。"},{"v": "1.4.2", "date": "2026-12-02 23:25", "t": "修正上一版理解偏差：月/周视图按需求只显示主题（🎯），隐藏全部执行细节与「+N 项（含细节）」提示；日常执行细节仍在日视图时段格完整呈现。"},{"v": "1.4.1", "date": "2026-12-02 23:05", "t": "修复月/周视图只显示主题、不显示细节：主题和细节拆成独立显示名额，有主题日时细节不再被挤掉；带时间的 weekly / monthly 重复任务不再被误判成主题；主题带🎯金色标签、细节按归属线着色。"},{"v": "1.4.0", "date": "2026-12-02 22:50", "t": "日历升级第一阶段：①8 个固定板块改为「01 晨间安排 07:00–07:25 / 02 早餐 07:25–08:20 / 03 上午活动 08:20–11:30 / 04 午餐 11:30–12:10 / 05 下午活动 12:10–17:30 / 06 晚餐 17:30–18:00 / 07 晚间活动 18:00–21:00 / 08 睡前安排 21:00–23:00」，板块 key 不变旧数据零迁移；②每板块新增生活安排/可选主题/拍摄提示三类参考提示（可折叠、无勾选框、不生成任务、不进任务清单），下午板块附接娃时间提示；③日视图每板块底部三个入口：＋添加事项（预填本板块）、＋从卡片库选择（卡片可自由排进当前板块，默认时段仅作参考）、＋从SOP选择（保留位置暂未开放）；④预置任务调整：自己的早餐并入早餐 08:00、删除窗口 A/B、改名自媒体工作；⑤修复月/周视图事项不显示；⑥修复自定义时段失效（改存 slotDefs，加恢复标准 8 格）；⑦饮食页时段键兼容 noon→lunch、eve→postd。本阶段未做 SOP 功能、拍摄记录关联、双端同步。"}, {"v": "1.3.9", "date": "2026-12-02 15:15", "t": "卡片直通日历（打通重复感）：卡片下钻页里每个具体条目显示排期状态（绿色=已排，如「每天 · 餐前安排」；灰色=未排期），点「📅 排期」一键填好重复方式+时段，保存后自动出现在日历对应时段格，频率标签自动打好、任务清单自动归组——不用再去日历建一遍。长按条目也可选「编辑 / 排进日历 / 取消排期」。取消排期只从日历拿走，卡片记录保留。"}, {"v": "1.3.8", "date": "2026-12-02 14:25", "t": "操作方式升级：①主题日文字与同名周卡标签去重，统一成同一样式小标签，不再重复显示；②「改 / ✎ / ×」等修改按钮只在编辑模式出现，清单模式界面更清爽；③新增长按操作——长按主题日、任务条、清单项、卡片直接弹出「编辑 / 删除 / 移动」，单条任务长按直接进编辑，不用先点右上「✎ 编辑」；任务条长按菜单里还可「移到其他时段」和「今天不做」；④拖动移动——时段格里的任务可拖到其他时段格，「未定时段」任务可直接拖进格子归位，清单项可拖动排序（电脑用鼠标拖，手机用长按菜单里的移动/上下移）。"}, {"v": "1.3.7", "date": "2026-12-02 14:12", "t": "主题日栏合并：手填主题与周卡插入的主题卡显示在同一条主题日栏里（周卡显示为白色小标签，可单独✕删除并退回额度），删掉重复的「当天主题」独立区，栏内可换行。"}, {"v": "1.3.6", "date": "2026-12-02 14:05", "t": "修复周卡排入落点：点「排入」或拖到某天，卡片现在成为该天「当天主题」（显示在主题日栏下方的当天主题区，可勾选可编辑），不再落到「未定时段」；明确拖进某个时段格才作为普通任务。额度消耗/退回、去重、临时加 1 张逻辑不变。"}, {"v": "1.3.5", "date": "2026-12-02 13:50", "t": "日视图新增「主题日」标题栏：在时段格上方，没设置时显示空白虚线栏、点一下填写；设置后琥珀色显示，可改可清除，按日期各存各的。「已记想法」输入框和折叠条移到计划清单区顶部，日历上方不再放想法箱；板块之间加了缝隙。"}, {"v": "1.3.4", "date": "2026-12-02 00:35", "t": "记录层改为「系统先猜 + 只确认」：记下想法立刻猜周期与归属（如每周·家庭），点确认直接进对应层清单、点改可调整、点待定留箱；取消「做成卡」。四库收进底部单抽屉「计划源 · 日常动作库」，首页不再并列四个库。想法箱移到日历标题下方。"}, {"v": "1.3.3", "date": "2026-12-02 00:15", "t": "按一日安排图填充时段格：①格名「活动」改「安排」（餐前安排/上午安排/下午安排/晚餐后安排）②每格填入时间段并常显③把图里的固定动作做成每天自动出现的预置任务，可编辑可删、不写死。三餐仍独立，菜单同步照旧。"}, {"v": "1.3.2", "date": "2026-12-02 00:05", "t": "时段格合并为 8 格：餐前活动/早餐/上午活动/午餐/下午活动/晚餐/晚餐后活动/睡前。上午整块＝原早餐后活动＋午餐前活动；下午整块＝原午餐后活动＋下午＋晚餐前活动。三餐仍各自独立（同步菜单），晚餐不与晚间合并；起床并入餐前活动、睡眠并入睡前；旧任务自动迁移。"}, {"v": "1.3.1", "date": "2026-12-01 23:58", "t": "时段格改为 11 格简单标题：餐前活动/早餐/早餐后活动/午餐前活动/午餐/午餐后活动/下午/晚餐前活动/晚餐/晚餐后活动/睡前；三餐各自独立（同步菜单），晚餐不与晚间合并；删除重复的「上午」格，其内容并入早餐后活动；起床并入餐前活动、睡眠并入睡前；旧任务自动迁移。"}, {"v": "1.3.0", "date": "2026-12-01 23:45", "t": "日计划从六段改为 12 个详细时段格：晨间/早餐/早餐后/上午/午餐前/午餐/午餐后/下午/晚餐前/晚餐/晚餐后/睡前，起床并入晨间、睡眠并入睡前；空时段时间和内容留空并显示未安排；打开默认进今天；旧卡片与已排任务自动迁移。"}, {"v": "1.2.1", "date": "2026-12-01 22:45", "t": "计划清单移到日历下方，避免挡住日期；取消年度回顾统计块；供给卡里的「季度目标回顾 / 年度回顾」改为「季度目标校准 / 年度方向规划」。"}, {"v": "1.2.0", "date": "2026-12-01 22:20", "t": "版本更新中心上线：版本与更新时间显示、检查更新、更新记录；修复离线缓存导致手机拿不到新版；饮食页备份导入；菜品库按菜/按食材双视图与常做菜星标优先；冰箱库存新增先吃榜；生成菜单前弹「现有食材确认」面板，可现场补勾添加；家庭饮食管理日可关联日历排期（周卡/重复日程）；食材库上线清单/编辑双模式、现有食材按分类分组；添加食材自动归入分类，「我的食材」独立分类取消；食材库清单模式只显示我有的食材并按大类分组，新增食材弹窗自动同步大纲，编辑模式大纲默认折叠。清单模式改为分类标题在上、食材在下的纵向排列，去掉食材大边框。取消「今日主题」概念：周卡排进日历变普通任务；新增年/季/月/周/日五层计划清单，放对应日历层；上层定额自动下发下层消耗，删除任务额度退回。"}, {"v": "1.1.0", "date": "2026-11-30", "t": "食材改名可迁移营养标签、营养标签可编辑；采购勾选回写冰箱库存；菜单交付到日历时段格并标注来源。"}]};
   window.APP_INFO=APP_INFO;
   function escv(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function shortDate(s){var m=/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s||'');return m?(m[2]+'-'+m[3]+' '+m[4]+':'+m[5]):(s||'');}
@@ -1152,8 +1163,6 @@
     {k:'meal-d',n:'🍲 晚餐',slot:'dinner',menu:'dinner',line:'family'},
     {k:'ootd',n:'👗 穿搭',slot:'morn',line:'personal'},
     {k:'topic',n:'💻 选题',slot:'am',line:'create'},
-    {k:'winA',n:'🧘 窗口A',slot:'am',line:'personal'},
-    {k:'winB',n:'🧘 窗口B',slot:'pm',line:'personal'},
     {k:'sport',n:'🏃 运动',slot:'morn',line:'personal'}
   ];
   function planCatInfo(k){for(var i=0;i<PLAN_CATS.length;i++)if(PLAN_CATS[i].k===k)return PLAN_CATS[i];return null;}
@@ -1701,17 +1710,21 @@
         ['自媒体工作 → 资料整理 → 笔记创作','am','08:20','create'],
         ['做午餐、用餐','lunch','11:30','family'],
         ['餐后收拾 + 午休小睡','pm','12:10','family'],
-        ['接娃前 30 分停手准备','pm','16:00','family'],
-        ['接娃回家、亲子陪伴','pm','16:35','family'],
+        ['接娃前准备（周一）','pm','15:15','family',{type:'weekly',days:[1]}],
+        ['接娃（周一）','pm','15:45','family',{type:'weekly',days:[1]}],
+        ['接娃前准备（周二至周五）','pm','16:05','family',{type:'weekly',days:[2,3,4,5]}],
+        ['接娃（周二至周五）','pm','16:35','family',{type:'weekly',days:[2,3,4,5]}],
         ['做晚餐、用餐','dinner','17:30','family'],
         ['餐后收拾 → 孩子写作业 → 出门散步','postd','18:00','family'],
         ['20:30 洗漱','postd','20:30','personal'],
+        ['孩子入睡','night','21:00','family'],
         ['复盘 3 句 → 看次日计划/轻学 → 归位 → 外衣定时','night','21:00','personal'],
-        ['入睡','night','21:00','personal']
+        ['自己入睡','night','23:00','personal']
       ];
       PRESET_DAILY.forEach(function(p){
         var par=find(branchOfLine(p[3])).node;
-        par.children.push(node(p[0],'',[],{freq:'',layer:'daily',line:p[3],date:'2026-01-01',time:p[2],slot:p[1],role:'detail',rule:{type:'daily',scope:'forever',from:'2026-01-01',days:[],dom:0}}));
+        var rr=p[4]?{type:p[4].type,scope:'forever',from:'2026-01-01',days:(p[4].days||[]).slice(),dom:0}:{type:'daily',scope:'forever',from:'2026-01-01',days:[],dom:0};
+        par.children.push(node(p[0],'',[],{freq:'',layer:'daily',line:p[3],date:'2026-01-01',time:p[2],slot:p[1],role:'detail',rule:rr}));
       });
       state.cal.presetDailyV1=true;
     }
@@ -1739,18 +1752,50 @@
       })(state.root);
       state.cal.presetDailyV2=true;
     }
-    if(state.slots&&state.slots.length&&!state.cal.slotDefsCustom){
-      /* 旧自定义时段：只搬名称/时间到新配置层，不再直接删掉 */
-      var old=state.slots;
-      for(var i=0;i<old.length&&i<state.cal.slotDefs.length;i++){
-        if(old[i]&&old[i].k===state.cal.slotDefs[i].k){
-          if(old[i].n)state.cal.slotDefs[i].n=old[i].n;
-          if(old[i].t)state.cal.slotDefs[i].t=old[i].t;
-        }
-      }
-      state.cal.slotDefsCustom=true;
+    if(!state.cal.presetDailyV3){
+      /* v3：接娃按星期拆分 + 入睡区分孩子/本人。只处理系统预置节点，不动用户自建 */
+      var delTitles=['接娃前 30 分停手准备','接娃回家、亲子陪伴','入睡'];
+      var addPresets=[
+        ['孩子入睡','night','21:00','family',null],
+        ['接娃前准备（周一）','pm','15:15','family',[1]],
+        ['接娃（周一）','pm','15:45','family',[1]],
+        ['接娃前准备（周二至周五）','pm','16:05','family',[2,3,4,5]],
+        ['接娃（周二至周五）','pm','16:35','family',[2,3,4,5]],
+        ['自己入睡','night','23:00','personal',null]
+      ];
+      (function fix3(n){
+        (n.children||[]).slice().forEach(function(c){
+          var isPreset=c.layer==='daily'&&c.rule&&c.rule.type==='daily';
+          if(isPreset){
+            if(delTitles.indexOf(c.title)>=0)n.children=n.children.filter(function(x){return x.id!==c.id;});
+          }
+          fix3(c);
+        });
+      })(state.root);
+      addPresets.forEach(function(p){
+        var exists=false;(function w(n){if(exists)return;if(n.title===p[0]&&n.layer==='daily'){exists=true;return;}n.children.forEach(w);})(state.root);
+        if(exists)return;
+        var par=find(branchOfLine(p[3])).node;
+        var rr={type:p[4]?'weekly':'daily',scope:'forever',from:'2026-01-01',days:p[4]?p[4].slice():[],dom:0};
+        par.children.push(node(p[0],'',[],{freq:'',layer:'daily',line:p[3],date:'2026-01-01',time:p[2],slot:p[1],role:'detail',rule:rr}));
+      });
+      state.cal.presetDailyV3=true;
     }
-    if(state.slots)delete state.slots;
+    if(state.slots&&state.slots.length){
+      /* 旧自定义时段：先留底，再按 key 映射迁移（不依赖数组顺序/长度），确认后再删 */
+      var old=state.slots;
+      if(!state.cal.slotsLegacyBackup)state.cal.slotsLegacyBackup=JSON.parse(JSON.stringify(old));
+      if(!state.cal.slotDefsCustom){
+        var byKey={};
+        old.forEach(function(o){if(o&&o.k)byKey[o.k]=o;});
+        state.cal.slotDefs.forEach(function(d){
+          var o=byKey[d.k];
+          if(o){if(o.n)d.n=o.n;if(o.t)d.t=o.t;}
+        });
+        state.cal.slotDefsCustom=true;
+      }
+      delete state.slots;
+    }
   }
   function branchOfLine(k){
     var LS=lines();
@@ -2645,6 +2690,7 @@
       h2+='</div>';
       if(planOn){
         var pcSel=planCatInfo(planCat);
+        if(!pcSel){planCat=PLAN_CATS[0].k;pcSel=planCatInfo(planCat);} /* 旧分类已删时回退，避免空指针 */
         h2+='<div class="planbar"><div class="planlad"><span class="pllt">决策 · 每周一次填完</span>';
         PLAN_CATS.forEach(function(p){h2+='<button class="planchip'+(p.k===planCat?' on':'')+'" data-plancat="'+p.k+'">'+p.n+'</button>';});
         if(pcSel.menu)h2+='<button class="planchip sync" data-plansync title="读取「家庭饮食管理」页已生成的本周菜单，一键填进 7 天">⤓ 从家庭菜单同步</button>';
@@ -2677,6 +2723,15 @@
         (thchips?thchips:'<span class="thtx">主题日 · 还没设置，点一下填写</span>')+
         (edit&&thv?'<button class="thbtn" data-thedit>改</button><button class="thbtn danger" data-thclear title="清除主题日">✕</button>':'')+
         '</div>';
+      /* 全天灵活主题活动：7组只读参考，不绑板块、不生成任务、不进统计 */
+      var ft=state.cal.flexThemes||[];
+      if(ft.length){
+        h3+='<div class="flexzone" data-flextoggle title="点开看全天可参考的活动主题（不是任务）">'+
+          '<div class="fxhead"><b>🗂 全天灵活主题</b><span>参考 · 不生成任务</span><span class="tiparw">▾</span></div>'+
+          '<div class="fxbody">'+ft.map(function(g){
+            return '<div class="fxgrp"><em>'+esc(g.n)+'</em><span>'+esc((g.items||[]).join('、'))+'</span></div>';
+          }).join('')+'</div></div>';
+      }
       function dayRow(n,isT){
         var e=effective(n,k0),l=lineInfoOf(n),r=find(n.id),par=r&&r.path.length?find(r.path[r.path.length-1]):null;
         var link=(edit&&par&&par.node&&(par.node.freq==='monthly'||par.node.freq==='weekly'))?'<span class="linknote">来自：'+esc(par.node.title)+'</span>':'';
@@ -3199,6 +3254,7 @@
     var dg=t.closest('[data-daygo]');if(dg){ensureCal();state.cal.cursor=dg.dataset.daygo;state.cal.view='day';save();renderCalendar();return;}
     var cd=t.closest('[data-caldate]');if(cd){ensureCal();state.cal.cursor=cd.dataset.caldate;save();renderCalendar();return;}
     var tt=t.closest('[data-tiptoggle]');if(tt){tt.classList.toggle('open');return;}
+    var fx=t.closest('[data-flextoggle]');if(fx){fx.classList.toggle('open');return;}
     var sp=t.closest('[data-sopsoon]');if(sp){toast('SOP 模块后续开发，暂未开放');return;}
     var lpk=t.closest('[data-libpick]');if(lpk){
       /* 卡片自由排期：记住当前板块 → 打开卡片库 → 点卡片时排进这个板块，不按卡片默认时段 */
@@ -3273,7 +3329,7 @@
     document.getElementById('putDates').innerHTML=days.filter(function(k){if(seen[k])return false;seen[k]=1;return true;}).map(function(k,i){
       return '<span data-putdate="'+k+'" class="'+(i===0?'on':'')+'">'+fmtKD(k)+'</span>';
     }).join('');
-    document.getElementById('putSlots').innerHTML=SLOTS.map(function(s){
+    document.getElementById('putSlots').innerHTML=slots().map(function(s){
       return '<button data-putslot="'+s.k+'"><b>'+s.n+' · '+s.t+'</b><small>'+s.a+'</small></button>';
     }).join('');
     document.getElementById('putMask').hidden=false;
