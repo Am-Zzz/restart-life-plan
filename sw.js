@@ -1,5 +1,5 @@
 /* 重启人生计划 · 离线缓存 */
-var CACHE = 'restart-life-v20';
+var CACHE = 'restart-life-v21';
 var ASSETS = ['./', './index.html', './food.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -17,6 +17,22 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('version.json') >= 0) return;
   if (e.request.url.indexOf('?u=') >= 0) return;
+  /* 主文档 / index.html：网络优先，确保线上更新后手机能立刻拿到新文件；断网才回缓存 */
+  if (e.request.mode === 'navigate' || url.pathname.indexOf('index.html') >= 0) {
+    e.respondWith(
+      fetch(e.request).then(function (resp) {
+        if (resp && resp.status === 200) {
+          var copy = resp.clone();
+          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        }
+        return resp;
+      }).catch(function () {
+        return caches.match(e.request).then(function (hit) { return hit || caches.match('./index.html'); });
+      })
+    );
+    return;
+  }
+  /* 其他静态资源：缓存优先 */
   e.respondWith(
     caches.match(e.request).then(function (hit) {
       if (hit) return hit;
