@@ -1,5 +1,5 @@
 /* 重启人生计划 · 离线缓存 */
-var CACHE = 'restart-life-v4';
+var CACHE = 'restart-life-v11';
 var ASSETS = ['./', './index.html', './food.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -15,6 +15,8 @@ self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf('version.json') >= 0) return;
+  if (e.request.url.indexOf('?u=') >= 0) return;
   e.respondWith(
     caches.match(e.request).then(function (hit) {
       if (hit) return hit;
