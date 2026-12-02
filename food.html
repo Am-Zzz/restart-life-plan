@@ -1610,7 +1610,8 @@ function delDish(id){
 /* 周日家庭饮食管理日：4 步固定流程（可勾选） */
 var SUNDAY_STEPS=['盘点冰箱库存（看现有食材、优先消耗什么）','制定 7 天菜单（早餐＋午餐＋晚餐）','生成采购清单（缺什么买什么，避免重复囤货）','采购与食材整理（分装、冷藏、冷冻、备餐）'];
 /* 家庭饮食管理日：可关联日历日程（实时读 lifeTree.v2，日历改期自动同步） */
-var MD_SLOT={morn:'晨间',am:'上午',noon:'午餐',pm:'下午',eve:'晚间',night:'深夜'};
+/* 与日历 8 板块 key 对齐：noon→lunch、eve→postd 为旧键兼容映射 */
+var MD_SLOT={morn:'晨间安排',breakfast:'早餐',am:'上午活动',lunch:'午餐',noon:'午餐',pm:'下午活动',dinner:'晚餐',postd:'晚间活动',eve:'晚间活动',night:'睡前安排'};
 var MD_W=['日','一','二','三','四','五','六'];
 function calTasks(){
   var out=[];
