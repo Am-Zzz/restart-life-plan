@@ -1,5 +1,5 @@
 /* 重启人生计划 · 离线缓存 */
-var CACHE = 'restart-life-v21';
+var CACHE = 'restart-life-v33';
 var ASSETS = ['./', './index.html', './food.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
