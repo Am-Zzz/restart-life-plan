@@ -19,8 +19,9 @@
     --ink:#1D1D1B;
     --muted:#8C8C86;
     --line:#E9E7E0;
-    --green:#1C4B3A;
-    --green2:#2A6650;
+    --green:#2E7355;
+    --green2:#3E8764;
+    --herogreen:#466B5C;
     --c1:#EFE2CE; --c1d:#D7C2A1; --c1i:#4A3A28;
     --c2:#E1ECD9; --c2d:#BED3B3; --c2i:#35462D;
     --c3:#DDE8F3; --c3d:#B7CFE5; --c3i:#2C4054;
@@ -76,6 +77,57 @@
   .appentry .tx b{display:block;font-size:13px}
   .appentry .tx small{font-size:10.5px;color:var(--muted)}
   .appentry .ar{color:#B4B3AC;font-size:18px}
+  /* ====== 首页外壳 ====== */
+  .homehero{background:linear-gradient(135deg,var(--herogreen),#3C5E50);color:#fff;border-radius:16px;padding:17px 16px 15px;margin-bottom:6px}
+  .homehero .hh-date{font-size:11.5px;opacity:.85;letter-spacing:.3px}
+  .homehero .hh-title{font-size:19px;font-weight:650;margin:4px 0 13px}
+  .homehero .hh-title .hint{color:rgba(255,255,255,.72);font-size:10.5px;font-weight:400;margin-left:7px}
+  .hh-stats{display:flex;gap:8px;margin-bottom:11px}
+  .hh-stats .st{flex:1;background:rgba(255,255,255,.13);border-radius:10px;padding:8px 5px;text-align:center}
+  .hh-stats .st b{display:block;font-size:19px;line-height:1.2}
+  .hh-stats .st span{font-size:10px;opacity:.82}
+  .hh-bar{height:5px;background:rgba(255,255,255,.22);border-radius:4px;overflow:hidden;margin-bottom:11px}
+  .hh-bar i{display:block;height:100%;background:#BFE0A8;border-radius:4px;width:0}
+  .hh-list{background:rgba(255,255,255,.1);border-radius:10px;padding:7px 10px}
+  .hh-list .hrow{display:flex;align-items:center;gap:7px;font-size:11.5px;padding:3px 0}
+  .hh-list .hrow .tm{color:#D8ECD0;font-variant-numeric:tabular-nums;min-width:38px;font-size:10.5px}
+  .hh-list .hrow .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hh-list .hrow.done .tx{opacity:.55;text-decoration:line-through}
+  .hh-list .hrow .ck{font-size:12px}
+  .hh-list .hempty{font-size:10.5px;opacity:.82;padding:4px 0;line-height:1.5}
+  .home-sec{margin-top:17px}
+  .home-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .home-sec-h b{font-size:13.5px;font-weight:650}
+  .home-sec-h .hint{font-size:10px;color:var(--muted)}
+  .domain-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .dcard{border:1px solid var(--line);border-radius:12px;padding:13px 12px 12px;cursor:pointer;position:relative;min-height:82px;transition:.15s;text-decoration:none;color:var(--ink);display:block;font-family:inherit;background:#fff;text-align:left}
+  .dcard:hover{border-color:#CFD3C9;transform:translateY(-1px)}
+  .dcard.core{background:#E8F0E4;border-color:#D3E2CC;grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:12px;min-height:70px}
+  .dcard.core .dc-ic{grid-row:1/3;grid-column:1;margin-bottom:0}
+  .dcard.core b{grid-row:1;grid-column:2}
+  .dcard.core small{grid-row:2;grid-column:2}
+  .dcard.core .tag{grid-row:1/3;grid-column:3;position:static;align-self:center}
+  .dcard .dc-ic{display:flex;align-items:center;color:#5E6B60;margin-bottom:8px}
+  .dcard.core .dc-ic{color:var(--herogreen)}
+  .dcard b{display:block;font-size:12.5px}
+  .dcard small{display:block;font-size:10px;color:var(--muted);line-height:1.4;margin-top:3px}
+  .dcard.planned{cursor:default}
+  .dcard.planned:hover{transform:none;border-color:var(--line)}
+  .dcard .tag{position:absolute;right:11px;top:14px;font-size:10px;color:#9B9A93}
+  .dcard:not(.core)::before{content:'';position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:0 3px 3px 0}
+  .dcard.tn-1::before{background:var(--c1d)}
+  .dcard.tn-2::before{background:var(--c2d)}
+  .dcard.tn-3::before{background:var(--c3d)}
+  .dcard.tn-4::before{background:var(--c4d)}
+  .dcard.tn-5::before{background:var(--c5d)}
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .tcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.15s;width:100%;text-align:left;font-family:inherit}
+  .tcard:hover{border-color:#CFD3C9;transform:translateY(-1px)}
+  .tcard .ti{width:32px;height:32px;border-radius:9px;background:#E8F0E4;color:var(--herogreen);display:flex;align-items:center;justify-content:center;flex:none}
+  .tcard b{font-size:12.5px;display:block;line-height:1.35;font-weight:500;color:var(--ink)}
+  .tcard small{display:block;font-size:9.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+  .tcard.planned{opacity:.72;cursor:default}
+  .tcard.planned:hover{transform:none;border-color:var(--line)}
   .ghost{border:1px solid var(--line);background:#fff;color:#77766F;border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit}
   .ghost:hover{border-color:#CFCFC7;color:var(--ink)}
 
@@ -152,20 +204,58 @@
 
   /* 日历视图 */
   .calbar{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-  .calseg{display:flex;background:#ECEBE5;border-radius:9px;padding:3px;gap:2px;margin-right:auto}
-  .calseg button{border:0;background:transparent;color:#77766F;font-size:11.5px;padding:5px 12px;border-radius:7px;cursor:pointer;font-family:inherit}
-  .calseg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.07)}
-  .calnav{border:1px solid var(--line);background:#fff;color:#6E6D67;border-radius:8px;min-width:29px;height:29px;cursor:pointer;font-family:inherit;font-size:13px;padding:0 8px}
+  .calseg{display:flex;background:#ECEBE5;border-radius:10px;padding:3px;gap:1px;margin-right:auto}
+  .calseg button{border:0;background:transparent;color:#77766F;font-size:10.5px;padding:5px 9px;border-radius:8px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .calseg button.on{background:#2E7355;color:#fff;font-weight:600;box-shadow:none}
+  .cvnav{margin-left:auto;display:flex;gap:3px;flex:none}
+  .calnav{border:1px solid var(--line);background:#fff;color:#6E6D67;border-radius:7px;min-width:23px;height:25px;line-height:23px;cursor:pointer;font-family:inherit;font-size:11px;padding:0 4px;white-space:nowrap;text-align:center}
   .calnav:hover{border-color:#BFD3B3;background:#F7FAF4}
-  .calstat{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-  .calstat .st{background:#F3F3EE;border-radius:9px;padding:6px 10px;font-size:11.5px;color:#5E5D57}
-  .calstat .st b{color:var(--ink)}
-  .calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-  .calhead b{font-size:13.5px;font-weight:650}
-  .calhead .hint{font-size:10.5px;color:var(--muted)}
+  .calnav.calnavlab{min-width:44px;font-weight:600;color:#3B3A35}
+  .calhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .calhead b{font-size:14px;font-weight:650;color:var(--ink);white-space:nowrap;flex:none}
+  .calhead .hint{font-size:9.5px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+  /* ===== V3：统计卡按 am 决定删除（2026-12-06），不再有 .calstat/.statbar ===== */
+  .pageduty{display:flex;gap:7px;align-items:flex-start;background:#F2F7F0;border:1px solid #D6E5D0;border-left:3px solid #2E7355;border-radius:9px;padding:8px 10px;margin-bottom:11px;font-size:10.5px;line-height:1.55;position:relative}
+  .pageduty b{flex:none;color:#1C4B3A;white-space:nowrap;font-weight:650;line-height:1.55}
+  .pageduty span{flex:1;color:#3D5C48;font-size:10.5px}
+  /* V3：「这页做什么」收缩态——一行小标签，点标签展开看全文，点 × 永久关闭 */
+  .pageduty.mini{padding:5px 8px;gap:6px;align-items:center}
+  .pageduty.mini .dutytag{flex:1;display:flex;align-items:center;gap:6px;background:none;border:none;padding:0;font:inherit;cursor:pointer;color:#1C4B3A;text-align:left}
+  .pageduty.mini .dutytag b{font-weight:650}
+  .pageduty.mini .dutytag .arw{color:#7C997F;font-size:10px}
+  .pageduty .dutyx{flex:none;background:none;border:none;cursor:pointer;color:#9AABA0;font-size:13px;line-height:1;padding:2px 4px;border-radius:6px}
+  .pageduty .dutyx:hover{color:#5E6E63;background:#E4EFE2}
+  .pageduty.mini .dutytx{flex-basis:100%;color:#3D5C48;font-size:10.5px}
+  .qfocus{background:linear-gradient(135deg,#466B5C,#3C5E50);color:#fff;border-radius:11px;padding:9px 11px;margin-bottom:11px;font-size:10.5px}
+  .qfocus .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:6px;padding:1px 6px;font-size:9px;margin-right:5px;vertical-align:1px}
+  .qfocus b{font-size:11px;font-weight:650}
+  .qfocus .qsub{font-size:9.5px;opacity:.85;margin-top:3px}
+  .qfocus.empty{background:#F0F1EA;color:#6E6D67;border:1px dashed var(--line)}
+  .qfocus.empty .tag{background:#fff;border-color:var(--line);color:#8B8A82}
+  .qfocus.empty b{color:#5E5D57;font-weight:500}
+  .qfocus.empty .qsub{color:#8B8A82}
+  /* P5：季度重点绿卡可点开，季清单收纳进绿卡展开区（不再单独占清单块） */
+  .qfocus.qopen{cursor:pointer}
+  .qfocus .qarw{float:right;font-size:11px;opacity:.9;margin-left:6px}
+  .qfocus .qdetail{margin-top:8px;border-top:1px solid rgba(255,255,255,.22);padding-top:8px}
+  .qfocus .qdetail .plansec{margin:0;background:rgba(255,255,255,.08);border-radius:8px;padding:6px 8px}
+  .qfocus .qdetail .plansechd b{color:#fff}
+  .qfocus .qdetail .phmeta{color:rgba(255,255,255,.8)}
+  .qfocus .qdetail .plansechd button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+  .qfocus.empty .qdetail{background:transparent;border-color:var(--line)}
+  .progbar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin-bottom:11px;font-size:10px;color:#6E6D67}
+  .progbar b{color:#1C4B3A;font-weight:650;white-space:nowrap}
+  .progbar .track{flex:1;height:6px;background:#ECEBE5;border-radius:3px;overflow:hidden}
+  .progbar .fill{display:block;height:100%;background:#2E7355;border-radius:3px;transition:width .3s}
+  .progbar .cnt{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .newbar{display:flex;gap:6px;margin:10px 0 4px}
+  .newbar button{flex:1;border:1px dashed #B7C9B3;background:#FBFDF9;color:#3B6D11;border-radius:9px;padding:8px 4px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit}
+  .newbar button:hover{background:#EFF6E9}
+  .ymbars{display:flex;gap:2px;height:5px;margin:2px 0 5px}
+  .ymbars i{display:block;height:100%;border-radius:2px;min-width:4px}
   .cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
   .cgrid .wd{text-align:center;font-size:10.5px;color:var(--muted);padding:3px 0}
-  .cell{border:1px solid var(--line);border-radius:9px;min-height:62px;padding:5px;background:#fff;cursor:pointer;transition:.13s;overflow:hidden}
+  .cell{border:1px solid var(--line);border-radius:8px;min-height:58px;padding:5px 4px;background:#fff;cursor:pointer;transition:.13s;overflow:hidden;position:relative}
   .cell:hover{border-color:#BFD3B3;background:#FCFDFB}
   .cell.out{background:#FAFAF7;color:#B4B3AC}
   .cell .dn{font-size:10.5px;color:#6E6D67;margin-bottom:4px}
@@ -174,11 +264,21 @@
   .mini:hover{filter:brightness(.96);border-bottom-color:#2A6650}
   .mini.f{background:#E1ECD9;color:#35462D}.mini.p{background:#DDE8F3;color:#2C4054}.mini.c{background:#F2E9CE;color:#6B4A28}
   .mini.more{background:#F0EFEA;color:#6E6D67;text-align:center}
-  .wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-  .wcol{border:1px solid var(--line);border-radius:9px;padding:6px;background:#fff;min-height:106px}
-  .wcol h4{margin:0 0 6px;font-size:10.5px;font-weight:600;text-align:center;color:#6E6D67;cursor:pointer}
-  .wcol .todaydot{margin:0 auto 6px}
+  .cell .dots{position:absolute;bottom:4px;left:5px;display:flex;gap:2px}
+  .cell .dots i{width:4px;height:4px;border-radius:50%;background:#2E7355}
+  .wgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+  .wcol{grid-column:span 3;border:1px solid var(--line);border-radius:9px;padding:5px 3px;background:#fff;min-height:76px;cursor:pointer;transition:.13s}
+  .wcol:nth-child(n+5){grid-column:span 4}
+  .wcol h4{margin:0 0 3px;font-size:9.5px;font-weight:600;text-align:center;color:#6E6D67;cursor:pointer}
+  .wcol .dn{text-align:center;font-size:12px;font-weight:650;color:#3B3A35;margin-bottom:3px;line-height:1.3}
+  .wcol .todaydot{margin:0 auto 3px}
   .wcol .empty{font-size:9.5px;padding:4px;border-radius:0;border:0}
+  /* P3：周视图日格彩色主题块（对齐设计稿 spec L136-138：4 色 mk chip，最多 2 条，空态留白） */
+  .wcol .mk{font-size:8.5px;line-height:1.45;border-radius:4px;padding:2px 3px;margin-bottom:3px;word-break:break-all;cursor:pointer}
+  .wcol .mk.f,.gcell .mk.f{background:#E1ECD9;color:#35462D}
+  .wcol .mk.p,.gcell .mk.p{background:#DDE8F3;color:#2C4054}
+  .wcol .mk.c,.gcell .mk.c{background:#F2E9CE;color:#6B4A28}
+  .wcol .mk.s,.gcell .mk.s{background:#EAE2F2;color:#514065}
   .slot{margin-bottom:14px}
   .shead{display:flex;align-items:center;gap:7px;margin-bottom:7px}
   .shead i{width:7px;height:7px;border-radius:50%;background:#BED3B3;font-style:normal}
@@ -195,11 +295,44 @@
   .slotbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
   .slotadd{border:1px dashed #C9D4C8;background:#FBFDF9;color:#4F6B45;border-radius:9px;padding:7px 10px;font-size:11px;cursor:pointer;font-family:inherit;text-align:left}
   .slotadd:hover{background:#F4F8F0}
-  .calnote{font-size:10.5px;color:var(--muted);margin-top:12px;line-height:1.7}
-  /* 日视图：普通清单 / 编辑 双模式开关 */
-  .calhead .dayedit{border:1px solid #B9CFAB;background:#fff;color:#2A6650;border-radius:7px;font-size:10.5px;padding:3px 9px;cursor:pointer;font-family:inherit;margin-left:8px;white-space:nowrap}
-  .calhead .dayedit:hover{background:#F4F8F0}
-  .calhead .dayedit.on{background:#4F6B45;color:#fff;border-color:#4F6B45}
+  /* ===== v2 日视图：时间轴板块卡（设计稿定稿：白底 + 左侧 3px 色条） ===== */
+  .slotcard{border-radius:13px;margin-bottom:9px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--bar,#BED3B3);overflow:hidden;position:relative;cursor:default}
+  .slotcard.now{border-color:#2E7355;border-left-color:var(--bar,#BED3B3);box-shadow:0 2px 10px rgba(46,115,85,.14)}
+  .schead{display:flex;align-items:center;gap:7px;padding:9px 11px;cursor:pointer;user-select:none}
+  .schead b{font-size:12.5px;font-weight:650;color:#3B3A35}
+  .schead .sct{font-size:10px;color:#8C8C86;font-variant-numeric:tabular-nums}
+  .schead .scbadge{background:#F3F3EE;color:#5E5D57;font-size:9.5px;font-weight:600;border-radius:9px;padding:1px 7px;flex:none}
+  .schead .chev{margin-left:auto;color:#A9A8A0;font-size:11px;transition:transform .15s;flex:none}
+  .slotcard.open .schead .chev{transform:rotate(180deg)}
+  .scpickup{font-size:9.5px;color:#A24A3E;padding:0 11px 7px}
+  .scbody{display:none;padding:0 11px 11px}
+  .slotcard.open .scbody{display:block}
+  .tiplabel{font-size:9.5px;color:#2E7355;font-weight:650;letter-spacing:.3px;margin:2px 0 6px;display:flex;align-items:center;gap:5px}
+  .tiplabel::before{content:'';width:10px;height:2px;background:#2E7355;border-radius:2px}
+  .tipcols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+  .tipcol{background:#F7F8F4;border:1px solid #E8EDE3;border-radius:9px;padding:8px 7px;min-width:0}
+  .tipcol .ic{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;margin-bottom:5px}
+  .tipcol .ic.life{background:#E7F0DF;color:#3E6B2C}
+  .tipcol .ic.theme{background:#FBF0D8;color:#8A6E2F}
+  .tipcol .ic.shoot{background:#E4EDF6;color:#3E6FA8}
+  .tipcol em{display:block;font-style:normal;font-size:10.5px;font-weight:650;color:#3B3A35;margin-bottom:4px}
+  .tipcol p{margin:0;font-size:10px;line-height:1.6;color:#5E5D57}
+  .scplanlab{font-size:10px;color:#8C8C86;margin:0 0 6px}
+  .slotcard .rhybox{background:#FBFCF9;border:1px solid var(--line);border-radius:9px}
+  .slotcard .rhyentry button{background:#fff;border-color:#D8D7CF}
+  /* 从卡片库选择弹窗 */
+  .pickgrp{margin-bottom:10px}
+  .pickgrp h6{font-size:10.5px;color:#8B8A82;margin:0 0 6px;font-weight:600}
+  .pickrow{display:flex;flex-wrap:wrap;gap:6px}
+  .pickcard{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #DDDCE4;border-radius:9px;padding:7px 11px;font-size:12px;color:#3B3A35;cursor:pointer;font-family:inherit;text-align:left}
+  .pickcard:active{background:#F1F0EA}
+  .pickcard b{font-weight:600}
+  .pickcard small{color:#8B8A82;font-size:10px}
+  .pickcard .qty{font-size:9.5px;font-weight:700;border-radius:5px;padding:0 4px;background:#F1F5EC;color:#2A6650;border:1px solid #BFD6AE;flex:none}
+  .pickcard .qty.full{background:#F6E7E2;color:#A63D2B;border-color:#E4BDB3}
+  .pickempty{font-size:11.5px;color:#8A8983;line-height:1.7;padding:4px 0}
+  .calnote{font-size:10px;color:#6E6D67;background:#FBFBF8;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-top:12px;line-height:1.6}
+  /* 日视图：固定清单模式（编辑模式已取消） */
   .calbody-ro .rhyadd,.calbody-ro .exbtn,.calbody-ro .miniadd,.calbody-ro .dragdot,.calbody-ro .rmark,.calbody-ro .rhyact{display:none!important}
   .calbody-ro .rhybox.filled{border:none!important;background:transparent!important;padding:0!important;min-height:0!important;cursor:default!important}
   .calbody-ro .rhybox.filled:hover{background:transparent!important}
@@ -240,15 +373,18 @@
   .plannote{font-size:10px;color:#B08A4E;margin-top:7px;line-height:1.6}
   .pickcard{border:1px solid #C9D4C8;background:#FBFDF9;color:#3D5232;border-radius:8px;padding:5px 10px;font-size:11.5px;cursor:pointer}
   .pickcard:hover{background:#EFF5EA;border-color:#9CB98D}
-  /* 年历：12 个月缩略 + 年度回顾 */
-  .yeargrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .ymon{border:1px solid var(--line);border-radius:9px;padding:6px;background:#fff;cursor:pointer}
+  /* 年历：12 个月缩略（设计稿定稿：无星期表头 · 19px 紧凑格 · 标题旁主题彩条） */
+  .yeargrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .ymon{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;cursor:pointer}
   .ymon:hover{border-color:#2A6650}
-  .ymon h4{margin:0 0 4px;font-size:10.5px;color:#1C4B3A;font-weight:650;text-align:center}
+  .ymon h4{margin:0 0 6px;font-size:11px;color:#1C4B3A;font-weight:650;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px}
+  .ymon h4 .tbar{display:inline-flex;gap:2px}
+  .ymon h4 .tbar i{width:11px;height:4px;border-radius:2px;display:block}
   .ymgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center;font-size:9px;color:#8A8983}
-  .ymgrid .ywd{font-size:8.5px;color:#B0AFA9;padding-bottom:2px}
-  .ymgrid .yd{height:14px;line-height:14px;border-radius:3px}
-  .ymgrid .yd.today{background:#2A6650;color:#fff;font-weight:650;border-radius:50%}
+  .ymgrid .yd{height:19px;line-height:19px;border-radius:3px;font-size:8.5px;color:#8A8983}
+  .ymgrid .yd.today{background:#1C4B3A;color:#fff;width:15px;height:15px;line-height:15px;margin:2px auto;border-radius:50%}
+  .ymgrid .yd.hasmk{position:relative}
+  .ymgrid .yd.hasmk::after{content:'';position:absolute;left:50%;bottom:1px;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#2E7355}
   .cell .dn{cursor:pointer}
   .yearreview{border:1px solid var(--line);border-left:3px solid #2A6650;border-radius:9px;background:#FBFDF9;padding:11px 13px;margin-top:16px}
   .yearreview h4{margin:0 0 8px;font-size:12px;color:#1C4B3A;font-weight:650}
@@ -384,15 +520,18 @@
   .tipbody .tiptheme em{color:#7A6A9C}.tipbody .tipshoot em{color:#B4883F}
   .tipbody .pickup{color:#A24A3E;margin-top:4px}
   /* 全天灵活主题活动：只读参考区，无勾选框、不生成任务、不进统计 */
-  .flexzone{margin:0 0 12px;border:1px solid #E6DCC6;border-radius:10px;background:#FFFDF7;padding:8px 11px}
-  .flexzone .fxhead{font-size:10.5px;color:#8B8A82;cursor:pointer;user-select:none;display:flex;gap:8px;align-items:center}
-  .flexzone .fxhead b{color:#6E6D67;font-weight:600}
-  .flexzone .fxhead .tiparw{margin-left:auto;color:#B0AFA6;transition:transform .15s}
+  .flexzone{margin:2px 0 12px;border:1px solid #F0E3C4;border-radius:14px;background:#FFFBEF;padding:10px 12px}
+  .flexzone .fxhead{font-size:11px;color:#8B8A82;cursor:pointer;user-select:none;display:flex;gap:8px;align-items:center}
+  .flexzone .fxhead b{color:#8C6B2F;font-weight:650;font-size:12px}
+  .flexzone .fxhead .fxall{margin-left:auto;color:#4E7CA1;font-size:10.5px}
+  .flexzone .fxhead .tiparw{margin-left:2px;color:#B0AFA6;transition:transform .15s}
   .flexzone.open .fxhead .tiparw{transform:rotate(180deg)}
-  .flexzone .fxbody{display:none;margin-top:7px}
-  .flexzone.open .fxbody{display:block}
-  .flexzone .fxgrp{display:flex;gap:7px;align-items:flex-start;margin-bottom:5px;font-size:10px;line-height:1.6}
+  .flexzone .fxchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .flexzone .fxchip{font-size:10px;border-radius:9px;padding:4px 9px;background:#fff;border:1px solid #EFE6CF;color:#6E6D67}
+  .flexzone .fxgrp{display:none;gap:7px;align-items:flex-start;margin:7px 0 0;font-size:10px;line-height:1.6}
+  .flexzone.open .fxgrp{display:flex}
   .flexzone .fxgrp em{font-style:normal;font-weight:600;color:#4F6B45;flex:0 0 62px}
+  .flexzone .fxgrp span{color:#6E6D67}
   .flexzone .fxgrp span{color:#7A7972}
   .mini.theme{background:#FBF3DF;border-color:#E8D5A8;color:#8B6B2A;font-weight:600}
   .rhyentry{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
@@ -481,6 +620,22 @@
   .pending .prow em{font-style:normal;font-size:9.5px;opacity:.75}
   .pending .prow.done{opacity:.55;cursor:default}
   .dragover{outline:2px dashed #639922;outline-offset:-2px;background:#F4F8F0!important}
+  .rhyrow.dropbefore{box-shadow:0 -2px 0 var(--green)}
+  .rhyrow.dropafter{box-shadow:0 2px 0 var(--green)}
+  .rhybox[data-s]{min-height:26px}
+  /* 宽屏：日历正文与日常动作卡库并排，缩短卡片拖入路径（其他视图不受影响） */
+  @media(min-width:840px){
+    .shell:has(#viewCalendar:not([hidden])){max-width:1180px}
+    #viewCalendar{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:16px;align-items:start}
+    #viewCalendar>.calbar,#viewCalendar>.calhead{grid-column:1/-1}
+    #viewCalendar>#calBody,#viewCalendar>.calnote,#viewCalendar>#inboxBox,#viewCalendar>#planZone{grid-column:1;min-width:0}
+    #viewCalendar>#libDrawer{grid-column:2;grid-row:4/span 4;position:sticky;top:8px;margin-top:0;max-height:calc(100vh - 16px);overflow-y:auto}
+    #libDrawer>.drawerbar{display:none}
+    #libDrawer>.drawerbody{display:flex;flex-direction:column;padding:0}
+    #libDrawer .drg-title{display:none}
+    #libDrawer #dayLib{order:-1;margin-top:0;border:1px solid var(--line);border-radius:13px;background:#FBFBF8}
+    #libDrawer #dayLib .libbody{display:block}
+  }
   .timeline{position:relative;padding-left:60px}
   .timeline:before{content:"";position:absolute;left:52px;top:8px;bottom:8px;border-left:1px solid #DDE0D8}
   .tline{position:relative;margin-bottom:8px}
@@ -562,19 +717,18 @@
     .branch{min-height:0}
     /* 底部导航 */
     .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom));justify-content:space-around;backdrop-filter:blur(8px)}
-    .bottomnav button{flex:1;border:0;background:none;font-family:inherit;font-size:10px;color:#8A8983;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;cursor:pointer}
+    .bottomnav button{flex:1;border:0;background:none;font-family:inherit;font-size:10px;color:#9B9A93;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;cursor:pointer}
     .bottomnav button i{font-style:normal;font-size:19px;line-height:1.2}
-    .bottomnav button.on{color:var(--green);font-weight:600}
+    .bottomnav button span{font-size:9px;white-space:nowrap;line-height:1.2}
+    .bottomnav button.on{color:var(--herogreen)}
     /* 日历：月格紧凑、周视图可横滑 */
     .cgrid{gap:3px}.cgrid .wd{font-size:9.5px}
     .cell{min-height:56px;padding:3px;border-radius:7px}
     .cell .dn{font-size:10px;margin-bottom:2px}
     .mini{font-size:8.5px;padding:1px 2px;line-height:1.35}
-    .wgrid{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:5px;padding-bottom:5px}
-    .wcol{flex:0 0 118px;min-height:96px}
     .calbar{gap:5px}
-    .calseg button{padding:6px 9px;font-size:11px}
-    .calnav{height:31px;min-width:32px}
+    .calseg button{padding:6px 10px;font-size:11px}
+    .calnav{height:25px;min-width:23px;line-height:23px}
     .planrow{grid-template-columns:repeat(7,minmax(58px,1fr));overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
     .yeargrid{grid-template-columns:repeat(2,1fr)}
     /* 时段格：左侧标签收窄 */
@@ -597,14 +751,18 @@
     .mobilerow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
   }
 
-  /* 五层计划清单 + 跨层配额 */
+  /* 五层计划清单 + 跨层配额（设计稿定稿：平铺 + zh 标题，不再包灰盒） */
   #flowList{display:none!important}
-  .plansec{border:1px solid var(--line);border-radius:11px;background:#FBFBF8;margin-bottom:10px;overflow:hidden}
-  .plansechd{display:flex;align-items:center;gap:8px;padding:8px 11px;background:#F4F4EF}
-  .plansechd b{font-size:12px;font-weight:650}
-  .plansechd button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px;font-size:10.5px;cursor:pointer;color:var(--green)}
-  .plansecbody{padding:7px 11px}
-  .planrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 0;border-bottom:1px dashed #E8E7E0;font-size:11.5px}
+  .plansec{margin:13px 0 4px;background:transparent;border:0}
+  .plansechd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:0;background:transparent}
+  .plansechd b{font-size:11.5px;color:#1C4B3A;font-weight:650}
+  .plansechd button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px;font-size:10px;cursor:pointer;color:#6E6D67}
+  .plansechd button[data-planadd]{border-color:#C9D4C8;background:#FBFDF9;color:#3B6D11;font-weight:600}
+  .plansechd .phmeta{flex:1;font-size:9.5px;color:var(--muted);text-align:right;margin-right:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .plansecbody{padding:0}
+  /* V3b：清单行内卡片统一通栏（对齐设计稿——所有 .qrow/.pcard 等宽满行，不随内容缩短） */
+  .planrow>.qrow,.planrow>.pcard{flex:1 1 100%;min-width:0}
+  .planrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 0;font-size:11.5px}
   .planrow:last-child{border-bottom:0}
   .plantx{color:var(--ink);flex:1;min-width:90px}
   .plansrc{background:#F0F4EC;color:#5B7A4A;border-radius:4px;padding:1px 5px;font-size:9.5px}
@@ -615,6 +773,50 @@
   .planrow button[data-planplace]{border-color:#BED3B3;color:#3B6D11;background:#F4FAF0}
   .planinh{margin-top:5px;padding-top:5px;border-top:1px solid #E8E7E0}
   .planempty{font-size:10.5px;color:#A5A49D}
+  /* ===== D3 计划清单四形态（对照已验收设计稿） ===== */
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 11px;margin-bottom:8px;box-shadow:0 2px 8px rgba(40,38,28,.03)}
+  .pcard .ph{display:flex;align-items:center;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+  .ptype{font-size:9px;font-weight:650;border-radius:6px;padding:2px 6px;flex:none}
+  .ptype.count{background:#E4EDF6;color:#3E6FA8}
+  .ptype.items{background:#E7F0DF;color:#3E6B2C}
+  .ptype.idea{background:#F3F1EA;color:#8C8C86}
+  .phint{font-size:9px;color:#A09470;line-height:1.6;margin-top:4px}
+  .ptype.idea{background:#F3F1EA;color:#8C8C86}
+  .pcard .pname{font-size:11.5px;font-weight:650;flex:1;min-width:60px}
+  .pstat{display:inline-block;font-size:9px;border-radius:9px;padding:1px 7px;font-weight:600;flex:none}
+  .st-think{background:#F0EFE9;color:#8A8983}
+  .st-plan{background:#E4EDF6;color:#3E6FA8}
+  .st-doing{background:#E7F0DF;color:#3E6B2C}
+  .st-done{background:#2E7355;color:#fff}
+  .st-pause{background:#F6EADA;color:#A87B3E}
+  .qrow{display:flex;align-items:center;gap:8px;background:#FAFAF7;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:6px;font-size:11px;flex-wrap:wrap}
+  .qrow .qn{flex:1;min-width:60px;color:#3A3A35}
+  .qrow .qc{font-size:10.5px;color:#2E7355;font-weight:650;font-variant-numeric:tabular-nums;flex:none}
+  .qrow .qc.full{color:#A63D2B}
+  .pbtn{border:1px solid #C9D4C8;background:#FBFDF9;color:#3B6D11;border-radius:7px;padding:4px 9px;font-size:9.5px;cursor:pointer;font-family:inherit;font-weight:600}
+  .pbtn:hover{background:#EFF6E9}
+  .pbtn.small{padding:2px 7px;font-size:9px}
+  .subitem{display:flex;align-items:center;gap:7px;background:#FBFBF8;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-bottom:5px;font-size:10px;flex-wrap:wrap}
+  .subitem .st{font-size:9px;border-radius:6px;padding:1px 6px;flex:none;font-weight:600}
+  .subitem .st.arr{background:#E7F0DF;color:#3E6B2C}
+  .subitem .st.wait{background:#F0EFE9;color:#8A8983}
+  .subitem .nm{flex:1;min-width:50px;color:#3B3A35}
+  .subitem .qc{font-size:10px;color:#2E7355;font-weight:650;font-variant-numeric:tabular-nums;flex:none}
+  .subitem .qc.full{color:#A63D2B}
+  .subitem .dt{font-size:9px;color:#8C8C86;font-variant-numeric:tabular-nums}
+  .subitem .donebox{width:13px;height:13px;border:1.5px solid #B4B3AC;border-radius:4px;flex:none;position:relative}
+  .subitem .donebox.done{background:#2E7355;border-color:#2E7355}
+  .subitem .donebox.done::after{content:'✓';color:#fff;font-size:10px;position:absolute;left:2px;top:-2px}
+  .statline{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;align-items:center}
+  .statline .sumc{font-size:9.5px;color:#3E6FA8;font-weight:600}
+  .statline .sumi{font-size:9.5px;color:#3E6B2C;font-weight:600}
+  .legacynote{font-size:9px;color:#8A8983;background:#F3F1EA;border-radius:6px;padding:1px 7px}
+  /* D4 生命周期：停用子项 / 归档计划（灰调，历史保留、禁新增安排） */
+  .ptype.arch{background:#EFEDE6;color:#8A8983}
+  .subitem .stag{font-size:9px;font-weight:650;border-radius:6px;padding:2px 6px;flex:none;background:#EFEDE6;color:#8A8983}
+  .subitem.retired .nm{color:#A5A49D}
+  .archnote{font-size:9px;color:#8A8983;background:#F3F1EA;border-radius:6px;padding:1px 7px}
+  .planrow button[data-planplace],.pcard button[data-planplace]{border-color:#BED3B3;color:#3B6D11;background:#F4FAF0}
 </style>
 </head>
 <body>
@@ -622,10 +824,11 @@
   <div class="topline">
     <div class="brand"><small>LIFE MAP · 生活管理系统</small><h1>重启人生计划</h1></div>
     <div class="seg">
+      <button data-view="home" class="on">首页</button>
+      <button data-view="calendar">日历</button>
       <button data-view="cards">卡片</button>
-      <button data-view="map">思维导图</button>
-      <button data-view="tasks">任务清单</button>
-      <button data-view="calendar" class="on">日历</button>
+      <button data-view="map">导图</button>
+      <button data-view="tasks">任务</button>
     </div>
     <button class="searchbtn" data-act="open-search" title="搜索所有内容">🔍 搜索</button>
   </div>
@@ -639,6 +842,25 @@
   </div>
 
   <div class="panel">
+    <!-- 首页视图 -->
+    <section id="viewHome">
+      <div class="homehero">
+        <div class="hh-date" id="homeDate"></div>
+        <div class="hh-title">今日生活概览<span class="hint">实时读取日历</span></div>
+        <div class="hh-stats" id="homeStats"></div>
+        <div class="hh-bar"><i id="homeBar"></i></div>
+        <div class="hh-list" id="homeToday"></div>
+      </div>
+      <div class="home-sec">
+        <div class="home-sec-h"><b>我的生活领域</b><span class="hint" id="homeDomainHint"></span></div>
+        <div class="domain-grid" id="homeDomains"></div>
+      </div>
+      <div class="home-sec">
+        <div class="home-sec-h"><b>快捷工具</b><span class="hint">想到就记 · 用完就归位</span></div>
+        <div class="tool-grid" id="homeTools"></div>
+      </div>
+    </section>
+
     <!-- 卡片视图 -->
     <section id="viewCards">
       <div class="hero">
@@ -679,6 +901,7 @@
     <!-- 下钻视图 -->
     <section id="viewDetail" hidden>
       <div class="crumb" id="crumb"></div>
+      <div class="seg" style="margin:0 0 10px"><button data-view="map">🗺️ 思维导图</button><button data-act="open-search">🔍 搜索</button></div>
       <div class="detail-head" id="detailHead"></div>
       <div class="detail-bar" id="detailBar"></div>
       <div id="detailList"></div>
@@ -715,21 +938,24 @@
     <section id="viewCalendar" hidden>
       <div class="calbar">
         <div class="calseg" id="calSeg">
-          <button data-cv="year">年</button>
-          <button data-cv="month" class="on">月</button>
-          <button data-cv="week">周</button>
-          <button data-cv="day" title="查看选中那天的详细计划（时段格时间流）">日</button>
+          <button data-cv="year" title="看全年方向与主题分布">年</button>
+          <button data-cv="month" title="每月初排期：季度重点+月计划">月</button>
+          <button data-cv="week" title="一周批量安排：菜单同步+周卡定主题">周</button>
+          <button data-cv="day" title="当天执行：三列提示+勾选完成">日</button>
         </div>
-        <button class="calnav" data-cn="-1" aria-label="上一页">‹</button>
-        <button class="calnav" data-cn="1" aria-label="下一页">›</button>
-        <button class="calnav" data-cn="today">今天</button>
+        <div class="cvnav">
+          <button class="calnav" data-cn="-1" aria-label="上一页">‹</button>
+          <button class="calnav calnavlab" data-cn="today" id="calNavLab" title="回到今天">12月</button>
+          <button class="calnav" data-cn="1" aria-label="下一页">›</button>
+        </div>
       </div>
-      <div class="calstat" id="calStat"></div>
-      <div class="calhead"><b id="calTitle"></b><span class="hint" id="calHint"></span></div>
+      <div class="calhead"><b id="calTitle"></b><span class="hint" id="calHint"></span><span id="calTool"></span></div>
+      <div id="calFrame"></div>
       <div id="calBody"></div>
       <div class="calnote" id="calNote"></div>
-      <div class="inboxbox" id="inboxBox"></div>
+      <!-- P4：本周计划清单前置（设计稿顺序：网格→清单→想法箱→卡库）；想法箱后移到清单下方 -->
       <div id="planZone"></div>
+      <div class="inboxbox" id="inboxBox"></div>
       <div class="libdrawer" id="libDrawer">
         <button class="drawerbar" data-libdrawer><b>🗂 计划源 · 日常动作库</b><span class="hint">周 / 月 / 季 / 年规则 + 日常动作卡，点开展开</span><span class="arw">›</span></button>
         <div class="drawerbody" id="libDrawerBody">
@@ -755,12 +981,20 @@
 </div>
 
 <nav class="bottomnav" id="bottomNav">
-  <button data-view="cards"><i>🌿</i>卡片</button>
-  <button data-view="map"><i>🗺️</i>导图</button>
-  <button data-view="tasks"><i>✅</i>清单</button>
-  <button data-view="calendar" class="on"><i>🗓️</i>日历</button>
-  <button data-act="open-search"><i>🔍</i>搜索</button>
+  <!-- P7：4 项均补文字标签；第 4 项按 am 定稿=「人生方向」（保留 data-view=detail 导图功能，不改含义） -->
+  <button data-view="home" class="on" aria-label="首页"><i data-ic="home"></i><span>首页</span></button>
+  <button data-view="calendar" aria-label="日历"><i data-ic="calendar"></i><span>日历</span></button>
+  <button data-view="tasks" aria-label="任务"><i data-ic="check"></i><span>任务</span></button>
+  <button data-view="detail" aria-label="人生方向"><i data-ic="user"></i><span>人生方向</span></button>
 </nav>
+
+<div class="mask" id="planMask" hidden>
+  <div class="modal" style="max-width:420px">
+    <h3><span>规划中</span><button class="x" data-act="close-plan" style="float:right;font-size:16px;background:none;border:none;cursor:pointer;color:#8A8983">×</button></h3>
+    <p style="font-size:12px;color:#6E6D67;line-height:1.85;margin:6px 0 4px" id="planText"></p>
+    <div class="mact"><button class="pill primary" data-act="close-plan">知道了</button></div>
+  </div>
+</div>
 
 <div class="mask" id="putMask" hidden>
   <div class="modal" style="max-width:420px">
@@ -768,6 +1002,14 @@
     <p style="font-size:11.5px;color:#8A8983;line-height:1.7;margin:0 0 10px" id="putHint">手机不用拖拽：先选日期，再选时段，一步排进去。</p>
     <div class="fld" id="putDateFld"><label>排到哪天</label><div class="pickdate" id="putDates"></div></div>
     <div class="fld"><label>放到哪个时段</label><div class="putslots" id="putSlots"></div></div>
+  </div>
+</div>
+
+<div class="mask" id="pickMask" hidden>
+  <div class="modal" style="max-width:420px">
+    <h3><span id="pickTitle">从卡片库选择</span><button class="x" id="pickClose" style="float:right;font-size:16px;background:none;border:none;cursor:pointer;color:#8A8983">×</button></h3>
+    <p style="font-size:11.5px;color:#8A8983;line-height:1.7;margin:0 0 10px" id="pickHint"></p>
+    <div id="pickBody"></div>
   </div>
 </div>
 
@@ -825,11 +1067,14 @@
   <div class="modal" style="max-width:420px">
     <h3 id="cardTitle">编辑卡片</h3>
     <div class="fld"><label>名称</label><input id="cdName" maxlength="40" placeholder="例如：家庭出游日"></div>
+    <div class="fld" id="cdThemeFld"><label>生活主题（可不填）</label><div class="chips" id="cdThemeChips"></div></div>
+    <div class="fld" id="cdTypeFld"><label>使用规则（必选）</label><div class="chips" id="cdTypeChips"></div></div>
+    <div class="fld" id="cdLinkFld" hidden><label>关联计划（仅计划关联卡）</label><div class="chips" id="cdLinkChips"></div></div>
     <div class="fld" id="cdKindFld"><label>分类</label><div class="chips" id="cdKindChips"></div></div>
     <div class="fld" id="cdCatFld"><label>所属板块</label><div class="chips" id="cdCatChips"></div></div>
     <div class="fld" id="cdSlotFld"><label>默认时段</label><div class="chips" id="cdSlotChips"></div></div>
     <div class="fld"><label>默认时间</label><input id="cdTime" type="time"></div>
-    <div class="fld"><label>每周次数（留空＝不限次数）</label><input id="cdQty" type="number" min="0" max="99" placeholder="例如：5（一周排 5 天）"></div>
+    <div class="fld" id="cdQtyFld"><label>每周次数（留空＝不限次数）</label><input id="cdQty" type="number" min="0" max="99" placeholder="例如：5（一周排 5 天）"></div>
     <div class="fld"><label>归属线</label><div class="chips" id="cdLineChips"></div></div>
     <div class="mact"><button class="pill" id="cdCancel">取消</button><button class="pill primary" id="cdSave">保存</button></div>
   </div>
@@ -899,8 +1144,31 @@
     <h3><span id="peTitle">添加清单项</span><button class="x" id="peClose" style="float:right;font-size:16px;background:none;border:none;cursor:pointer;color:#8A8983">×</button></h3>
     <div class="fld"><label>名称</label><input id="peName" maxlength="40" placeholder="例如：换季整理 / 每天早睡早起"></div>
     <div class="fld"><label>次数（0 = 只做目录；N = 可在下层排 N 次）</label><input id="peQuota" type="number" min="0" max="99" value="0"></div>
+    <div class="fld"><label>状态（手动维护，不自动跳转）</label><select id="peStatus" style="border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:11px;background:#fff;font-family:inherit">
+      <option>待考虑</option><option>计划中</option><option>进行中</option><option>已完成</option><option>已暂停</option>
+    </select></div>
     <p id="peDesc" style="font-size:11px;color:#8A8983;line-height:1.7;margin:0 0 10px"></p>
-    <div class="mact"><button class="pill" id="peDel" style="color:#9C4A2A;border-color:#DEB79F">删除</button><button class="pill primary" id="peSave">保存</button></div>
+    <div class="mact"><button class="pill" id="peArch" hidden style="color:#8A6E2F;border-color:#E3D3AC">归档</button><button class="pill" id="peDel" style="color:#9C4A2A;border-color:#DEB79F">删除</button><button class="pill primary" id="peSave">保存</button></div>
+  </div>
+</div>
+<div class="mask" id="subEditMask" hidden>
+  <div class="modal" style="max-width:400px">
+    <h3><span id="suTitle">补一个子项</span><button class="x" id="suClose" style="float:right;font-size:16px;background:none;border:none;cursor:pointer;color:#8A8983">×</button></h3>
+    <p style="font-size:11px;color:#8A8983;margin:0 0 10px">子项有独立身份（sid）与次数，各自统计互不混合；子项次数合计＝计划总次数。</p>
+    <div class="fld"><label>名称</label><input id="suName" maxlength="40" placeholder="例如：跑步 / 整理衣柜"></div>
+    <div class="fld"><label>次数（默认 1；1 次＝事项型子项，N 次＝次数型子项）</label><input id="suQuota" type="number" min="1" max="99" value="1"></div>
+    <div class="mact"><button class="pill" id="suToggle" hidden style="color:#8A6E2F;border-color:#E3D3AC">停用（不再排新安排）</button><button class="pill" id="suDel" style="color:#9C4A2A;border-color:#DEB79F">删除</button><button class="pill primary" id="suSave">保存</button></div>
+  </div>
+</div>
+<div class="mask" id="planDelMask" hidden>
+  <div class="modal" style="max-width:400px">
+    <h3>删除清单项<button class="x" id="pdClose" style="float:right;font-size:16px;background:none;border:none;cursor:pointer;color:#8A8983">×</button></h3>
+    <p id="pdMsg" style="font-size:11.5px;color:#5E5D57;line-height:1.7;margin:0 0 10px"></p>
+    <div class="mact" style="flex-wrap:wrap">
+      <button class="pill danger" id="pdDelAll">删除并清掉已排安排</button>
+      <button class="pill" id="pdKeep" style="color:#5E5D57">只删清单项，保留已排安排</button>
+      <button class="pill" id="pdCancel" style="color:#8A8983">取消</button>
+    </div>
   </div>
 </div>
 <div class="mask" id="planPlaceMask" hidden>
@@ -931,7 +1199,7 @@
 
 /* ===== 版本更新中心（独立模块，不依赖页面内部函数） ===== */
 (function(){
-  var APP_INFO={"v": "1.5.2", "date": "2026-12-03 00:25", "notes": [{"v": "1.5.2", "date": "2026-12-03 00:25", "t": "定点修复：全天灵活主题数据不再被默认覆盖（只在为空时补默认），用户已有主题保留；展示区本身已在 v1.5.0 实现。完成 v1.5.1 积压发布（service worker 主文档网络优先）。"},{"v": "1.5.1", "date": "2026-12-03 00:13", "t": "发布一致性核查与加固：①核对线上/本地/仓库三方文件为同一次发布；②旧时段迁移补上成功校验，失败保留旧字段待重试；③service worker 主文档改网络优先，缓存 v20→v21，确保手机拿到新文件。未开发 SOP/拍摄记录/电脑版同步。"},{"v": "1.5.0", "date": "2026-12-02 23:58", "t": "第二轮检查修复5项：①排期弹窗改用生效时段；②删周计划窗口A/B入口（保留旧数据识别）；③新增全天灵活主题折叠展示区（7组只读）；④接娃按星期拆分、入睡区分孩子/本人；⑤旧时段迁移按key映射+先备份。"},{"v": "1.4.2", "date": "2026-12-02 23:25", "t": "修正上一版理解偏差：月/周视图按需求只显示主题（🎯），隐藏全部执行细节与「+N 项（含细节）」提示；日常执行细节仍在日视图时段格完整呈现。"},{"v": "1.4.1", "date": "2026-12-02 23:05", "t": "修复月/周视图只显示主题、不显示细节：主题和细节拆成独立显示名额，有主题日时细节不再被挤掉；带时间的 weekly / monthly 重复任务不再被误判成主题；主题带🎯金色标签、细节按归属线着色。"},{"v": "1.4.0", "date": "2026-12-02 22:50", "t": "日历升级第一阶段：①8 个固定板块改为「01 晨间安排 07:00–07:25 / 02 早餐 07:25–08:20 / 03 上午活动 08:20–11:30 / 04 午餐 11:30–12:10 / 05 下午活动 12:10–17:30 / 06 晚餐 17:30–18:00 / 07 晚间活动 18:00–21:00 / 08 睡前安排 21:00–23:00」，板块 key 不变旧数据零迁移；②每板块新增生活安排/可选主题/拍摄提示三类参考提示（可折叠、无勾选框、不生成任务、不进任务清单），下午板块附接娃时间提示；③日视图每板块底部三个入口：＋添加事项（预填本板块）、＋从卡片库选择（卡片可自由排进当前板块，默认时段仅作参考）、＋从SOP选择（保留位置暂未开放）；④预置任务调整：自己的早餐并入早餐 08:00、删除窗口 A/B、改名自媒体工作；⑤修复月/周视图事项不显示；⑥修复自定义时段失效（改存 slotDefs，加恢复标准 8 格）；⑦饮食页时段键兼容 noon→lunch、eve→postd。本阶段未做 SOP 功能、拍摄记录关联、双端同步。"}, {"v": "1.3.9", "date": "2026-12-02 15:15", "t": "卡片直通日历（打通重复感）：卡片下钻页里每个具体条目显示排期状态（绿色=已排，如「每天 · 餐前安排」；灰色=未排期），点「📅 排期」一键填好重复方式+时段，保存后自动出现在日历对应时段格，频率标签自动打好、任务清单自动归组——不用再去日历建一遍。长按条目也可选「编辑 / 排进日历 / 取消排期」。取消排期只从日历拿走，卡片记录保留。"}, {"v": "1.3.8", "date": "2026-12-02 14:25", "t": "操作方式升级：①主题日文字与同名周卡标签去重，统一成同一样式小标签，不再重复显示；②「改 / ✎ / ×」等修改按钮只在编辑模式出现，清单模式界面更清爽；③新增长按操作——长按主题日、任务条、清单项、卡片直接弹出「编辑 / 删除 / 移动」，单条任务长按直接进编辑，不用先点右上「✎ 编辑」；任务条长按菜单里还可「移到其他时段」和「今天不做」；④拖动移动——时段格里的任务可拖到其他时段格，「未定时段」任务可直接拖进格子归位，清单项可拖动排序（电脑用鼠标拖，手机用长按菜单里的移动/上下移）。"}, {"v": "1.3.7", "date": "2026-12-02 14:12", "t": "主题日栏合并：手填主题与周卡插入的主题卡显示在同一条主题日栏里（周卡显示为白色小标签，可单独✕删除并退回额度），删掉重复的「当天主题」独立区，栏内可换行。"}, {"v": "1.3.6", "date": "2026-12-02 14:05", "t": "修复周卡排入落点：点「排入」或拖到某天，卡片现在成为该天「当天主题」（显示在主题日栏下方的当天主题区，可勾选可编辑），不再落到「未定时段」；明确拖进某个时段格才作为普通任务。额度消耗/退回、去重、临时加 1 张逻辑不变。"}, {"v": "1.3.5", "date": "2026-12-02 13:50", "t": "日视图新增「主题日」标题栏：在时段格上方，没设置时显示空白虚线栏、点一下填写；设置后琥珀色显示，可改可清除，按日期各存各的。「已记想法」输入框和折叠条移到计划清单区顶部，日历上方不再放想法箱；板块之间加了缝隙。"}, {"v": "1.3.4", "date": "2026-12-02 00:35", "t": "记录层改为「系统先猜 + 只确认」：记下想法立刻猜周期与归属（如每周·家庭），点确认直接进对应层清单、点改可调整、点待定留箱；取消「做成卡」。四库收进底部单抽屉「计划源 · 日常动作库」，首页不再并列四个库。想法箱移到日历标题下方。"}, {"v": "1.3.3", "date": "2026-12-02 00:15", "t": "按一日安排图填充时段格：①格名「活动」改「安排」（餐前安排/上午安排/下午安排/晚餐后安排）②每格填入时间段并常显③把图里的固定动作做成每天自动出现的预置任务，可编辑可删、不写死。三餐仍独立，菜单同步照旧。"}, {"v": "1.3.2", "date": "2026-12-02 00:05", "t": "时段格合并为 8 格：餐前活动/早餐/上午活动/午餐/下午活动/晚餐/晚餐后活动/睡前。上午整块＝原早餐后活动＋午餐前活动；下午整块＝原午餐后活动＋下午＋晚餐前活动。三餐仍各自独立（同步菜单），晚餐不与晚间合并；起床并入餐前活动、睡眠并入睡前；旧任务自动迁移。"}, {"v": "1.3.1", "date": "2026-12-01 23:58", "t": "时段格改为 11 格简单标题：餐前活动/早餐/早餐后活动/午餐前活动/午餐/午餐后活动/下午/晚餐前活动/晚餐/晚餐后活动/睡前；三餐各自独立（同步菜单），晚餐不与晚间合并；删除重复的「上午」格，其内容并入早餐后活动；起床并入餐前活动、睡眠并入睡前；旧任务自动迁移。"}, {"v": "1.3.0", "date": "2026-12-01 23:45", "t": "日计划从六段改为 12 个详细时段格：晨间/早餐/早餐后/上午/午餐前/午餐/午餐后/下午/晚餐前/晚餐/晚餐后/睡前，起床并入晨间、睡眠并入睡前；空时段时间和内容留空并显示未安排；打开默认进今天；旧卡片与已排任务自动迁移。"}, {"v": "1.2.1", "date": "2026-12-01 22:45", "t": "计划清单移到日历下方，避免挡住日期；取消年度回顾统计块；供给卡里的「季度目标回顾 / 年度回顾」改为「季度目标校准 / 年度方向规划」。"}, {"v": "1.2.0", "date": "2026-12-01 22:20", "t": "版本更新中心上线：版本与更新时间显示、检查更新、更新记录；修复离线缓存导致手机拿不到新版；饮食页备份导入；菜品库按菜/按食材双视图与常做菜星标优先；冰箱库存新增先吃榜；生成菜单前弹「现有食材确认」面板，可现场补勾添加；家庭饮食管理日可关联日历排期（周卡/重复日程）；食材库上线清单/编辑双模式、现有食材按分类分组；添加食材自动归入分类，「我的食材」独立分类取消；食材库清单模式只显示我有的食材并按大类分组，新增食材弹窗自动同步大纲，编辑模式大纲默认折叠。清单模式改为分类标题在上、食材在下的纵向排列，去掉食材大边框。取消「今日主题」概念：周卡排进日历变普通任务；新增年/季/月/周/日五层计划清单，放对应日历层；上层定额自动下发下层消耗，删除任务额度退回。"}, {"v": "1.1.0", "date": "2026-11-30", "t": "食材改名可迁移营养标签、营养标签可编辑；采购勾选回写冰箱库存；菜单交付到日历时段格并标注来源。"}]};
+  var APP_INFO={"v": "1.6.0", "date": "2026-12-07 19:45", "notes": [{"v": "1.6.0", "date": "2026-12-07 19:45", "t": "日历四视图视觉改版验收版：D0-D5 统计与生命周期、V/V2/V3/V3b 设计稿还原、P1-P7 定点修改、Y1 年视图彩条按主题类别分色；缓存升级 v33，用户数据与家庭饮食模块零改动。"},{"v": "1.5.2", "date": "2026-12-03 00:25", "t": "定点修复：全天灵活主题数据不再被默认覆盖（只在为空时补默认），用户已有主题保留；展示区本身已在 v1.5.0 实现。完成 v1.5.1 积压发布（service worker 主文档网络优先）。"},{"v": "1.5.1", "date": "2026-12-03 00:13", "t": "发布一致性核查与加固：①核对线上/本地/仓库三方文件为同一次发布；②旧时段迁移补上成功校验，失败保留旧字段待重试；③service worker 主文档改网络优先，缓存 v20→v21，确保手机拿到新文件。未开发 SOP/拍摄记录/电脑版同步。"},{"v": "1.5.0", "date": "2026-12-02 23:58", "t": "第二轮检查修复5项：①排期弹窗改用生效时段；②删周计划窗口A/B入口（保留旧数据识别）；③新增全天灵活主题折叠展示区（7组只读）；④接娃按星期拆分、入睡区分孩子/本人；⑤旧时段迁移按key映射+先备份。"},{"v": "1.4.2", "date": "2026-12-02 23:25", "t": "修正上一版理解偏差：月/周视图按需求只显示主题（🎯），隐藏全部执行细节与「+N 项（含细节）」提示；日常执行细节仍在日视图时段格完整呈现。"},{"v": "1.4.1", "date": "2026-12-02 23:05", "t": "修复月/周视图只显示主题、不显示细节：主题和细节拆成独立显示名额，有主题日时细节不再被挤掉；带时间的 weekly / monthly 重复任务不再被误判成主题；主题带🎯金色标签、细节按归属线着色。"},{"v": "1.4.0", "date": "2026-12-02 22:50", "t": "日历升级第一阶段：①8 个固定板块改为「01 晨间安排 07:00–07:25 / 02 早餐 07:25–08:20 / 03 上午活动 08:20–11:30 / 04 午餐 11:30–12:10 / 05 下午活动 12:10–17:30 / 06 晚餐 17:30–18:00 / 07 晚间活动 18:00–21:00 / 08 睡前安排 21:00–23:00」，板块 key 不变旧数据零迁移；②每板块新增生活安排/可选主题/拍摄提示三类参考提示（可折叠、无勾选框、不生成任务、不进任务清单），下午板块附接娃时间提示；③日视图每板块底部三个入口：＋添加事项（预填本板块）、＋从卡片库选择（卡片可自由排进当前板块，默认时段仅作参考）、＋从SOP选择（保留位置暂未开放）；④预置任务调整：自己的早餐并入早餐 08:00、删除窗口 A/B、改名自媒体工作；⑤修复月/周视图事项不显示；⑥修复自定义时段失效（改存 slotDefs，加恢复标准 8 格）；⑦饮食页时段键兼容 noon→lunch、eve→postd。本阶段未做 SOP 功能、拍摄记录关联、双端同步。"}, {"v": "1.3.9", "date": "2026-12-02 15:15", "t": "卡片直通日历（打通重复感）：卡片下钻页里每个具体条目显示排期状态（绿色=已排，如「每天 · 餐前安排」；灰色=未排期），点「📅 排期」一键填好重复方式+时段，保存后自动出现在日历对应时段格，频率标签自动打好、任务清单自动归组——不用再去日历建一遍。长按条目也可选「编辑 / 排进日历 / 取消排期」。取消排期只从日历拿走，卡片记录保留。"}, {"v": "1.3.8", "date": "2026-12-02 14:25", "t": "操作方式升级：①主题日文字与同名周卡标签去重，统一成同一样式小标签，不再重复显示；②「改 / ✎ / ×」等修改按钮只在编辑模式出现，清单模式界面更清爽；③新增长按操作——长按主题日、任务条、清单项、卡片直接弹出「编辑 / 删除 / 移动」，单条任务长按直接进编辑，不用先点右上「✎ 编辑」；任务条长按菜单里还可「移到其他时段」和「今天不做」；④拖动移动——时段格里的任务可拖到其他时段格，「未定时段」任务可直接拖进格子归位，清单项可拖动排序（电脑用鼠标拖，手机用长按菜单里的移动/上下移）。"}, {"v": "1.3.7", "date": "2026-12-02 14:12", "t": "主题日栏合并：手填主题与周卡插入的主题卡显示在同一条主题日栏里（周卡显示为白色小标签，可单独✕删除并退回额度），删掉重复的「当天主题」独立区，栏内可换行。"}, {"v": "1.3.6", "date": "2026-12-02 14:05", "t": "修复周卡排入落点：点「排入」或拖到某天，卡片现在成为该天「当天主题」（显示在主题日栏下方的当天主题区，可勾选可编辑），不再落到「未定时段」；明确拖进某个时段格才作为普通任务。额度消耗/退回、去重、临时加 1 张逻辑不变。"}, {"v": "1.3.5", "date": "2026-12-02 13:50", "t": "日视图新增「主题日」标题栏：在时段格上方，没设置时显示空白虚线栏、点一下填写；设置后琥珀色显示，可改可清除，按日期各存各的。「已记想法」输入框和折叠条移到计划清单区顶部，日历上方不再放想法箱；板块之间加了缝隙。"}, {"v": "1.3.4", "date": "2026-12-02 00:35", "t": "记录层改为「系统先猜 + 只确认」：记下想法立刻猜周期与归属（如每周·家庭），点确认直接进对应层清单、点改可调整、点待定留箱；取消「做成卡」。四库收进底部单抽屉「计划源 · 日常动作库」，首页不再并列四个库。想法箱移到日历标题下方。"}, {"v": "1.3.3", "date": "2026-12-02 00:15", "t": "按一日安排图填充时段格：①格名「活动」改「安排」（餐前安排/上午安排/下午安排/晚餐后安排）②每格填入时间段并常显③把图里的固定动作做成每天自动出现的预置任务，可编辑可删、不写死。三餐仍独立，菜单同步照旧。"}, {"v": "1.3.2", "date": "2026-12-02 00:05", "t": "时段格合并为 8 格：餐前活动/早餐/上午活动/午餐/下午活动/晚餐/晚餐后活动/睡前。上午整块＝原早餐后活动＋午餐前活动；下午整块＝原午餐后活动＋下午＋晚餐前活动。三餐仍各自独立（同步菜单），晚餐不与晚间合并；起床并入餐前活动、睡眠并入睡前；旧任务自动迁移。"}, {"v": "1.3.1", "date": "2026-12-01 23:58", "t": "时段格改为 11 格简单标题：餐前活动/早餐/早餐后活动/午餐前活动/午餐/午餐后活动/下午/晚餐前活动/晚餐/晚餐后活动/睡前；三餐各自独立（同步菜单），晚餐不与晚间合并；删除重复的「上午」格，其内容并入早餐后活动；起床并入餐前活动、睡眠并入睡前；旧任务自动迁移。"}, {"v": "1.3.0", "date": "2026-12-01 23:45", "t": "日计划从六段改为 12 个详细时段格：晨间/早餐/早餐后/上午/午餐前/午餐/午餐后/下午/晚餐前/晚餐/晚餐后/睡前，起床并入晨间、睡眠并入睡前；空时段时间和内容留空并显示未安排；打开默认进今天；旧卡片与已排任务自动迁移。"}, {"v": "1.2.1", "date": "2026-12-01 22:45", "t": "计划清单移到日历下方，避免挡住日期；取消年度回顾统计块；供给卡里的「季度目标回顾 / 年度回顾」改为「季度目标校准 / 年度方向规划」。"}, {"v": "1.2.0", "date": "2026-12-01 22:20", "t": "版本更新中心上线：版本与更新时间显示、检查更新、更新记录；修复离线缓存导致手机拿不到新版；饮食页备份导入；菜品库按菜/按食材双视图与常做菜星标优先；冰箱库存新增先吃榜；生成菜单前弹「现有食材确认」面板，可现场补勾添加；家庭饮食管理日可关联日历排期（周卡/重复日程）；食材库上线清单/编辑双模式、现有食材按分类分组；添加食材自动归入分类，「我的食材」独立分类取消；食材库清单模式只显示我有的食材并按大类分组，新增食材弹窗自动同步大纲，编辑模式大纲默认折叠。清单模式改为分类标题在上、食材在下的纵向排列，去掉食材大边框。取消「今日主题」概念：周卡排进日历变普通任务；新增年/季/月/周/日五层计划清单，放对应日历层；上层定额自动下发下层消耗，删除任务额度退回。"}, {"v": "1.1.0", "date": "2026-11-30", "t": "食材改名可迁移营养标签、营养标签可编辑；采购勾选回写冰箱库存；菜单交付到日历时段格并标注来源。"}]};
   window.APP_INFO=APP_INFO;
   function escv(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function shortDate(s){var m=/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s||'');return m?(m[2]+'-'+m[3]+' '+m[4]+':'+m[5]):(s||'');}
@@ -1069,6 +1337,9 @@
     {t:'看一场展 / 观影',k:'random',line:'personal'}
   ];
   var DAY_CATS=['早起','早睡','早餐','午餐','晚餐','睡前','当日主题活动'];
+  /* 卡片三维度：theme=生活主题(7+暂不归类)、cat=原时间分类(保留)、type=使用规则(fixed/free/plan) */
+  var CARD_THEMES=['运动健康','外出生活','家居整理','个人休闲','自媒体工作','好物生活','亲子家庭'];
+  var CARD_TYPES=[['fixed','固定'],['free','自由'],['plan','计划']];
   var DAY_CARD_SEED=[
     {t:'起床 · 健身/晨间运动',cat:'早起',slot:'morn',time:'07:00',line:'personal'},
     {t:'早餐',cat:'早餐',slot:'breakfast',time:'07:30',line:'family'},
@@ -1155,6 +1426,16 @@
     {n:'好物生活',items:['拆快递','试用','整理好物','家居布置']},
     {n:'亲子家庭',items:['陪玩','阅读','户外活动','亲子互动']}
   ];
+  /* B阶段：flexThemes 词条 → 使用规则（按主题名 + 词条顺序一一对应，缺省 free） */
+  var FLEX_CARD_TYPES={
+    '运动健康':['plan','free','fixed','free','free'],
+    '外出生活':['free','free','plan','fixed','free','free'],
+    '家居整理':['fixed','free','plan','free'],
+    '个人休闲':['free','plan','free','free'],
+    '自媒体工作':['fixed','free','plan','free','free'],
+    '好物生活':['free','free','fixed','free'],
+    '亲子家庭':['free','plan','plan','fixed']
+  };
   function lines(){return (state&&state.lines&&state.lines.length)?state.lines:LINES;}
   /* 每周规划：决策类 → 时段/菜单字段/归属线。吃三类可从家庭饮食管理页一键同步 */
   var PLAN_CATS=[
@@ -1169,7 +1450,7 @@
   function planPrefix(pc){return pc.n.replace(/^\S+\s/,'');}
   function slots(){return (state&&state.cal&&state.cal.slotDefs&&state.cal.slotDefs.length)?state.cal.slotDefs:SLOTS;}
   function slotInfo(k){var a=slots();for(var i=0;i<a.length;i++)if(a[i].k===k)return a[i];return null;}
-  function calEditing(){return !!(state.cal&&state.cal.view==='day'&&state.cal.dayEdit);}
+  function calEditing(){return false; /* 编辑模式已取消：卡片编辑走长按菜单 */}
   function slotName(k){var s=slotInfo(k);return s?s.n+' · '+s.t:'未定时段';}
   function migrateSlotKey(old,title){
     var t=title||'';
@@ -1601,9 +1882,10 @@
     if(!state.cal.cursor)state.cal.cursor=todayS();
     if(state.cal.migrated===undefined)state.cal.migrated=false;
     if(state.cal.flowOpen===undefined)state.cal.flowOpen=false;
-    if(state.cal.dayEdit===undefined)state.cal.dayEdit=false;
+    if(state.cal.dayEdit!==undefined)delete state.cal.dayEdit; /* 编辑模式已取消，清掉旧标记 */
     if(state.cal.ruleMigrated===undefined)state.cal.ruleMigrated=false;
     if(state.cal.inboxOpen===undefined)state.cal.inboxOpen=false;
+    if(state.cal.qfocusOpen===undefined)state.cal.qfocusOpen=false; /* P5：季度重点绿卡展开态，默认收起 */
     if(state.cal.inboxMigrated===undefined)state.cal.inboxMigrated=false;
     if(state.cal.roleMigrated===undefined)state.cal.roleMigrated=false;
     if(!state.cal.roleBackup)state.cal.roleBackup=null;
@@ -1804,6 +2086,25 @@
       if(migrateOK)delete state.slots;
     }
   }
+  /* B阶段：把 flexThemes 词条建成日卡。只追加新卡；旧卡/qty/排期节点一律不动。
+     src:'flexTheme' 仅作来源标记，防止重复生成；不写 qty 字段（自由卡不限次数）。 */
+  function seedFlexCards(){
+    if(state.cal.flexCardsSeeded)return 0;
+    var arr=state.dayCards||[];
+    pushHist('批量建立灵活主题卡片前');
+    var ft=state.cal.flexThemes||[],n=0;
+    ft.forEach(function(g){
+      var types=FLEX_CARD_TYPES[g.n]||[];
+      (g.items||[]).forEach(function(name,i){
+        if(!name)name=String(name||'').trim();
+        if(!name)return;
+        arr.push({id:nid(),t:name,cat:'当日主题活动',slot:'',time:'',line:'personal',theme:g.n,type:types[i]||'free',src:'flexTheme'});
+        n++;
+      });
+    });
+    state.cal.flexCardsSeeded=true;
+    return n;
+  }
   function branchOfLine(k){
     var LS=lines();
     for(var i=0;i<LS.length;i++)if(LS[i].k===k){var b=LS[i].branch;for(var j=0;j<state.root.children.length;j++)if(state.root.children[j].title===b)return state.root.children[j].id;}
@@ -1835,8 +2136,9 @@
   /* ---------- 视图切换 ---------- */
   function setView(v){
     view=v;
-    ['cards','detail','map','tasks','calendar'].forEach(function(x){document.getElementById('view'+x.charAt(0).toUpperCase()+x.slice(1)).hidden=(x!==v);});
+    ['home','cards','detail','map','tasks','calendar'].forEach(function(x){document.getElementById('view'+x.charAt(0).toUpperCase()+x.slice(1)).hidden=(x!==v);});
     document.querySelectorAll('.seg button,.bottomnav button[data-view]').forEach(function(b){b.classList.toggle('on',b.dataset.view===v);});
+    if(v==='home')renderHome();
     if(v==='cards')renderCards();
     if(v==='detail')renderDetail();
     if(v==='map')renderMap();
@@ -2087,7 +2389,82 @@
     if(moved)setTimeout(function(){toast('已把 '+moved+' 条待定想法收进收集箱');},400);
   }
   /* ---------- 事件卡片库：周卡=主题模板 / 日卡=细节模板 ---------- */
-  var cardCtx=null,cardKindPick='fixed',cardCatPick='',cardSlotPick='',cardLinePick='';
+  var cardCtx=null,cardKindPick='fixed',cardCatPick='',cardSlotPick='',cardLinePick='',cardThemePick='',cardTypePick='',cardLinkPick='';
+  /* 计划关联结构（第一轮只建结构，不读外部数据）：
+     card.planLink={src:'cal'|'sop', lv, id, app?}
+       src='cal' → 日历内部计划 state.plans[lv] 里的 id
+       src='sop' → 独立 SOP 应用计划；字段先约定，具体读取待外部应用出现后接。
+     额度数字不进卡片，仍由原计划的 quota 负责（第二轮统计）。 */
+  function cardPlanRef(card,date){
+    var L=card&&card.planLink;if(!L||!L.id)return null;
+    if(L.src==='cal'){
+      var lv=L.lv||'week',key=planPeriodKey(lv,date||state.cal.cursor);
+      return {lv:lv,id:L.id,key:key,src:'cal'};
+    }
+    if(L.src==='sop')return {lv:L.lv||'week',id:L.id,key:planPeriodKey(L.lv||'week',date||state.cal.cursor),src:'sop',app:L.app||''};
+    return null;
+  }
+  /* ===== S3 外部 SOP 应用注册表：只建结构，默认空，不接真实数据 =====
+     契约：
+     1. 本表只在代码声明；不写 localStorage、不改 lifeTree.v2
+     2. 应用层条目 { app, label, key, plans? }：
+        app   = 应用唯一标识（小写 slug），写入 planRef.app / planSid
+        label = 显示名
+        key   = 数据源读取键/命名空间标识（回答"去哪读"）
+                与排期引擎 planRef.key（周期 key，由 planPeriodKey(lv,date) 算，
+                回答"算在哪个周期槽"）是完全不同的概念，互不参与计算
+        plans = 可选计划项快照 [{lv,id,title}]，S3 恒空；未来按 key 读取后填入
+     3. 计划项由 sopPlanApps() 展开为 { app, label, key, lv, id, title }：
+        key 从应用层透传（不是新 key），不拼进 chip 值、不参与 planSid/planSlot 计算
+     4. 节点 planRef 自包含；统计不依赖本表存在
+     5. S3 恒空；未来接入按契约登记，不改日历核心
+  */
+  /* D5：S3 首次真实接入——家庭饮食应用按契约登记（仍为代码常量，不写 localStorage、不改 lifeTree.v2）。
+     plans 快照不预填：菜单计划持久化在统一计划清单（计划项带 app:'familyfood' 标记），
+     sopRegistry() 读取时按 app 动态收集展开，注册表只读不存。 */
+  var SOP_APP_REGISTRY=[
+    {app:'familyfood',label:'家庭饮食',key:'familyFood.v1',plans:[]}
+  ];
+  function sopRegistry(){
+    return SOP_APP_REGISTRY.map(function(a){
+      var plans=(a.plans||[]).map(function(p){return {lv:p.lv,id:p.id,title:p.title};});
+      /* D5：按 app 从统一计划清单收集该应用的计划项（只读展开，不改注册表、不持久化） */
+      PLAN_LVS.forEach(function(lv){
+        (state.plans[lv.k]||[]).forEach(function(p){
+          if(p.app===a.app)plans.push({lv:lv.k,id:p.id,title:p.title});
+        });
+      });
+      return {app:a.app,label:a.label,key:a.key,plans:plans};
+    });
+  }
+  function sopAppOf(app){
+    for(var i=0;i<SOP_APP_REGISTRY.length;i++){
+      if(SOP_APP_REGISTRY[i].app!==app)continue;
+      var a=SOP_APP_REGISTRY[i];
+      return {app:a.app,label:a.label,key:a.key,plans:(a.plans||[]).map(function(p){
+        return {lv:p.lv,id:p.id,title:p.title};
+      })};
+    }
+    return null;
+  }
+  function sopPlanApps(){
+    var out=[];
+    sopRegistry().forEach(function(a){
+      (a.plans||[]).forEach(function(p){
+        out.push({app:a.app,label:a.label||'外部 SOP',key:a.key||'',lv:p.lv||'week',id:p.id||'',title:p.title||'计划'});
+      });
+    });
+    return out;
+  }
+  function SOP_PLAN_APPS(){return sopPlanApps();} /* 兼容既有消费点 openCardModal L2345 */
+  /* S2 统计统一：卡片轨道判定（识别优先级：有效 plan → fixed → free → legacy）
+     type='plan' 但 planLink 无效 → 回退 legacy，不当作新版 plan */
+  function cardTrack(c){
+    if(c&&c.type==='plan'&&c.planLink&&c.planLink.id)return 'new-plan';
+    if(c&&c.type==='fixed')return 'new-fixed';
+    if(c&&c.type==='free')return 'new-free';
+    return 'legacy';
+  }
   function openCardModal(mode,type,id,pre){
     pre=pre||{};ensureCal();
     cardCtx={mode:mode,type:type,id:id};
@@ -2102,9 +2479,41 @@
     cardLinePick=src?(src.line||'personal'):(pre.line||'personal');
     document.getElementById('cdTime').value=src?(src.time||''):(pre.time||'');
     document.getElementById('cdQty').value=src?(src.qty||''):(pre.qty||'');
+    cardThemePick=src?(src.theme||''):(pre.theme||'');
+    cardTypePick=src?(src.type||''):(pre.type||'');
+    cardLinkPick=src&&src.planLink?(src.planLink.src==='sop'
+      ?('sop|'+(src.planLink.lv||'week')+'|'+(src.planLink.id||'')+'|'+(src.planLink.app||''))
+      :('cal|'+(src.planLink.lv||'week')+'|'+(src.planLink.id||''))):'';
     document.getElementById('cdKindFld').hidden=!isW;
     document.getElementById('cdCatFld').hidden=isW;
     document.getElementById('cdSlotFld').hidden=isW;
+    document.getElementById('cdThemeFld').hidden=isW;
+    document.getElementById('cdTypeFld').hidden=isW;
+    /* 新卡不依赖 qty：隐藏次数框（旧卡编辑照常显示，qty 原值保留） */
+    document.getElementById('cdQtyFld').hidden=(mode==='add'&&!isW);
+    document.getElementById('cdThemeChips').innerHTML=CARD_THEMES.concat(['']).map(function(x){
+      return '<span class="chip'+(cardThemePick===x?' on':'')+'" data-cdtheme="'+esc(x)+'">'+(x||'暂不归类')+'</span>';
+    }).join('');
+    document.getElementById('cdTypeChips').innerHTML=CARD_TYPES.map(function(x){
+      return '<span class="chip'+(cardTypePick===x[0]?' on':'')+'" data-cdtype="'+x[0]+'">'+x[1]+'</span>';
+    }).join('');
+    /* 关联计划选择：仅 plan 卡显示；内部计划来自 state.plans，外部 SOP 来源表为空时显示占位提示 */
+    document.getElementById('cdLinkFld').hidden=isW||cardTypePick!=='plan';
+    (function(){
+      var h='<span class="chip'+(cardLinkPick===''?' on':'')+'" data-cdlink="">不关联</span>';
+      PLAN_LVS.forEach(function(lv){
+        (state.plans[lv.k]||[]).forEach(function(it){
+          var v='cal|'+lv.k+'|'+it.id;
+          h+='<span class="chip'+(cardLinkPick===v?' on':'')+'" data-cdlink="'+esc(v)+'">'+esc(planLvName(lv.k)+' · '+it.title)+'</span>';
+        });
+      });
+      SOP_PLAN_APPS().forEach(function(app){
+        var v='sop|'+(app.lv||'week')+'|'+(app.id||'')+'|'+(app.app||'');
+        h+='<span class="chip'+(cardLinkPick===v?' on':'')+'" data-cdlink="'+esc(v)+'">'+esc((app.label||'外部 SOP')+' · '+(app.title||'计划'))+'</span>';
+      });
+      if(cardLinkPick&&!/^(cal|sop)\|/.test(cardLinkPick))h+='<span class="chip on" data-cdlink="'+esc(cardLinkPick)+'">已关联 · 旧数据</span>';
+      document.getElementById('cdLinkChips').innerHTML=h;
+    })();
     document.getElementById('cdKindChips').innerHTML=[['fixed','每周固定'],['random','偶尔发生']].map(function(x){
       return '<span class="chip'+(cardKindPick===x[0]?' on':'')+'" data-cdkind="'+x[0]+'">'+x[1]+'</span>';
     }).join('');
@@ -2128,13 +2537,34 @@
     var qty=parseInt(document.getElementById('cdQty').value,10);
     if(!(qty>0))qty=0;
     var isW=cardCtx.type==='week',arr=isW?state.weekCards:state.dayCards;
+    /* S2 qty 编辑保护：编辑旧卡时留空=沿用原值（显式填 0 才清零），防意外覆盖历史次数 */
+    if(cardCtx.mode==='edit'){
+      var qsrc=null;arr.forEach(function(c){if(c.id===cardCtx.id)qsrc=c;});
+      if(!String(document.getElementById('cdQty').value).trim()&&qsrc&&cardQty(qsrc)>0)qty=qsrc.qty;
+    }
+    /* 新建日卡：主题可空（暂不归类），使用规则必选 */
+    if(!isW&&cardCtx.mode==='add'&&!cardTypePick){toast('请选择使用规则：固定 / 自由 / 计划');return;}
     var o={t:name,line:cardLinePick,qty:qty};
     if(isW)o.k=cardKindPick;
-    else{o.cat=cardCatPick;o.slot=cardSlotPick;o.time=time;}
+    else{
+      o.cat=cardCatPick;o.slot=cardSlotPick;o.time=time;o.theme=cardThemePick;o.type=cardTypePick;
+      /* 计划关联：只存指向（src/lv/id/app），不存额度数字 */
+      if(cardTypePick==='plan'&&cardLinkPick){
+        var p=cardLinkPick.split('|');
+        o.planLink={src:p[0]||'cal',lv:p[1]||'week',id:p[2]||'',app:p[3]||''};
+        if(!o.planLink.id)delete o.planLink;
+      }
+    }
     if(cardCtx.mode==='add'){
       o.id=nid();arr.push(o);toast('已新建卡片：'+name+(qty?('，每周 '+qty+' 次'):''));
     }else{
-      arr.forEach(function(c){if(c.id===cardCtx.id){c.t=o.t;c.line=o.line;c.qty=o.qty;if(isW)c.k=o.k;else{c.cat=o.cat;c.slot=o.slot;c.time=o.time;}}});
+      arr.forEach(function(c){if(c.id===cardCtx.id){
+        c.t=o.t;c.line=o.line;if(isW||('qty' in c))c.qty=o.qty;if(isW)c.k=o.k;
+        else{
+          c.cat=o.cat;c.slot=o.slot;c.time=o.time;c.theme=o.theme;c.type=o.type;
+          if(o.planLink)c.planLink=o.planLink;else delete c.planLink;
+        }
+      }});
       toast('已保存卡片：'+name+(qty?('，每周 '+qty+' 次'):''));
     }
     save();document.getElementById('cardMask').hidden=true;cardCtx=null;renderCardLibs();
@@ -2150,7 +2580,7 @@
     var pending=weeklyPending();
     wh+='<div class="newrow"><button class="cardadd" data-wcardadd="fixed">＋ 新建周卡</button><span class="newhint">点这里填名字和每周次数；建完拖到月历某天，或点卡片排进当天</span></div>';
     wh+='<div class="pending"><h6>本周待排 · 固定卡还差几次</h6>';
-    wh+=pending.length?pending.map(function(c){var q=cardQty(c),u=cardUsed(c.id,state.cal.cursor),left=q?Math.max(0,q-u):1;return '<span class="prow" data-placeweek="'+c.id+'" title="点一下排到选中日期">'+esc(c.t)+(q?' <em>'+u+'/'+q+'</em>':'')+' ＋</span>';}).join(''):'<span class="pempty">本周固定卡都排好了</span>';
+    wh+=pending.length?pending.map(function(c){var q,u;if(cardTrack(c)==='new-plan'){q=cardQuotaOf(c,state.cal.cursor);u=q?cardPlanUsed(c,state.cal.cursor):0;}else{q=cardQty(c);u=cardUsed(c.id,state.cal.cursor);}var left=q?Math.max(0,q-u):1;return '<span class="prow" data-placeweek="'+c.id+'" title="点一下排到选中日期">'+esc(c.t)+(q?' <em>'+u+'/'+q+'</em>':'')+' ＋</span>';}).join(''):'<span class="pempty">本周固定卡都排好了</span>';
     wh+='</div>';
     wh+='<div class="cardgrps">';
     [['fixed','每周固定'],['random','偶尔发生']].forEach(function(g){
@@ -2166,7 +2596,7 @@
     DAY_CATS.forEach(function(cat){
       var list=state.dayCards.filter(function(c){return c.cat===cat;});
       dh+='<div class="cardgrp"><h6>'+cat+'</h6><div class="cardrow">';
-      dh+=list.map(function(c){var q=cardQty(c),u=cardUsed(c.id,state.cal.cursor),badge=q?'<span class="qty'+(u>=q?' full':'')+'">'+u+'/'+q+'</span>':'';var pens=calEditing()?'<span class="pen" data-dcardedit="'+c.id+'" title="编辑这张卡">✎</span><span class="x" data-dcarddel="'+c.id+'">×</span>':'';return '<span class="ecard" draggable="true" data-lp data-dcard="'+c.id+'" title="'+esc(c.t)+(q?('　本周 '+u+'/'+q+' 次'):'')+'（拖到某一段，或点一下塞进当天；长按可编辑/删除）">'+esc(c.t)+badge+'<button class="put" data-put="D:'+c.id+'" title="排入某天某段">排入 ›</button>'+pens+'</span>';}).join('');
+      dh+=list.map(function(c){var q,u;if(cardTrack(c)==='new-plan'){q=cardQuotaOf(c,state.cal.cursor);u=q?cardPlanUsed(c,state.cal.cursor):0;}else{q=cardQty(c);u=cardUsed(c.id,state.cal.cursor);}var badge=q?'<span class="qty'+(u>=q?' full':'')+'">'+u+'/'+q+'</span>':'';var pens=calEditing()?'<span class="pen" data-dcardedit="'+c.id+'" title="编辑这张卡">✎</span><span class="x" data-dcarddel="'+c.id+'">×</span>':'';return '<span class="ecard" draggable="true" data-lp data-dcard="'+c.id+'" title="'+esc(c.t)+(q?(cardTrack(c)==='new-plan'?'　本期 '+u+'/'+q+' 次':'　本周 '+u+'/'+q+' 次'):'')+'（拖到某一段，或点一下塞进当天；长按可编辑/删除）">'+esc(c.t)+badge+'<button class="put" data-put="D:'+c.id+'" title="排入某天某段">排入 ›</button>'+pens+'</span>';}).join('');
       dh+='<button class="cardadd" data-dcardadd="'+cat+'">＋ 新建</button></div></div>';
     });
     dh+='</div><p class="cardhint">把动作卡拖到当天某一段，或点卡片选段。填了「每周次数」同样按周计数、排一天消耗一张；删掉那天自动退回，下周一自动补满。留空则不限次数。</p>';
@@ -2260,14 +2690,33 @@
   }
   /* ---- 卡片每周次数：按「本周这张卡排进了几天」自动算；删掉自动退回，跨周自动满额 ---- */
   function cardQty(c){return c&&c.qty>0?c.qty:0;}
-  function cardUsed(cardId,date){
-    var wk=mondayOf(pds(date)),we=addDays(wk,6),from=ds(wk),to=ds(we),cnt=0;
-    (function w(n){if(n.id!=='root'&&n.cardId===cardId&&n.date&&n.date>=from&&n.date<=to)cnt++;n.children.forEach(w);})(state.root);
+  /* ---- 卡片额度统计：逐日展开计数（第二步修正） ----
+     cardOccurrences(cardId, from, to)：卡片在 [from,to] 内实际出现的次数。
+     循环节点按 ruleMatch 逐日匹配（skip「仅这一天不做」不算）；
+     旧单次节点按 date 命中周期即 1 次——与旧口径逐一相等，老数据行为不变。
+     只读统计，不改任何数据。 */
+  function cardOccurrences(cardId,from,to){
+    var cnt=0,d=pds(from),end=pds(to);
+    (function w(n){
+      if(n.id!=='root'&&n.cardId===cardId){
+        if(n.rule){
+          for(var dd=new Date(d.getTime());dd<=end;dd=addDays(dd,1)){
+            var k=ds(dd);
+            if(ruleMatch(n,k)&&!effective(n,k).skip)cnt++;
+          }
+        }else if(n.date&&n.date>=from&&n.date<=to){cnt++;}
+      }
+      n.children.forEach(w);
+    })(state.root);
     return cnt;
   }
+  function cardUsed(cardId,date){
+    var wk=mondayOf(pds(date)),we=addDays(wk,6);
+    return cardOccurrences(cardId,ds(wk),ds(we));
+  }
   var quotaCtx=null;
-  function openQuotaModal(type,id,date,slot,q){
-    quotaCtx={type:type,id:id,date:date,slot:slot};
+  function openQuotaModal(type,id,date,slot,q,reopen){
+    quotaCtx={type:type,id:id,date:date,slot:slot,reopenSave:!!reopen};
     document.getElementById('quotaMsg').textContent='这张卡本周 '+q+' 次已经排满了。可以「临时加 1 张」，把这周改成 '+(q+1)+' 次再排进去。';
     document.getElementById('quotaMask').hidden=false;
   }
@@ -2278,6 +2727,7 @@
     arr.forEach(function(c){if(c.id===ctx.id)card=c;});
     if(card){card.qty=(card.qty||0)+1;save();}
     closeQuota();
+    if(ctx.reopenSave){saveModal();return;} /* 卡片统一排期弹窗：加1后重走表单保存，不丢用户在表单里改的规则 */
     if(ctx.type==='week')placeWeekCard(ctx.id,ctx.date,ctx.slot,true);
     else placeDayCard(ctx.id,ctx.date,ctx.slot,true);
     renderCardLibs();
@@ -2285,13 +2735,19 @@
   function weeklyPending(){
     var wk=mondayOf(pds(state.cal.cursor)),we=addDays(wk,6),from=ds(wk),to=ds(we);
     var placed={};(function w(n){if(n.id!=='root'&&n.cardId&&n.date>=from&&n.date<=to)placed[n.cardId]=1;n.children.forEach(w);})(state.root);
-    return state.weekCards.filter(function(c){if(c.k!=='fixed')return false;var q=cardQty(c);return q?cardUsed(c.id,state.cal.cursor)<q:!placed[c.id];});
+    return state.weekCards.filter(function(c){if(c.k!=='fixed')return false;var tr=cardTrack(c);if(tr==='new-plan'){var q=cardQuotaOf(c,state.cal.cursor);return q?cardPlanUsed(c,state.cal.cursor)<q:!placed[c.id];}var q2=cardQty(c);return q2?cardUsed(c.id,state.cal.cursor)<q2:!placed[c.id];});
   }
   function placeWeekCard(cardId,date,slot,force){
     var card=null;state.weekCards.forEach(function(c){if(c.id===cardId)card=c;});
     if(!card)return;
-    var q=cardQty(card);
-    if(!force&&q&&cardUsed(cardId,date)>=q){openQuotaModal('week',cardId,date,slot,q);return;}
+    var q=0,tr=cardTrack(card); /* S2: 按轨道分流额度检查 */
+    if(tr==='new-plan'){
+      var pq=cardQuotaOf(card,date),pu=cardPlanUsed(card,date);
+      if(pq&&pu>=pq){toast('该计划本期额度已排满（'+pu+'/'+pq+'），可在计划清单里调整额度');return;}
+    }else if(tr==='legacy'){
+      q=cardQty(card);
+      if(!force&&q&&cardUsed(cardId,date)>=q){openQuotaModal('week',cardId,date,slot,q);return;}
+    }
     var dup=false;(function w(n){if(n.id!=='root'&&n.cardId===cardId&&n.date===date)dup=true;n.children.forEach(w);})(state.root);
     if(dup){toast('这天已经排过这张卡了');return;}
     var parent=find(branchOfLine(card.line||'personal')).node;
@@ -2302,16 +2758,28 @@
   function placeDayCard(cardId,date,slot,force){
     var card=null;state.dayCards.forEach(function(c){if(c.id===cardId)card=c;});
     if(!card)return;
-    var q=cardQty(card);
-    if(!force&&q&&cardUsed(cardId,date)>=q){openQuotaModal('day',cardId,date,slot,q);return;}
+    var q=0,tr=cardTrack(card); /* S2: 按轨道分流额度检查 */
+    if(tr==='new-plan'){
+      var pq=cardQuotaOf(card,date),pu=cardPlanUsed(card,date);
+      if(pq&&pu>=pq){toast('该计划本期额度已排满（'+pu+'/'+pq+'），可在计划清单里调整额度');return;}
+    }else if(tr==='legacy'){
+      q=cardQty(card);
+      if(!force&&q&&cardUsed(cardId,date)>=q){openQuotaModal('day',cardId,date,slot,q);return;}
+    }
     if(slot===undefined||slot===null)slot=card.slot||'';
     var parent=find(branchOfLine(card.line||'personal')).node;
-    var n=node(card.t,'',[],{freq:'',layer:'daily',line:card.line||'personal',date:date,time:card.time||'',slot:slot,role:'detail',cardId:card.id});
+    var extra={freq:'',layer:'daily',line:card.line||'personal',date:date,time:card.time||'',slot:slot,role:'detail',cardId:card.id};
+    var pr=cardPlanRef(card,date);if(pr)extra.planRef=pr;
+    var n=node(card.t,'',[],extra);
     parent.collapsed=false;parent.children.push(n);
     save();renderAll();toast('已塞进当天 · '+card.t+(q?('（本周 '+cardUsed(cardId,date)+'/'+q+'）'):''));
   }
   /* ---- 每周规划：决策项按类落进 7 天，同 planK+date 只有一条，重复填=覆盖 ---- */
   var planOn=false,planCat='meal-b',planCtx=null;
+  var calSlotOpen={}; /* 日视图板块展开记忆：与 state.cal.slotOpen 同步，重渲染/拖拽后不收缩 */
+  function slotOpenGet(k){var so=(state.cal&&state.cal.slotOpen)||{};return !!calSlotOpen[k]||!!so[k];}
+  function slotOpenSet(k,v){calSlotOpen[k]=v;if(!state.cal)return;if(!state.cal.slotOpen)state.cal.slotOpen={};if(v)state.cal.slotOpen[k]=true;else delete state.cal.slotOpen[k];}
+  function inSlotNow(t){var m=/(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/.exec(t||'');if(!m)return false;var n=new Date(),c=n.getHours()*60+n.getMinutes(),a=(+m[1])*60+(+m[2]),b=(+m[3])*60+(+m[4]);return c>=a&&c<b;}
   var pickSlot=''; /* 从板块「从卡片库选择」进入时，记住要排进的板块，覆盖卡片默认时段 */
   function planFind(date,planK){
     var r=null;(function w(n){if(r)return;if(n.planK===planK&&n.date===date){r=n;return;}n.children.forEach(w);})(state.root);return r;
@@ -2326,12 +2794,27 @@
     parent.children.push(node(planPrefix(pc)+'：'+text,'',[],{freq:'',layer:'daily',line:pc.line,date:date,time:'',slot:pc.slot,rule:{type:'once',scope:'day'},role:'detail',planK:planK,fromMenu:!!fromMenu}));
     if(!silent){save();renderCalendar();}
   }
+  /* D5：家庭菜单 SOP 计划固定身份——每周复用同一条（不重复堆积），id 永不复用；
+     统计走统一 planUsedV2（src='sop',app='familyfood'），不建第二套额度 */
+  var MENU_SOP_ID='sop-menu-weekly';
+  function menuSopPlan(){
+    var mp=null;(state.plans.week||[]).forEach(function(x){if(x.id===MENU_SOP_ID)mp=x;});
+    if(!mp){
+      mp={id:MENU_SOP_ID,title:'本周菜单',quota:0,line:'family',status:'进行中',archived:false,subs:[],app:'familyfood'};
+      state.plans.week.push(mp);
+    }
+    return mp;
+  }
   function syncMenuPlan(){
     var raw=null;try{raw=localStorage.getItem('familyFood.v1');}catch(e){}
     var fd=null;
     if(raw){try{fd=JSON.parse(raw);}catch(e){}}
     if(!fd||!fd.week||!fd.week.length){toast('先去「家庭饮食管理」页生成每周菜单');return;}
+    /* D5：菜单计划已归档 → 禁止新增关联安排（D4 生命周期规则） */
+    var mp=menuSopPlan();
+    if(mp.archived){toast('本周菜单计划已归档：不再新增安排，已有交付和历史保留');return;}
     var wk=mondayOf(pds(state.cal.cursor)),n=0;
+    var wkey=planPeriodKey('week',state.cal.cursor);
     fd.week.forEach(function(d,i){
       var date=ds(addDays(wk,i));
       PLAN_CATS.forEach(function(pc){
@@ -2339,10 +2822,15 @@
         var arr=d[pc.menu]||[];
         if(!arr.length)return;
         planSet(date,pc.k,arr.join(' + '),true,true);n++;
+        /* D5：交付节点补挂统一统计身份（幂等；planSet 覆盖语义下同节点只更新标题，统计不变）。
+           旧节点（历史同步、无 planRef）不回填、不迁移。 */
+        var nd=planFind(date,pc.k);
+        if(nd&&!nd.planRef)nd.planRef={src:'sop',app:'familyfood',lv:'week',id:MENU_SOP_ID,key:wkey};
       });
     });
     save();renderCalendar();
-    toast(n?('已把 '+n+' 条菜单交付到日历时段格（早/午/晚），点「日」可看当天时间流'):'菜单是空的，先去饮食页生成');
+    var done=planUsedV2('sop','familyfood','week',MENU_SOP_ID,wkey);
+    toast(n?('已把 '+n+' 条菜单交付到日历时段格（早/午/晚），计划清单已生成「本周菜单」（本周已安排 '+done+' 次）'):'菜单是空的，先去饮食页生成');
   }
   /* 系统猜：根据想法文字猜「周期 + 归属线」，用户只确认 / 改 / 待定 */
   function guessIdea(tx){
@@ -2364,19 +2852,22 @@
     ensureCal();var box=document.getElementById('inboxBox'),arr=state.inbox||[];
     var pend=null;
     for(var pi=arr.length-1;pi>=0;pi--){if(!arr[pi].confirmed&&!arr[pi].held){pend=arr[pi];break;}}
-    var h='<div class="ibbody"><div class="ibadd"><input id="ibInput" maxlength="60" placeholder="想到什么，先记下来"><button data-ibadd>记</button></div>';
-    if(pend){
-      var pg=pend.guess||guessIdea(pend.text),pn=lineInfoOf({line:pg.line}).n;
-      h+='<div class="ibguess"><span>系统猜：<b>'+esc(planLvName(pg.lv))+' · '+esc(pn)+'</b></span><span class="gsp"></span>'+
-        '<button class="pri" data-ibok="'+esc(pend.id)+'">确认</button>'+
-        '<button data-ibcard="'+esc(pend.id)+'">改</button>'+
-        '<button data-ibhold="'+esc(pend.id)+'">待定</button>'+
-        '<span style="font-size:10px;color:#8A8983">确认后直接进'+esc(planLvName(pg.lv))+'清单</span></div>';
-    }
-    h+='</div>';
-    var bar='<button class="foldbar" data-ibfold><b>已记想法</b><span>'+arr.length+' 条 · 想到就记，不急着归位</span><span class="arw">›</span></button>';
+    /* P4：想法箱默认收起——折叠态只显示 foldbar 一行，输入框+列表都藏起来（设计稿：清单底部只要一个想法按钮）。
+       点 foldbar 展开，或点清单 newbar「💡记个想法」自动展开并聚焦，输入/确认/待定/删除逻辑全部不动。 */
+    var h='';
+    var bar='<button class="foldbar" data-ibfold><b>💡 想法先记下</b><span>'+arr.length+' 条 · 想到就记，不急着归位</span><span class="arw">›</span></button>';
     h+=bar;
     if(state.cal.inboxOpen){
+      h+='<div class="ibbody"><div class="ibadd"><input id="ibInput" maxlength="60" placeholder="想到什么，先记下来"><button data-ibadd>记</button></div>';
+      if(pend){
+        var pg=pend.guess||guessIdea(pend.text),pn=lineInfoOf({line:pg.line}).n;
+        h+='<div class="ibguess"><span>系统猜：<b>'+esc(planLvName(pg.lv))+' · '+esc(pn)+'</b></span><span class="gsp"></span>'+
+          '<button class="pri" data-ibok="'+esc(pend.id)+'">确认</button>'+
+          '<button data-ibcard="'+esc(pend.id)+'">改</button>'+
+          '<button data-ibhold="'+esc(pend.id)+'">待定</button>'+
+          '<span style="font-size:10px;color:#8A8983">确认后直接进'+esc(planLvName(pg.lv))+'清单</span></div>';
+      }
+      h+='</div>';
       h+='<div class="ibbody">';
       if(!arr.length)h+='<div class="ibempty">箱子是空的。任何时候想到什么，先记在上面。</div>';
       arr.forEach(function(it){
@@ -2467,6 +2958,20 @@
     ensureCal();
     if(!state.plans)state.plans={year:[],quarter:[],month:[],week:[],day:[]};
     PLAN_LVS.forEach(function(l){if(!Array.isArray(state.plans[l.k]))state.plans[l.k]=[];});
+    /* D1 默认值兜底（D0 规格四/§3.3）：每次启动补齐新字段缺失，只补缺、不覆盖、不改统计。
+       必须在 plansMigrated 早退守卫之前执行，老数据每次启动都能补到。 */
+    PLAN_LVS.forEach(function(l){
+      (state.plans[l.k]||[]).forEach(function(p){
+        if(!p||typeof p!=='object')return;
+        if(!p.status)p.status='计划中';
+        if(!Array.isArray(p.subs))p.subs=[];
+        if(p.archived==null)p.archived=false;
+        p.subs.forEach(function(s){
+          if(!s||typeof s!=='object')return;
+          if(!s.subStatus)s.subStatus='active';
+        });
+      });
+    });
     if(state.cal.plansMigrated)return;
     state.cal.plansMigrated=true;
     /* 旧三层清单 / 供给卡 → 新清单，不丢数据 */
@@ -2493,8 +2998,16 @@
     if(lv==='week')return ds(mondayOf(d))+' 那周';
     return m+'月'+d.getDate()+'日';
   }
+  /* V3 修复：周期键直解析——'2026-12'/'2026-Q4'/'2026' 这类键原来走 pds 会得到 Invalid Date
+     （new Date(y,m,undefined)=Invalid），导致 planPeriodStart/End 返回 'NaN-NaN-NaN'，
+     月/季/年层的 planUsedV2 统计恒为 0。周/日层键是完整日期未受影响。 */
+  function planKeyToDate(k){
+    var m=/^(\d{4})-Q([1-4])$/.exec(k);if(m)return new Date(+m[1],(m[2]-1)*3,1);
+    var a=String(k).split('-');
+    return new Date(+a[0],(+a[1]||1)-1,+a[2]||1);
+  }
   function planPeriodStart(lv,k){
-    var d=pds(k),y=d.getFullYear(),m=d.getMonth(),q=Math.floor(m/3)*3;
+    var d=planKeyToDate(k),y=d.getFullYear(),m=d.getMonth(),q=Math.floor(m/3)*3;
     if(lv==='year')return y+'-01-01';
     if(lv==='quarter')return ds(new Date(y,q,1));
     if(lv==='month')return ds(new Date(y,m,1));
@@ -2502,7 +3015,7 @@
     return k;
   }
   function planPeriodEnd(lv,k){
-    var d=pds(k),y=d.getFullYear(),m=d.getMonth(),q=Math.floor(m/3)*3;
+    var d=planKeyToDate(k),y=d.getFullYear(),m=d.getMonth(),q=Math.floor(m/3)*3;
     if(lv==='year')return y+'-12-31';
     if(lv==='quarter')return ds(new Date(y,q+3,0));
     if(lv==='month')return ds(new Date(y,m+1,0));
@@ -2511,6 +3024,79 @@
   }
   function planUsed(id,key){
     var n=0;(function w(x){if(x.planRef&&x.planRef.id===id&&x.planRef.key===key)n++;x.children.forEach(w);})(state.root);return n;
+  }
+  /* S2 统计统一：身份与周期槽（旧 planUsed 保留只读兼容，新轨统计一律走 planUsedV2） */
+  function planSidOf(src,app,id){return (src||'cal')+'|'+(app||'')+'|'+id;}
+  function planSlotOf(src,app,lv,id,key){return planSidOf(src,app,id)+'|'+(lv||'week')+'|'+key;}
+  /* 新版统一已安排次数，统计顺序：
+     1.按 planSid(src|app|id) 匹配计划身份  2.按 lv 匹配计划层级（不同 lv 分开统计，不合并）
+     3.在查询周期起止内逐日展开  4.每个有效安排日期计 1 次（每周×3=计 3，不是 1 条规则计 1）
+     5.skip「今天不做」仍计入（安排存在就算，删除才减少）  6.planRef.key 仅历史快照，日期归属按实际展开 */
+  function planUsedV2(src,app,lv,id,key){
+    var sid=planSidOf(src,app,id),from=planPeriodStart(lv,key),to=planPeriodEnd(lv,key),n=0;
+    (function w(x){
+      if(x.planRef&&planSidOf(x.planRef.src,x.planRef.app,x.planRef.id)===sid&&(x.planRef.lv||'week')===lv){
+        if(x.rule&&x.rule.type!=='once'){
+          for(var dd=pds(from);;dd=addDays(dd,1)){
+            var k=ds(dd);
+            if(ruleMatch(x,k))n++;
+            if(k===to)break;
+          }
+        }else if(x.date&&x.date>=from&&x.date<=to){n++;}
+      }
+      x.children.forEach(w);
+    })(state.root);
+    return n;
+  }
+  /* D2 子项级统计（D0 §3.2/§3.3 已验收规格，原函数零改动）：
+     planSubSlot 六段键 = src|app|id|sid|lv|key；
+     planSubUsedV2 与 planUsedV2 同一套遍历/逐日展开/计数规则，仅额外匹配 planRef.sid。
+     旧卡（planRef 无 sid）不归入任何子项（§3.3①），只走 planUsedV2 计划级统计；
+     新卡带 sid 按对应子项独立统计；同计划不同 sid 完全隔离。 */
+  function planSubSlotOf(src,app,lv,id,key,sid){return planSidOf(src,app,id)+'|'+(sid||'')+'|'+(lv||'week')+'|'+key;}
+  function planSubUsedV2(src,app,lv,id,key,sid){
+    var psid=planSidOf(src,app,id),from=planPeriodStart(lv,key),to=planPeriodEnd(lv,key),n=0;
+    (function w(x){
+      if(x.planRef&&x.planRef.sid===sid&&planSidOf(x.planRef.src,x.planRef.app,x.planRef.id)===psid&&(x.planRef.lv||'week')===lv){
+        if(x.rule&&x.rule.type!=='once'){
+          for(var dd=pds(from);;dd=addDays(dd,1)){
+            var k=ds(dd);
+            if(ruleMatch(x,k))n++;
+            if(k===to)break;
+          }
+        }else if(x.date&&x.date>=from&&x.date<=to){n++;}
+      }
+      x.children.forEach(w);
+    })(state.root);
+    return n;
+  }
+  /* 新版计划卡额度唯一来源=原计划 quota；fixed/free 不限；sop 注册表未接入→0（不限，S3 接入后生效）
+     D2 增量（D0 §五/§六）：planLink 带 sid → 取对应子项额度；无 sid 但计划已有子项 → 计划层 quota 停用，总额度=Σ子项quota；无子项 → 原路径行为不变 */
+  function cardQuotaOf(card,date){
+    var L=card&&card.planLink;
+    if(!L||!L.id||L.src!=='cal')return 0;
+    var lv=L.lv||'week',arr=state.plans[lv]||[];
+    for(var i=0;i<arr.length;i++)if(arr[i].id===L.id){
+      var p=arr[i];
+      if(L.sid&&Array.isArray(p.subs)){
+        for(var j=0;j<p.subs.length;j++)if(p.subs[j].sid===L.sid)return +p.subs[j].quota||0;
+        return 0;
+      }
+      if(!L.sid&&Array.isArray(p.subs)&&p.subs.length){
+        var t=0;for(var j2=0;j2<p.subs.length;j2++)if(p.subs[j2].subStatus!=='retired')t+=(+p.subs[j2].quota||0); /* D4：停用子项不参与未来额度 */
+        return t;
+      }
+      return +p.quota||0;
+    }
+    return 0;
+  }
+  /* 新版计划卡已安排次数（按卡片关联的层级与当前周期）
+     D2 增量：planLink 带 sid → planSubUsedV2 子项独立统计；无 sid（旧卡/计划层卡）→ 原 planUsedV2，行为不变 */
+  function cardPlanUsed(card,date){
+    var L=card&&card.planLink;if(!L||!L.id)return 0;
+    var lv=L.lv||'week',k=planPeriodKey(lv,date||state.cal.cursor);
+    if(L.sid)return planSubUsedV2(L.src||'cal',L.app||'',lv,L.id,k,L.sid);
+    return planUsedV2(L.src||'cal',L.app||'',lv,L.id,k);
   }
   function planLvName(lv){for(var i=0;i<PLAN_LVS.length;i++)if(PLAN_LVS[i].k===lv)return PLAN_LVS[i].n;return lv;}
   function planInherited(lv,k){
@@ -2521,40 +3107,234 @@
     }
     return out;
   }
+  /* ===== V3 原型示例数据（am 2026-12-06 要求按设计稿演示案例填入，方便看到真实渲染效果；可长按清单进入编辑模式删改） =====
+     只种一次（demoSeeded 守卫）；月份按当天所在月算；关联安排节点挂 planRef，统计反查真实生效（2/4、1/2 都是真算出来的）。 */
+  function seedDemoPlans(){
+    ensureCal();
+    if(state.cal.demoSeeded)return;
+    var key=planPeriodKey('month',todayS());
+    var y=+key.slice(0,4),mo=+key.slice(5,7);
+    function dOf(off){return ds(new Date(y,mo-1,1+off));}
+    var mArr=state.plans.month;
+    function hasT(t){return mArr.some(function(x){return x.title===t;});}
+    function mkNode(parent,nm,dt,extra){
+      var ex={freq:'',layer:'daily',line:'family',date:dt,time:'',slot:'',role:'detail'};
+      if(extra)for(var k in extra)ex[k]=extra[k];
+      parent.collapsed=false;parent.children.push(node(nm,'',[],ex));
+    }
+    var fam=find(branchOfLine('family')).node;
+    if(!hasT('本月家居打扫')){
+      var p1={id:nid(),title:'本月家居打扫',quota:4,line:'family',status:'进行中',subs:[]};
+      mkNode(fam,'全屋地面打扫',dOf(2),{planRef:{lv:'month',id:p1.id,key:key}});
+      mkNode(fam,'卫生间深度清洁',dOf(9),{planRef:{lv:'month',id:p1.id,key:key}});
+      mArr.push(p1);
+    }
+    if(!hasT('本月运动')){
+      var s1='s'+nid(),s2='s'+nid();
+      var p2={id:nid(),title:'本月运动',quota:0,line:'leisure',status:'进行中',subs:[{sid:s1,title:'跑步',quota:2,line:'',subStatus:'active'},{sid:s2,title:'瑜伽',quota:1,line:'',subStatus:'active'}]};
+      var lei=find(branchOfLine('leisure')).node;
+      mkNode(lei,'跑步 30 分钟',dOf(3),{line:'leisure',planRef:{lv:'month',id:p2.id,key:key,sid:s1}});
+      mArr.push(p2);
+    }
+    if(!hasT('本月家庭收纳整理')){
+      var wA='s'+nid(),wB='s'+nid(),wC='s'+nid(),wD='s'+nid();
+      var p3={id:nid(),title:'本月家庭收纳整理',quota:0,line:'family',status:'进行中',subs:[
+        {sid:wA,title:'整理衣柜',quota:1,line:'',subStatus:'active'},
+        {sid:wB,title:'厨房收纳',quota:1,line:'',subStatus:'active'},
+        {sid:wC,title:'储物柜整理',quota:1,line:'',subStatus:'active'},
+        {sid:wD,title:'孩子玩具区',quota:1,line:'',subStatus:'active'}]};
+      mkNode(fam,'整理衣柜',dOf(2),{done:true,planRef:{lv:'month',id:p3.id,key:key,sid:wA}});
+      mkNode(fam,'厨房收纳',dOf(4),{planRef:{lv:'month',id:p3.id,key:key,sid:wB}});
+      mArr.push(p3);
+    }
+    if(!hasT('改善自己的生活饮食习惯')){
+      mArr.push({id:nid(),title:'改善自己的生活饮食习惯',quota:0,line:'',status:'待考虑',subs:[]});
+    }
+    state.cal.demoSeeded=true;save();
+    toast('已按设计稿示例填入本月演示计划（长按清单可进入编辑模式删改）');
+  }
+  /* ===== D3 计划清单四形态 + V3 一句话形态（对照已验收设计稿）
+     结构判定 planKindOf：有子项且任一子项次数>1 → 次数型卡；子项全为1次 → 事项型卡；
+     无子项 quota>0 → 次数型紧凑行；quota=0 且状态=待考虑 → 一句话卡（V3 补齐设计稿形态）；
+     其余 quota=0 → 事项型目录行。
+     统计口径（D0 §3.2/§3.3）：子项行=planSubUsedV2（按sid独立）；合计=Σ子项；
+     旧卡无sid不归入子项，历史安排单独一行展示（不混合、不伪造未分类子项）。 */
+  var STCLS={'待考虑':'st-think','计划中':'st-plan','进行中':'st-doing','已完成':'st-done','已暂停':'st-pause'};
+  function planKindOf(it){
+    if(it.app&&sopAppOf(it.app))return 'sop-card'; /* D5：外部 SOP 来源计划（事项型·无子分类） */
+    var hasSubs=Array.isArray(it.subs)&&it.subs.length>0;
+    if(hasSubs){for(var i=0;i<it.subs.length;i++)if((+it.subs[i].quota||0)>1)return 'count-card';return 'items-card';}
+    if((+it.quota||0)>0)return 'count-row';
+    return it.status==='待考虑'?'idea-card':'dir-row';
+  }
+  function planSubUsedOf(lv,id,key,s){return planSubUsedV2('cal','',lv,id,key,s.sid);}
+  /* 子项完成状态只读反查（完成在日视图勾选，§9.2② 不在清单里打勾） */
+  function subDoneOf(lv,id,s){
+    var found=false;
+    (function w(x){
+      if(found)return;
+      if(x.planRef&&x.planRef.sid===s.sid&&x.planRef.id===id&&(x.planRef.lv||'week')===lv){
+        if(x.rule&&x.rule.type!=='once'){if(x.doneDates){for(var k in x.doneDates)if(x.doneDates[k]){found=true;return;}}}
+        else if(x.date&&doneOn(x,x.date)){found=true;}
+      }
+      x.children.forEach(w);
+    })(state.root);
+    return found;
+  }
+  function subDateOf(lv,id,s){
+    var out='';
+    (function w(x){
+      if(out)return;
+      if(x.planRef&&x.planRef.sid===s.sid&&x.planRef.id===id&&(x.planRef.lv||'week')===lv){
+        if(x.rule&&x.rule.type!=='once')out='循环';
+        else if(x.date)out=x.date.slice(5);
+      }
+      x.children.forEach(w);
+    })(state.root);
+    return out;
+  }
   function planRowHTML(it,lv,key,inherit){
-    var used=planUsed(it.id,key),q=+it.quota||0;
+    var kind=planKindOf(it);
+    var arch=!!it.archived; /* D4：归档计划禁新增关联安排，历史保留、统计照常更新 */
+    /* 编辑模式由长按清单项触发；默认清单模式不显示按钮 */
+    var tools=state.cal.planEdit?'<button data-planedit title="编辑">✎</button><button data-planup title="上移">▲</button><button data-plandown title="下移">▼</button><button data-plandel title="删除清单项">×</button>':'';
     var src=inherit?'<span class="plansrc">来自'+esc(planLvName(lv))+'清单</span>':'';
-    var prog=q?('<span class="planprog">'+used+'/'+q+' 次</span>'+(used>=q?'<span class="planfull">已满</span>':'')):'<span class="plancat">目录</span>';
-    var place=(q&&used<q)?'<button data-planplace="'+lv+'|'+it.id+'">排一次</button>':'';
-    var tools=calEditing()?'<button data-planedit title="编辑">✎</button><button data-plandel title="删除清单项">×</button>':'';
-    return '<div class="planrow" draggable="true" data-lp data-planrow data-planlv="'+esc(lv)+'" data-planid="'+esc(it.id)+'">'+
-      '<span class="plantx">'+esc(it.title)+'</span>'+src+prog+place+tools+'</div>';
+    if(kind==='count-row'){
+      var used=planUsedV2('cal','',lv,it.id,key),q=+it.quota||0,rest=q-used;
+      var place=(q&&used<q&&!arch)?'<button class="pbtn small" data-planplace="'+lv+'|'+it.id+'">排一次</button>':(arch?'<span class="archnote">已归档 · 不再新增安排</span>':'');
+      return '<div class="planrow" draggable="true" data-lp data-planrow data-planlv="'+esc(lv)+'" data-planid="'+esc(it.id)+'">'+
+        '<div class="qrow"><span class="ptype count">次数型</span><span class="qn">'+esc(it.title)+'</span>'+src+
+        '<span class="qc'+(rest<=0?' full':'')+'">'+used+'/'+q+' 次</span>'+place+tools+'</div></div>';
+    }
+    if(kind==='dir-row'){
+      return '<div class="planrow" draggable="true" data-lp data-planrow data-planlv="'+esc(lv)+'" data-planid="'+esc(it.id)+'">'+
+        '<div class="qrow"><span class="ptype items">事项型</span><span class="qn">'+esc(it.title)+'</span>'+src+(arch?'<span class="ptype arch">已归档</span>':'')+'<span class="plancat">目录</span>'+tools+'</div></div>';
+    }
+    if(kind==='idea-card'){
+      /* V3 一句话形态（设计稿定稿）：名称+待考虑状态+说明文字，「转为计划」走既有 ✎ 编辑弹窗 */
+      var sCls0=STCLS[it.status]||'st-think';
+      return '<div class="planrow" draggable="true" data-lp data-planrow data-planlv="'+esc(lv)+'" data-planid="'+esc(it.id)+'"><div class="pcard">'+
+        '<div class="ph"><span class="ptype idea">一句话</span><span class="pname">'+esc(it.title)+'</span>'+src+
+        '<span class="pstat '+sCls0+'">'+esc(it.status)+'</span>'+(arch?'<span class="ptype arch">已归档</span>':'')+tools+'</div>'+
+        '<div class="phint">先记着，不强制填日期/次数/拆分。想推进时再点「转为计划」。</div>'+
+        '<div class="statline">'+(arch?'<span class="archnote">已归档 · 不再新增安排</span>':'<button class="pbtn small" data-planedit>转为计划</button>')+'</div>'+
+        '</div></div>';
+    }
+    if(kind==='sop-card'){
+      /* D5：SOP 事项型卡——来源标签 + 状态chip + 本周已安排数（planUsedV2 统一统计反查：含同步交付与关联卡安排）+ 同步按钮（归档后隐藏） */
+      var sop=sopAppOf(it.app);
+      var sCls=STCLS[it.status]||'st-think';
+      var sChip=it.status?'<span class="pstat '+sCls+'">'+esc(it.status)+'</span>':'';
+      var delivered=planUsedV2('sop',it.app,lv,it.id,key);
+      var dlChip='<span class="sumi">'+(delivered?('本周已安排 '+delivered+' 次'):'本周尚未安排')+'</span>';
+      var syncBtn=arch?'<span class="archnote">已归档 · 不再新增安排</span>':'<button class="pbtn small ghost" data-plansync title="读取「家庭饮食管理」页已生成的本周菜单，一键填进 7 天">⤓ 从家庭菜单同步</button>';
+      return '<div class="planrow" draggable="true" data-lp data-planrow data-planlv="'+esc(lv)+'" data-planid="'+esc(it.id)+'"><div class="pcard">'+
+        '<div class="ph"><span class="ptype items">事项型</span><span class="pname">'+esc(it.title)+'</span>'+src+
+        '<span class="plansrc">来自 '+esc(sop?sop.label:it.app)+'</span>'+sChip+(arch?'<span class="ptype arch">已归档</span>':'')+tools+'</div>'+
+        '<div class="statline">'+dlChip+syncBtn+'</div>'+
+        '</div></div>';
+    }
+    /* 有子项：卡片形态 */
+    var stCls=STCLS[it.status]||'st-think';
+    var stChip=it.status?'<span class="pstat '+stCls+'">'+esc(it.status)+'</span>':'';
+    var archChip=arch?'<span class="ptype arch">已归档</span>':'';
+    var head='<div class="ph"><span class="ptype '+(kind==='count-card'?'count':'items')+'">'+(kind==='count-card'?'次数型':'事项型')+'</span>'+
+      '<span class="pname">'+esc(it.title)+'</span>'+src+stChip+archChip+tools+'</div>';
+    var subs=it.subs||[],usedAll=0,quotaAll=0,actUsed=0,actQuota=0;
+    subs.forEach(function(s){
+      var su=planSubUsedOf(lv,it.id,key,s);usedAll+=su;
+      if(s.subStatus!=='retired'){actUsed+=su;actQuota+=(+s.quota||0);} /* D4：停用子项不参与未来额度 */
+    });
+    quotaAll=actQuota;var usedSum=actUsed;
+    var legacy=Math.max(0,planUsedV2('cal','',lv,it.id,key)-usedAll);
+    var legNote=legacy>0?'<span class="legacynote">另有旧卡历史 '+legacy+' 次（不计入子项）</span>':'';
+    var archNote=arch?'<span class="archnote">已归档 · 不再新增安排</span>':'';
+    var h='<div class="planrow" draggable="true" data-lp data-planrow data-planlv="'+esc(lv)+'" data-planid="'+esc(it.id)+'"><div class="pcard">'+head;
+    if(kind==='count-card'){
+      h+='<div class="statline"><span class="sumc">合计 '+usedSum+'/'+quotaAll+' 次</span>'+legNote+archNote+'</div><div style="margin-top:7px">';
+      subs.forEach(function(s){
+        var su=planSubUsedOf(lv,it.id,key,s),sq=+s.quota||0,r2=sq-su,ret=s.subStatus==='retired';
+        h+='<div class="subitem'+(ret?' retired':'')+'">'+(ret?'<span class="stag">停用</span>':'')+'<span class="nm">'+esc(s.title)+'</span>'+
+          (state.cal.planEdit?'<button data-subedit="'+lv+'|'+it.id+'|'+esc(s.sid)+'" title="编辑子项">✎</button>':'')+
+          '<span class="qc'+(r2<=0?' full':'')+'">'+su+'/'+sq+' 次</span>'+
+          (ret?'':(su<sq&&!arch?'<button class="pbtn small" data-planplace="'+lv+'|'+it.id+'|'+esc(s.sid)+'">排一次</button>':''))+'</div>';
+      });
+      h+='</div>';
+    }else{
+      var actN=0,arrN=0;subs.forEach(function(s){if(s.subStatus!=='retired'){actN++;if(planSubUsedOf(lv,it.id,key,s)>=1)arrN++;}});
+      var statTxt=actN?(arrN+' 项已安排'+(arrN<actN?' · '+(actN-arrN)+' 项待安排':' · 全部已安排')):'子项已全部停用';
+      h+='<div class="statline"><span class="sumi">'+statTxt+'</span>'+legNote+archNote+'</div><div style="margin-top:7px">';
+      subs.forEach(function(s){
+        var su=planSubUsedOf(lv,it.id,key,s),done=subDoneOf(lv,it.id,s),ret=s.subStatus==='retired';
+        h+='<div class="subitem'+(ret?' retired':'')+'">'+(ret?'<span class="stag">停用</span>':'')+'<span class="st '+(su>=1?'arr':'wait')+'">'+(su>=1?'已安排':'待安排')+'</span><span class="nm">'+esc(s.title)+'</span>'+
+          (state.cal.planEdit?'<button data-subedit="'+lv+'|'+it.id+'|'+esc(s.sid)+'" title="编辑子项">✎</button>':'')+
+          (su>=1?'<span class="dt">'+esc(subDateOf(lv,it.id,key,s))+'</span>':(ret||arch?'':'<button class="pbtn small" data-planplace="'+lv+'|'+it.id+'|'+esc(s.sid)+'">排进日历</button>'))+
+          '<span class="donebox'+(done?' done':'')+'" title="完成状态在日视图勾选"></span></div>';
+      });
+      h+='</div>';
+    }
+    h+='<div class="statline"><button class="pbtn small ghost" data-subadd="'+lv+'|'+it.id+'">＋ 补一个子项</button></div>';
+    h+='</div></div>';
+    return h;
   }
   function planSecHTML(lv,key,title){
-    var arr=state.plans[lv]||[],inh=planInherited(lv,state.cal.cursor);
+    /* P4：周视图只显示本周计划，不再默认继承上层（月/季/年）清单条目；
+       其余视图继承行为保持原样，planInherited 函数本体零改动。 */
+    var arr=state.plans[lv]||[],inh=(lv==='week')?[]:planInherited(lv,state.cal.cursor);
     var rows=arr.map(function(it){return planRowHTML(it,lv,key,false);}).join('');
     var ih=inh.map(function(x){return planRowHTML(x.it,x.lv,x.key,true);}).join('');
-    return '<div class="plansec"><div class="plansechd"><b>'+esc(title)+'</b><button data-planadd="'+lv+'">＋ 添加</button></div>'+
+    /* V3：标题右侧计数提示（对齐设计稿「月 · 4 项 · 含 1 条待考虑」） */
+    var thinkN=arr.filter(function(it){return !it.archived&&it.status==='待考虑';}).length;
+    var meta='<span class="phmeta">'+planLvName(lv)+' · '+arr.length+' 项'+(thinkN?' · 含 '+thinkN+' 条待考虑':'')+'</span>';
+    var hdb=state.cal.planEdit?'<button data-planeditdone style="border-color:#BED3B3;color:#3B6D11;background:#F4FAF0">✓ 完成</button>':'';
+    return '<div class="plansec"><div class="plansechd"><b>'+esc(title)+'</b>'+meta+hdb+'<button data-planadd="'+lv+'">＋ 添加</button></div>'+
       '<div class="plansecbody">'+(rows||'<span class="planempty">还没有清单项，点「＋ 添加」</span>')+
       (ih?'<div class="planinh">'+ih+'</div>':'')+'</div></div>';
   }
   function renderPlanZone(view,k){
     var box=document.getElementById('planZone');if(!box)return;
-    var lv=view==='year'?'year':view==='week'?'week':view==='day'?'day':'month';
+    /* P1：日视图只展示当天实际安排，不渲染阶段计划清单（架构文档 §9.1-4 红线）。
+       注意：只删 UI；day 统计键与 D0 五层数据结构完全保留，排一次到某天的反查仍依赖它。 */
+    if(view==='day'){box.innerHTML='';return;}
+    var lv=view==='year'?'year':view==='week'?'week':'month';
+    /* V3：清单标题改设计稿短版（本月计划清单/本周计划清单/年度计划清单），计数提示在 planSecHTML 内 */
+    var LV_TITLE={year:'年度计划清单',month:'本月计划清单',week:'本周计划清单'};
     var h='';
-    if(view==='month')h+=planSecHTML('quarter',planPeriodKey('quarter',k),'本季 · '+planPeriodLabel('quarter',k));
-    h+=planSecHTML(lv,planPeriodKey(lv,k),planPeriodLabel(lv,k)+'计划清单');
+    /* P5：季清单已收纳进上方季度重点绿卡的展开区，此处不再单独渲染一块 */
+    h+=planSecHTML(lv,planPeriodKey(lv,k),LV_TITLE[lv]||'计划清单');
+    /* V：底部快捷条（与设计稿一致）；记想法=聚焦下方想法箱输入框 */
+    h+='<div class="newbar"><button data-planadd="'+lv+'">＋ 新建计划</button><button data-ibfocus>💡 记个想法</button></div>';
     box.innerHTML=h;
   }
   var planEditCtx=null;
+  function togglePlanEdit(){
+    ensureCal();state.cal.planEdit=!state.cal.planEdit;save();renderAll();
+    toast(state.cal.planEdit?'已进入清单编辑模式：点 ✎ 改、× 删、▲▼ 调顺序；点「✓ 完成」或再长按退出':'已退出清单编辑模式');
+  }
   function openPlanEdit(lv,id){
     planEditCtx={lv:lv,id:id};
     var it=null;(state.plans[lv]||[]).forEach(function(x){if(x.id===id)it=x;});
     document.getElementById('peTitle').textContent=it?'编辑清单项':'添加清单项';
     document.getElementById('peName').value=it?it.title:'';
     document.getElementById('peQuota').value=it?(it.quota||0):0;
-    document.getElementById('peDesc').textContent='填 0 = 只作目录不排期；填 N = 可在下层清单排 N 次，排一次减 1，删掉那条任务自动退回。上层改次数不影响已排的。';
+    document.getElementById('peStatus').value=it?(it.status||'计划中'):'计划中';
+    var desc='填 0 = 只作目录不排期；填 N = 可在下层清单排 N 次，排一次减 1，删掉那条任务自动退回。上层改次数不影响已排的。';
+    if(it&&Array.isArray(it.subs)&&it.subs.length)desc+=' 已有子项：总次数＝子项次数合计，此处的次数不再生效。';
+    if(it&&it.archived)desc+=' 该计划已归档：不再新增关联安排，已有安排和历史完成记录保留。';
+    var pa=document.getElementById('peArch'); /* D4：归档≠物理删除 */
+    pa.hidden=!it;
+    if(it){var ar=!!it.archived;pa.textContent=ar?'取消归档':'归档（不再新增安排）';}
+    document.getElementById('peDesc').textContent=desc;
     document.getElementById('planEditMask').hidden=false;
+  }
+  /* D4：归档计划——禁新增关联安排；已有日历安排与历史完成记录保留；后续安排变化仍按实际更新统计 */
+  function togglePlanArch(){
+    if(!planEditCtx)return;
+    var it=null;(state.plans[planEditCtx.lv]||[]).forEach(function(x){if(x.id===planEditCtx.id)it=x;});
+    if(!it){planEditCtx=null;return;}
+    it.archived=!it.archived;
+    save();document.getElementById('planEditMask').hidden=true;planEditCtx=null;renderAll();
+    toast(it.archived?'计划已归档：不再新增安排，已有安排和历史保留':'计划已恢复使用');
   }
   function savePlanEdit(){
     if(!planEditCtx)return;
@@ -2562,8 +3342,8 @@
     var q=Math.max(0,Math.min(99,parseInt(document.getElementById('peQuota').value,10)||0));
     var arr=state.plans[planEditCtx.lv],it=null;
     arr.forEach(function(x){if(x.id===planEditCtx.id)it=x;});
-    if(it){it.title=nm;it.quota=q;}
-    else arr.push({id:nid(),title:nm,quota:q,line:linePick||''});
+    if(it){it.title=nm;it.quota=q;it.status=document.getElementById('peStatus').value||'计划中';}
+    else arr.push({id:nid(),title:nm,quota:q,line:linePick||'',status:document.getElementById('peStatus').value||'计划中'});
     save();document.getElementById('planEditMask').hidden=true;planEditCtx=null;renderAll();toast('清单已保存');
   }
   function delPlanItem(){
@@ -2572,14 +3352,59 @@
     state.plans[lv]=state.plans[lv].filter(function(x){return x.id!==id;});
     save();document.getElementById('planEditMask').hidden=true;planEditCtx=null;renderAll();toast('已删除清单项（已排出去的任务不受影响）');
   }
-  var planPlaceCtx=null,planPlaceSlot='';
-  function openPlanPlace(lv,id){
+  /* ---- 删除清单项确认弹窗：默认连已排安排一起清，可选保留，防误点 ---- */
+  var planDelCtx=null;
+  function countPlanPlaced(pid){var n=0;(function w(x){if(x.planRef&&x.planRef.id===pid)n++;x.children.forEach(w);})(state.root);return n;}
+  function purgePlanNodes(pid){
+    (function w(x){x.children=x.children.filter(function(c){if(c.planRef&&c.planRef.id===pid)return false;w(c);return true;});})(state.root);
+  }
+  function openPlanDel(lv,id){
     var it=null;(state.plans[lv]||[]).forEach(function(x){if(x.id===id)it=x;});
     if(!it)return;
-    var key=planPeriodKey(lv,state.cal.cursor),used=planUsed(id,key),q=+it.quota||0;
+    planDelCtx={lv:lv,id:id};
+    var n=countPlanPlaced(id);
+    document.getElementById('pdMsg').innerHTML='确定删除「'+esc(it.title)+'」？'+(n?'这条清单项已排进日历 <b>'+n+'</b> 次，已排的安排要怎么处理？':'这条清单项没有已排进日历的安排。');
+    document.getElementById('pdDelAll').hidden=!n;
+    document.getElementById('pdKeep').hidden=!n;
+    document.getElementById('pdDelAll').textContent='删除并清掉已排的 '+n+' 个安排';
+    /* 没有已排安排时也要有确认删除键：复用 pdKeep 显示为「删除」 */
+    var pdk=document.getElementById('pdKeep');
+    if(!n){pdk.hidden=false;pdk.textContent='删除';pdk.classList.add('danger');pdk.style.color='';}
+    else{pdk.textContent='只删清单项，保留已排安排';pdk.classList.remove('danger');pdk.style.color='#5E5D57';}
+    document.getElementById('planDelMask').hidden=false;
+  }
+  function doPlanDel(keepPlaced){
+    if(!planDelCtx)return;
+    var lv=planDelCtx.lv,id=planDelCtx.id;
+    var it=null;(state.plans[lv]||[]).forEach(function(x){if(x.id===id)it=x;});
+    if(!it){planDelCtx=null;return;}
+    var n=countPlanPlaced(id);
+    pushHist('删除清单项「'+it.title+'」前');
+    if(!keepPlaced&&n)purgePlanNodes(id);
+    state.plans[lv]=state.plans[lv].filter(function(x){return x.id!==id;});
+    save();document.getElementById('planDelMask').hidden=true;
+    if(planEditCtx&&planEditCtx.id===id){document.getElementById('planEditMask').hidden=true;planEditCtx=null;}
+    planDelCtx=null;renderAll();
+    toast(keepPlaced?('已删除清单项（已排的 '+n+' 个安排保留）'):('已删除清单项和已排的 '+n+' 个安排（可在「找回历史」恢复）'));
+  }
+  var planPlaceCtx=null,planPlaceSlot='';
+  /* D3：第三参 sid 可选——从子项排一次走子项统计与子项额度；不传（计划层/旧入口）行为与原版一致 */
+  function openPlanPlace(lv,id,sid){
+    var it=null;(state.plans[lv]||[]).forEach(function(x){if(x.id===id)it=x;});
+    if(!it)return;
+    if(it.archived){toast('计划已归档：不再新增安排，已有安排和历史都在');return;} /* D4 */
+    var key=planPeriodKey(lv,state.cal.cursor),used,q,name;
+    if(sid&&Array.isArray(it.subs)){
+      var sub=null;it.subs.forEach(function(s){if(s.sid===sid)sub=s;});
+      if(!sub)return;
+      if(sub.subStatus==='retired'){toast('子项已停用：不再新增安排，已有安排和历史都在');return;} /* D4 */
+      used=planSubUsedV2('cal','',lv,id,key,sid);q=+sub.quota||0;name=it.title+' · '+sub.title;
+    }else{
+      used=planUsedV2('cal','',lv,id,key);q=+it.quota||0;name=it.title;
+    }
     if(used>=q){toast(q+' 次已经排满了，改次数或删掉已排任务再排');return;}
-    planPlaceCtx={lv:lv,id:id};
-    document.getElementById('ppName').textContent=it.title+'（'+used+'/'+q+'）';
+    planPlaceCtx={lv:lv,id:id,sid:sid||''};
+    document.getElementById('ppName').textContent=name+'（'+used+'/'+q+'）';
     document.getElementById('ppDate').value=state.cal.cursor;
     document.getElementById('ppDate').min=planPeriodStart(lv,state.cal.cursor);
     document.getElementById('ppDate').max=planPeriodEnd(lv,state.cal.cursor);
@@ -2592,12 +3417,91 @@
     var dt=document.getElementById('ppDate').value;if(!dt){toast('先选个日期');return;}
     var it=null;(state.plans[planPlaceCtx.lv]||[]).forEach(function(x){if(x.id===planPlaceCtx.id)it=x;});
     if(!it)return;
-    var key=planPeriodKey(planPlaceCtx.lv,dt),q=+it.quota||0;
-    if(planUsed(it.id,key)>=q){toast('这个周期已经排满了');return;}
+    if(it.archived){toast('计划已归档：不再新增安排');planPlaceCtx=null;document.getElementById('planPlaceMask').hidden=true;return;} /* D4 */
+    var key=planPeriodKey(planPlaceCtx.lv,dt),nm,restQ;
+    if(planPlaceCtx.sid&&Array.isArray(it.subs)){
+      var sub=null;it.subs.forEach(function(s){if(s.sid===planPlaceCtx.sid)sub=s;});
+      if(!sub)return;
+      if(sub.subStatus==='retired'){toast('子项已停用：不再新增安排');planPlaceCtx=null;document.getElementById('planPlaceMask').hidden=true;return;} /* D4 */
+      var q1=+sub.quota||0;
+      if(planSubUsedV2('cal','',planPlaceCtx.lv,it.id,key,planPlaceCtx.sid)>=q1){toast('这个周期已经排满了');return;}
+      nm=sub.title;restQ=q1;
+    }else{
+      var q0=+it.quota||0;
+      if(planUsedV2('cal','',planPlaceCtx.lv,it.id,key)>=q0){toast('这个周期已经排满了');return;}
+      nm=it.title;restQ=q0;
+    }
     var lk=it.line||linePick||lines()[0].k,parent=find(branchOfLine(lk)).node;parent.collapsed=false;
-    parent.children.push(node(it.title,'',[],{freq:'',layer:'daily',line:lk,date:dt,time:'',slot:planPlaceSlot,role:'detail',planRef:{lv:planPlaceCtx.lv,id:it.id,key:key}}));
+    parent.children.push(node(nm,'',[],{freq:'',layer:'daily',line:lk,date:dt,time:'',slot:planPlaceSlot,role:'detail',
+      planRef:{lv:planPlaceCtx.lv,id:it.id,key:key,sid:planPlaceCtx.sid||undefined}}));
+    /* 剩余次数在清空 ctx 前先算好（顺手修掉原版 toast 读已置空 ctx 的潜在报错） */
+    var restN=planPlaceCtx.sid?(restQ-planSubUsedV2('cal','',planPlaceCtx.lv,it.id,key,planPlaceCtx.sid)):(restQ-planUsedV2('cal','',planPlaceCtx.lv,it.id,key));
     save();document.getElementById('planPlaceMask').hidden=true;planPlaceCtx=null;renderAll();
-    toast('已排到 '+dt.slice(5)+'，剩余 '+(q-planUsed(it.id,key))+' 次');
+    toast('已排到 '+dt.slice(5)+'，剩余 '+restN+' 次');
+  }
+  /* ===== D3 子项编辑弹窗：新增/编辑/删除（D0 §二 sid 规则 + §9.2④ 生命周期） ===== */
+  var subEditCtx=null;
+  function openSubEdit(lv,id,sid){
+    var it=null;(state.plans[lv]||[]).forEach(function(x){if(x.id===id)it=x;});
+    if(!it)return;
+    subEditCtx={lv:lv,id:id,sid:sid||''};
+    var sub=null;if(sid&&Array.isArray(it.subs))it.subs.forEach(function(s){if(s.sid===sid)sub=s;});
+    document.getElementById('suTitle').textContent=sub?('编辑子项 · '+it.title):('补一个子项 · '+it.title);
+    document.getElementById('suName').value=sub?sub.title:'';
+    document.getElementById('suQuota').value=sub?(+sub.quota||1):1;
+    document.getElementById('suDel').hidden=!sub;
+    var st=document.getElementById('suToggle'); /* D4：停用=不再参与未来额度，历史保留 */
+    st.hidden=!sub;
+    if(sub){
+      var ret=sub.subStatus==='retired';
+      st.textContent=ret?'重新启用':'停用（不再排新安排）';
+      st.style.color=ret?'#3E6B2C':'#8A6E2F';st.style.borderColor=ret?'#BED3B3':'#E3D3AC';
+    }
+    document.getElementById('subEditMask').hidden=false;
+  }
+  function saveSubEdit(){
+    if(!subEditCtx)return;
+    var nm=document.getElementById('suName').value.trim();if(!nm){toast('先写个名字');return;}
+    var q=Math.max(1,Math.min(99,parseInt(document.getElementById('suQuota').value,10)||1));
+    var it=null;(state.plans[subEditCtx.lv]||[]).forEach(function(x){if(x.id===subEditCtx.id)it=x;});
+    if(!it)return;
+    if(!Array.isArray(it.subs))it.subs=[];
+    if(subEditCtx.sid){
+      var sub=null;it.subs.forEach(function(s){if(s.sid===subEditCtx.sid)sub=s;});
+      if(sub){sub.title=nm;sub.quota=q;}
+      else{subEditCtx=null;return;}
+    }else{
+      it.subs.push({sid:'s'+nid(),title:nm,quota:q,line:'',subStatus:'active'});
+    }
+    save();document.getElementById('subEditMask').hidden=true;subEditCtx=null;renderAll();toast('子项已保存');
+  }
+  /* D4：子项全历史扫描——任何时期存在关联安排（含已完成/已改期/已删除前的记录树节点）都禁止物理删除 */
+  function subHasAnyNode(lv,id,sid){
+    var n=0;(function w(x){if(x.planRef&&x.planRef.sid===sid&&x.planRef.id===id&&(x.planRef.lv||'week')===lv)n++;x.children.forEach(w);})(state.root);return n;
+  }
+  function toggleSubItem(){
+    if(!subEditCtx)return;
+    var it=null;(state.plans[subEditCtx.lv]||[]).forEach(function(x){if(x.id===subEditCtx.id)it=x;});
+    if(!it||!Array.isArray(it.subs)){subEditCtx=null;return;}
+    var sub=null;it.subs.forEach(function(s){if(s.sid===subEditCtx.sid)sub=s;});
+    if(!sub){subEditCtx=null;return;}
+    var ret=sub.subStatus==='retired';
+    var lvT=subEditCtx.lv;
+    sub.subStatus=ret?'active':'retired'; /* 停用不清历史：已有安排与完成记录原样保留，统计照常反查 */
+    var histN=subHasAnyNode(lvT,it.id,sub.sid);
+    save();document.getElementById('subEditMask').hidden=true;subEditCtx=null;renderAll();
+    toast(ret?('子项已启用：重新参与未来额度（已有 '+histN+' 条安排不受影响）'):('子项已停用：不再排新安排，已有 '+histN+' 条安排和历史保留'));
+  }
+  function delSubItem(){
+    if(!subEditCtx)return;
+    var lv=subEditCtx.lv;
+    var it=null;(state.plans[lv]||[]).forEach(function(x){if(x.id===subEditCtx.id)it=x;});
+    if(!it||!Array.isArray(it.subs)){subEditCtx=null;return;}
+    var sub=null;it.subs.forEach(function(s){if(s.sid===subEditCtx.sid)sub=s;});
+    if(!sub){subEditCtx=null;return;}
+    if(subHasAnyNode(lv,it.id,sub.sid)>0){toast('这个子项已有安排或历史记录，不能删除；可改用「停用」保留历史');return;}
+    it.subs=it.subs.filter(function(s){return s.sid!==sub.sid;}); /* 无任何安排/记录的子项可直删，sid 不回收不复用 */
+    save();document.getElementById('subEditMask').hidden=true;subEditCtx=null;renderAll();toast('子项已删除');
   }
 
   function renderFlowList(){
@@ -2626,17 +3530,62 @@
     var l=lineInfoOf(n),tm=k&&effective(n,k).time?'<span style="opacity:.66;font-size:9.5px;margin-right:3px">'+esc(effective(n,k).time)+'</span>':'';
     return '<div class="mini'+(isT?' theme':'')+'" style="'+lineStyle(l)+'" data-cedit="'+n.id+'" title="'+esc(n.title)+'　（点标题=改'+(isT?'主题':'细节')+'，月/周/日同步）">'+tm+(isT?'🎯 ':'')+esc(n.title)+'</div>';
   }
+  /* P3：周视图日格彩色 chip（对照设计稿 4 色系 f绿/p蓝/c金/s紫）。
+     主题按 7 大生活主题归类取色；未知词条落绿(f)。不改 miniHTML（月格/日卡仍复用）。 */
+  var MK_THEME_COLOR={'运动健康':'p','外出生活':'c','家居整理':'f','个人休闲':'s','自媒体工作':'p','好物生活':'c','亲子家庭':'f'};
+  function mkColorOf(txt){
+    var cl=MK_THEME_COLOR[txt];if(cl)return cl;
+    /* 未命中主主题名：按词条关键词兜底归类 */
+    if(/运动|健身|瑜伽|散步|拉伸|户外/.test(txt))return 'p';
+    if(/买|采购|逛|拆|外出|出门/.test(txt))return 'c';
+    if(/阅读|看剧|休息|休闲|玩|亲子/.test(txt))return 's';
+    if(/工作|选题|拍摄|剪辑|笔记|资料|学习/.test(txt))return 'p';
+    return 'f';
+  }
+  function mkChipHTML(txt,colorCls,nid){
+    return '<div class="mk '+colorCls+'"'+(nid?' data-cedit="'+nid+'" title="'+esc(txt)+'　（点标题=改主题，月/周/日同步）"':' title="'+esc(txt)+'"')+'>'+esc(txt)+'</div>';
+  }
+  /* Y1：年视图月标题彩条按设计稿 8 色系（A–H）依主题类别取色。
+     仅替换颜色来源；彩条数量、排序、尺寸、数据结构、统计逻辑、布局均沿用原实现。 */
+  var YBAR_THEME={
+    '家居整理':'#6FA65A',   /* A 绿 */
+    '自媒体工作':'#5A8FC4', /* B 蓝 */
+    '好物生活':'#C9A24D',   /* C 金 */
+    '个人休闲':'#9A76B8',   /* D 紫 */
+    '外出生活':'#D98B6A',   /* E 橙 */
+    '运动健康':'#4FA89A',   /* F 青 */
+    '暂不归类':'#7B8BC4',   /* G 灰蓝 */
+    '亲子家庭':'#C47BA0'    /* H 粉 */
+  };
+  function yThemeColor(txt){
+    var s=String(txt||'');
+    if(YBAR_THEME[s])return YBAR_THEME[s];
+    if(/亲子|陪|孩子|娃|家庭聊天|睡前故事/.test(s))return YBAR_THEME['亲子家庭'];
+    if(/选题|拍摄|剪辑|笔记|资料|工作|复盘|学习/.test(s))return YBAR_THEME['自媒体工作'];
+    if(/家居|收纳|整理|打扫|布置|归位|家务/.test(s))return YBAR_THEME['家居整理'];
+    if(/看剧|看电影|阅读|休息|拼豆|下午茶|护肤|香薰|放松|面膜/.test(s))return YBAR_THEME['个人休闲'];
+    if(/拆快递|试用|好物/.test(s))return YBAR_THEME['好物生活'];
+    if(/运动|健身|瑜伽|拉伸|散步|户外|遛弯/.test(s))return YBAR_THEME['运动健康'];
+    if(/买|采购|逛街|买菜|办事|探店|外出|出门|出游/.test(s))return YBAR_THEME['外出生活'];
+    return YBAR_THEME['暂不归类'];
+  }
   function yearHTML(cur,c){
     var y=cur.getFullYear(),td=todayS(),h='<div class="yeargrid">';
     for(var m=0;m<12;m++){
       var first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7;
-      h+='<div class="ymon" data-ymonth="'+m+'" title="点这里进入 '+(m+1)+' 月月历"><h4>'+(m+1)+' 月</h4><div class="ymgrid">';
-      ['一','二','三','四','五','六','日'].forEach(function(w){h+='<span class="ywd">'+w+'</span>';});
+      /* V：月标题下的彩条 = 本月主题分布（有几个主题几条）；Y1：每条按主题类别取设计稿 8 色 */
+      var thKeys=Object.keys(state.cal.themes||{}).filter(function(kk){return kk.indexOf(y+'-'+(m<9?'0':'')+(m+1)+'-')===0;});
+      var thN=thKeys.length;
+      if(thN>7)thN=7;
+      var bars='';for(var bi=0;bi<thN;bi++)bars+='<i style="background:'+yThemeColor(state.cal.themes[thKeys[bi]])+'"></i>';
+      /* V2：设计稿定稿——月份标题旁彩条（tbar），无星期表头，19px 紧凑格 + 有安排的日子小圆点 */
+      h+='<div class="ymon" data-ymonth="'+m+'" title="点这里进入 '+(m+1)+' 月月历"><h4>'+(m+1)+'月<span class="tbar">'+bars+'</span></h4><div class="ymgrid">';
       for(var b=0;b<lead;b++)h+='<span></span>';
       var dayCells='';
       for(var d=1;d<=days;d++){
         var k=ds(new Date(y,m,d)),mk=k===td;
-        dayCells+='<span class="yd'+(mk?' today':'')+'">'+d+'</span>';
+        var hasPl=itemsOn(k).some(function(pn){return (pn.planRef&&pn.planRef.id)||(state.cal.themes||{})[k];});
+        dayCells+='<span class="yd'+(mk?' today':'')+(hasPl?' hasmk':'')+'">'+d+'</span>';
       }
       h+=dayCells+'</div></div>';
     }
@@ -2648,23 +3597,133 @@
     var c=state.cal,cur=pds(c.cursor);
     document.querySelectorAll('#calSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.cv===c.view);});
     var wk=mondayOf(cur),we=addDays(wk,6),mFrom=ds(new Date(cur.getFullYear(),cur.getMonth(),1)),mTo=ds(new Date(cur.getFullYear(),cur.getMonth()+1,0));
-    document.getElementById('calStat').innerHTML=
-      '<span class="st">本月安排 <b>'+arrangeCount(mFrom,mTo)+'</b></span>'+
-      '<span class="st">本周安排 <b>'+arrangeCount(ds(wk),ds(we))+'</b></span>'+
-      '<span class="st">今日 <b>'+itemsOn(c.cursor).length+'</b> 项</span>'+
-      (state.cal.roleBackup?'<button class="caltool undo" data-act="undo-clean">↩ 撤销整理</button>':'<button class="caltool" data-act="clean-detail">整理细节</button>');
+    /* V2：cvnav 中间标签（‹ 12月 › / ‹ 本周 › / ‹ 今天 › / ‹ 2026年 ›） */
+    document.getElementById('calNavLab').textContent=c.view==='year'?(cur.getFullYear()+'年'):c.view==='month'?((cur.getMonth()+1)+'月'):c.view==='week'?'本周':'今天';
+    /* V3：统计卡已按 am 决定删除（2026-12-06）；本段只留 pageduty「这页做什么」+ 月视图季度重点横幅 */
+    var DUTY={
+      year:'看全年方向与主题分布，管理年度计划。点某月进月历。不排任务、不写执行细节。',
+      month:'每月初来一次：看本季度重点，把季里定下的事项派到具体日期，管理本月计划清单。点数字进当天执行。',
+      week:'一周来一次批量安排：菜单一键同步，从周卡库挑卡定每天主题。定完这 7 天，日视图只执行、不重做决策。',
+      day:'只管执行：看三列提示决定这个时段做什么，从卡库挑卡排进来，做完打勾。不在这里重做周/月计划。'
+    };
+    /* V3「这页做什么」三态（am 定稿 2026-12-06）：
+       dutyHidden=true → 永久不显示；首次打开（dutySeen 未设）→ 展开全文并标记已看过；
+       之后 → 收缩一行小标签，点标签展开/收起，点 × 永久关闭。 */
+    var frame='';
+    if(!c.dutyHidden){
+      if(c.dutySeen){
+        frame+='<div class="pageduty mini"><button class="dutytag" data-dutytoggle><b>ⓘ 这页做什么</b><span class="arw">'+(c.dutyOpen?'▾':'›')+'</span></button>'+
+          '<button class="dutyx" data-dutyhide title="不再显示">×</button>'+
+          (c.dutyOpen?'<span class="dutytx">'+DUTY[c.view]+'</span>':'')+'</div>';
+      }else{
+        frame+='<div class="pageduty"><b>这页做什么</b><span>'+DUTY[c.view]+'</span><button class="dutyx" data-dutyhide title="不再显示">×</button></div>';
+      }
+      if(!c.dutySeen)c.dutySeen=true;
+    }
+    if(c.view==='month'){
+      /* P5：季清单收纳进季度重点绿卡——点绿卡展开/收起，季层清单只在展开区出现，不再单独占一块。 */
+      var qk=planPeriodKey('quarter',c.cursor),qArr=(state.plans.quarter||[]).filter(function(p){return !p.archived;});
+      var qn=Math.floor(cur.getMonth()/3)+1;
+      var qOpen=!!c.qfocusOpen;
+      var qHead='<span class="tag">季度重点 · 第'+qn+'季</span><span class="qarw">'+(qOpen?'▾':'›')+'</span>';
+      var qTitle=qArr.length?esc(qArr.map(function(p){return p.title;}).join(' · ')):'本季重点还没定，点此展开添加';
+      var qSub='<div class="qsub">点卡片展开/收起本季清单 · 季度信息在这里看，不单独开季度页</div>';
+      frame+='<div class="qfocus qopen'+(qArr.length?'':' empty')+'" data-qfocus>'+qHead+'<b>'+qTitle+'</b>'+qSub+
+        (qOpen?'<div class="qdetail">'+planSecHTML('quarter',qk,'本季清单')+'</div>':'')+'</div>';
+    }
+    document.getElementById('calFrame').innerHTML=frame;
+    document.getElementById('calTool').innerHTML=state.cal.roleBackup?'<button class="caltool undo" data-act="undo-clean">↩ 撤销整理</button>':'<button class="caltool" data-act="clean-detail">整理细节</button>';
     renderInbox();
     renderFlowList();
     renderPlanZone(c.view,c.cursor);
     renderCardLibs();
     var body=document.getElementById('calBody'),title=document.getElementById('calTitle'),hint=document.getElementById('calHint'),note=document.getElementById('calNote');
     body.className='';
-    if(c.view==='year'){
+    if(c.view==='year'){renderCalYear(cur,c,body,title,hint,note);}
+    else if(c.view==='month'){renderCalMonth(cur,c,body,title,hint,note);}
+    else if(c.view==='week'){renderCalWeek(cur,c,wk,we,body,title,hint,note);}
+    else{renderCalDay(cur,c,body,title,hint,note);}
+  }
+  /* ===== S1 拆分：以下四个视图渲染函数为 renderCalendar() 原分支体逐字搬运，未改任何语句 ===== */
+  function renderCalDay(cur,c,body,title,hint,note){
+      var edit=false; /* 编辑模式已取消：日视图固定清单模式，编辑走长按菜单 */
+      title.textContent=(cur.getMonth()+1)+'月'+cur.getDate()+'日 · 周'+WD2[cur.getDay()];
+      hint.textContent='时段格骨架 · 清单模式 · 勾选框直接打勾，点板块卡展开详情';
+      if(!edit)body.classList.add('calbody-ro');
+      var k0=c.cursor,dayItems=itemsOn(k0),h3='';
+      var thv=(state.cal.themes||{})[k0]||'',tl=themesOn(k0);
+      /* 主题日文字与周卡主题统一成小标签；文字与某张卡同名时只显示一条 */
+      var thDup=false;tl.forEach(function(n){if(thv&&n.title===thv)thDup=true;});
+      var thchips='';
+      if(thv&&!thDup)thchips+='<span class="thchip thmain" data-lp data-lpth="txt" data-thk="'+esc(k0)+'" title="长按可改/清除；点一下也能改">'+esc(thv)+'</span>';
+      thchips+=tl.map(function(n){return '<span class="thchip" data-lp data-lpth="card" data-thid="'+esc(n.id)+'" title="长按可编辑/删除（额度退回）">'+esc(n.title)+(edit?'<button class="thbtn danger" data-thdel="'+esc(n.id)+'" title="删除这张主题卡，额度退回">✕</button>':'')+'</span>';}).join('');
+      h3+='<div class="themeday'+((thv||tl.length)?' set':'')+'" data-thbar="'+esc(k0)+'">'+
+        '<span class="thdot"></span>'+
+        (thchips?thchips:'<span class="thtx">主题日 · 还没设置，点一下填写</span>')+
+        (edit&&thv?'<button class="thbtn" data-thedit>改</button><button class="thbtn danger" data-thclear title="清除主题日">✕</button>':'')+
+        '</div>';
+      /* 全天灵活主题活动：独立折叠卡，chips 展示 7 组；只读、不绑板块、不生成任务、不进统计 */
+      var ft=state.cal.flexThemes||[];
+      if(ft.length){
+        h3+='<div class="flexzone" data-flextoggle title="今天想做什么可以从这里找灵感；不强制安排、不生成任务">'+
+          '<div class="fxhead"><b>⭐ 全天灵活主题</b><span>灵感参考 · 不生成任务</span><span class="fxall">展开全部</span><span class="tiparw">▾</span></div>'+
+          '<div class="fxchips">'+ft.map(function(g){return '<span class="fxchip">'+esc(g.n)+'</span>';}).join('')+'</div>'+
+          ft.map(function(g){
+            return '<div class="fxgrp"><em>'+esc(g.n)+'</em><span>'+esc((g.items||[]).join('、'))+'</span></div>';
+          }).join('')+'</div>';
+      }
+      function dayRow(n,isT){
+        var e=effective(n,k0),l=lineInfoOf(n),r=find(n.id),par=r&&r.path.length?find(r.path[r.path.length-1]):null;
+        var link=(edit&&par&&par.node&&(par.node.freq==='monthly'||par.node.freq==='weekly'))?'<span class="linknote">来自：'+esc(par.node.title)+'</span>':'';
+        var oe=(edit&&overrideOf(n,k0))?'<span class="rmark ex">仅这天</span>':'';
+        var ms=n.fromMenu?'<span class="menusrc">来自菜单</span>':'';
+        var dn=doneOn(n,k0);
+        return '<div class="rhyrow'+(dn?' done':'')+(isT?' istheme':'')+'" draggable="true" data-lp data-rid="'+esc(n.id)+'"><input type="checkbox" data-cdone="'+n.id+'" data-cdate="'+k0+'"'+(dn?' checked':'')+'>'+
+          (e.time?'<span style="font-size:10.5px;color:#5E5D57;font-variant-numeric:tabular-nums">'+esc(e.time)+'</span>':'')+
+          '<span class="rtx"'+(edit?' data-cedit="'+n.id+'"':'')+'>'+esc(n.title)+link+oe+ms+'</span>'+
+          (edit?'<button class="exbtn" data-except="'+n.id+'" title="只改这一天">仅这天</button>':'')+
+          '<span class="ltag" style="'+lineStyle(l)+'">'+esc(l.n)+'</span></div>';
+      }
+      function tipCol(label,arr,cls,ico){return '<div class="tipcol"><div class="ic '+cls+'">'+ico+'</div><em>'+label+'</em><p>'+esc((arr&&arr.length)?arr.join('、'):'—')+'</p></div>';}
+      var SPCOL=['#B7CFE5','#BED3B3','#DFCFA3','#CCBEDF','#BED3B3','#CCBEDF','#E1ECD9','#DDE8F3'];
+      slots().forEach(function(s,si){
+        var list=dayItems.filter(function(n){return (effective(n,k0).slot||'')===s.k;});
+        list.sort(function(a,b){var x=rowSortVal(a,k0),y=rowSortVal(b,k0);return x===y?0:(x<y?-1:1);});
+        var rows=list.map(function(n){return dayRow(n,false);}).join('');
+        var isOpen=edit||slotOpenGet(s.k);
+        h3+='<div class="slotcard'+(isOpen?' open':'')+(inSlotNow(s.t)?' now':'')+'" style="--bar:'+SPCOL[si%SPCOL.length]+'" data-sc="'+esc(s.k)+'">'+
+          '<div class="schead" data-slotsel="'+esc(s.k)+'" data-s="'+esc(s.k)+'" title="点开看提示和实际安排；也可把事项拖到这里换板块">'+
+            '<b>'+esc(s.n.replace(/^\d+\s*/,''))+'</b><span class="sct">'+esc(s.t)+'</span>'+
+            (list.length?'<span class="scbadge">'+list.length+'</span>':'')+
+            '<span class="chev">▾</span>'+
+          '</div>'+
+          (s.pickup?'<div class="scpickup">⏰ 接娃：'+esc(s.pickup)+'</div>':'')+
+          '<div class="scbody">'+
+            '<div class="tiplabel">排期参考 · 减少二次思考</div>'+
+            '<div class="tipcols">'+tipCol('生活安排',s.life,'life','🏠')+tipCol('可选主题',s.theme,'theme','⭐')+tipCol('拍摄提示',s.shoot,'shoot','📷')+'</div>'+
+            '<div class="scplanlab">今日实际安排</div>'+
+            '<div class="rhybox'+(rows?' filled':'')+'" data-s="'+esc(s.k)+'"'+(edit&&!rows?' data-cslot="'+esc(s.k)+'"':'')+'>'+(rows||'<span class="rhyempty">'+(edit?'点下方按钮添加':'还没安排')+'</span>')+'</div>'+
+            '<div class="rhyentry">'+
+              '<button data-cslot="'+esc(s.k)+'" title="手写一条，直接落进这个板块">＋ 添加事项</button>'+
+              '<button data-libpick="'+esc(s.k)+'" title="弹出卡片库窗口，点卡片直接排进这个板块">＋ 从卡片库选择</button>'+
+              '<button class="sop" data-sopsoon title="SOP 模块后续开发，暂未开放">＋ 从SOP选择</button>'+
+            '</div>'+
+          '</div></div>';
+      });
+      var loose=dayItems.filter(function(n){return !isTheme(n)&&!slotInfo(effective(n,k0).slot);});
+      if(loose.length)h3+='<div class="rhy" data-s=""><div class="rhylab gray"><b>未定时段</b><span>待归位</span></div>'+
+        '<div class="rhycont"><div class="rhyact">还没放进时段格的任务，等你决定放哪。</div>'+
+        '<div class="rhybox filled">'+loose.map(function(n){return dayRow(n,false);}).join('')+'</div></div></div>';
+      body.innerHTML=h3;
+      note.innerHTML='清单模式：按时间排好的当天任务，勾选框直接打勾。点板块标题展开详情；长按任务可编辑 / 删除；「＋ 添加事项」手写新任务，「＋ 从卡片库选择」弹窗选卡直接排进板块。';
+  }
+  function renderCalYear(cur,c,body,title,hint,note){
       title.textContent=cur.getFullYear()+' 年';
       hint.textContent='点某个月 → 进入月历 · 绿圆=今天';
       body.innerHTML=yearHTML(cur,c);
       note.innerHTML='12 个月一屏总览：绿色实心圆=今天，点某个月进入那月的月历。下方是本年计划清单。';
-    }else if(c.view==='month'){
+  }
+  function renderCalMonth(cur,c,body,title,hint,note){
       title.textContent=cur.getFullYear()+' 年 '+(cur.getMonth()+1)+' 月';
       hint.textContent='点格子=选中（再操作）· 点数字=进当天';
       var first=new Date(cur.getFullYear(),cur.getMonth(),1),start=mondayOf(first),td=todayS(),h='<div class="cgrid">';
@@ -2676,22 +3735,42 @@
         if(tht)h+='<div class="mini theme" title="主题日">🎯 '+esc(tht)+'</div>';
         var thArr=items.filter(isTheme);
         thArr.slice(0,1).forEach(function(n){h+=miniHTML(n,k,true);});
+        /* V2：底部圆点=那天有几条计划事项（planRef 关联/主题，不含每日重复例行项，避免满屏圆点） */
+        var plItems=items.filter(function(pn){return pn.planRef&&pn.planRef.id;});
+        var nDots=Math.min(plItems.length,4),dots='';
+        for(var di=0;di<nDots;di++)dots+='<i></i>';
+        if(nDots)h+='<div class="dots">'+dots+'</div>';
         h+='</div>';
       }
       body.innerHTML=h+'</div>';
       note.innerHTML='点格子空白=选中那天（深绿边框，配合上方「日」可看当天）；点日期数字=直接进当天计划；从周卡库拖卡片到某天=排成那天的普通任务。';
-    }else if(c.view==='week'){
+  }
+  function renderCalWeek(cur,c,wk,we,body,title,hint,note){
       title.textContent=(wk.getMonth()+1)+'月'+wk.getDate()+'日 — '+(we.getMonth()+1)+'月'+we.getDate()+'日';
       hint.innerHTML='点格子=选中（再操作）· 点数字=进当天 · <button class="planbtn'+(planOn?' on':'')+'" data-planweek>'+(planOn?'收起规划 ▾':'🗓 规划这周')+'</button>';
-      var td2=todayS(),h2='<div class="wgrid">';
+      var td2=todayS(),h2='';/* V：本周进度条 */
+      /* P2：本周进度只计真实安排（计划关联节点+用户手动事项），排除系统预置每日/每周例行逐日累计。
+         系统预置固定特征：layer='daily' + rule.scope='forever' + rule.from='2026-01-01'（用户自建循环事项 from 为当天日期）。
+         只改这里的显示口径，itemsOn/doneOn 与 D0-D5 统计机制零改动。 */
+      var wkTot=0,wkDone=0;
+      for(var wj=0;wj<7;wj++){var wdk=ds(addDays(wk,wj));itemsOn(wdk).forEach(function(nn){
+        if(nn.layer==='daily'&&nn.rule&&nn.rule.scope==='forever'&&nn.rule.from==='2026-01-01')return;
+        wkTot++;if(doneOn(nn,wdk))wkDone++;
+      });}
+      var wkPct=wkTot?Math.round(wkDone/wkTot*100):0;
+      h2+='<div class="progbar"><b>本周进度</b><span class="track"><span class="fill" style="width:'+wkPct+'%"></span></span><span class="cnt">'+wkDone+' / '+wkTot+' 项</span></div>';
+      h2+='<div class="wgrid">';
       for(var j=0;j<7;j++){
         var d2=addDays(wk,j),k2=ds(d2),items2=itemsOn(k2);
-        h2+='<div class="wcol'+(k2===c.cursor?' picked':'')+'" data-caldate="'+k2+'"><h4>周'+WD2[d2.getDay()]+' '+(k2===td2?'<span class="todaydot">'+d2.getDate()+'</span>':d2.getDate())+'</h4>';
+        h2+='<div class="wcol'+(k2===c.cursor?' picked':'')+'" data-caldate="'+k2+'" title="点格子=选中那天"><h4>周'+WD2[d2.getDay()]+'</h4><div class="dn">'+(k2===td2?'<span class="todaydot">'+d2.getDate()+'</span>':d2.getDate())+'</div>';
+        /* P3：主题日 + 主题节点合并为彩色 chip（f绿/p蓝/c金/s紫），最多 2 条，空态留白（无「空」字）。
+           保留 data-cedit 点标题改主题能力；不改 miniHTML（月格/日卡仍用）。 */
         var tht2=(state.cal.themes||{})[k2]||'';
-        if(tht2)h2+='<div class="mini theme" title="主题日">🎯 '+esc(tht2)+'</div>';
         var thA2=items2.filter(isTheme);
-        if(!thA2.length&&!tht2)h2+='<div class="empty">空</div>';
-        thA2.slice(0,2).forEach(function(n){h2+=miniHTML(n,k2,true);});
+        var mkList=[];
+        if(tht2)mkList.push(mkChipHTML(tht2,mkColorOf(tht2),''));
+        thA2.forEach(function(n){mkList.push(mkChipHTML(n.title,mkColorOf(n.title),n.id));});
+        mkList.slice(0,2).forEach(function(x){h2+=x;});
         h2+='</div>';
       }
       h2+='</div>';
@@ -2713,75 +3792,6 @@
       }
       body.innerHTML=h2;
       note.innerHTML=planOn?'规划日（周五锚点）打开这里，把下周 5 类决策一次填完 → 之后 7 天只执行、打勾。':'点某天的格子=选中，再用上方按钮加主题/细节或排周卡；点主题标题=就地改。点「🗓 规划这周」进入决策填写模式。';
-    }else{
-      var edit=!!c.dayEdit;
-      title.textContent=(cur.getMonth()+1)+'月'+cur.getDate()+'日 · 周'+WD2[cur.getDay()];
-      hint.innerHTML='时段格骨架 · '+(edit?'编辑模式':'只落地执行')+'<button class="dayedit'+(edit?' on':'')+'" data-dayedit>'+(edit?'✓ 完成':'✎ 编辑')+'</button>';
-      if(!edit)body.classList.add('calbody-ro');
-      var k0=c.cursor,dayItems=itemsOn(k0),h3='';
-      var thv=(state.cal.themes||{})[k0]||'',tl=themesOn(k0);
-      /* 主题日文字与周卡主题统一成小标签；文字与某张卡同名时只显示一条 */
-      var thDup=false;tl.forEach(function(n){if(thv&&n.title===thv)thDup=true;});
-      var thchips='';
-      if(thv&&!thDup)thchips+='<span class="thchip thmain" data-lp data-lpth="txt" data-thk="'+esc(k0)+'" title="长按可改/清除；点一下也能改">'+esc(thv)+'</span>';
-      thchips+=tl.map(function(n){return '<span class="thchip" data-lp data-lpth="card" data-thid="'+esc(n.id)+'" title="长按可编辑/删除（额度退回）">'+esc(n.title)+(edit?'<button class="thbtn danger" data-thdel="'+esc(n.id)+'" title="删除这张主题卡，额度退回">✕</button>':'')+'</span>';}).join('');
-      h3+='<div class="themeday'+((thv||tl.length)?' set':'')+'" data-thbar="'+esc(k0)+'">'+
-        '<span class="thdot"></span>'+
-        (thchips?thchips:'<span class="thtx">主题日 · 还没设置，点一下填写</span>')+
-        (edit&&thv?'<button class="thbtn" data-thedit>改</button><button class="thbtn danger" data-thclear title="清除主题日">✕</button>':'')+
-        '</div>';
-      /* 全天灵活主题活动：7组只读参考，不绑板块、不生成任务、不进统计 */
-      var ft=state.cal.flexThemes||[];
-      if(ft.length){
-        h3+='<div class="flexzone" data-flextoggle title="点开看全天可参考的活动主题（不是任务）">'+
-          '<div class="fxhead"><b>🗂 全天灵活主题</b><span>参考 · 不生成任务</span><span class="tiparw">▾</span></div>'+
-          '<div class="fxbody">'+ft.map(function(g){
-            return '<div class="fxgrp"><em>'+esc(g.n)+'</em><span>'+esc((g.items||[]).join('、'))+'</span></div>';
-          }).join('')+'</div></div>';
-      }
-      function dayRow(n,isT){
-        var e=effective(n,k0),l=lineInfoOf(n),r=find(n.id),par=r&&r.path.length?find(r.path[r.path.length-1]):null;
-        var link=(edit&&par&&par.node&&(par.node.freq==='monthly'||par.node.freq==='weekly'))?'<span class="linknote">来自：'+esc(par.node.title)+'</span>':'';
-        var oe=(edit&&overrideOf(n,k0))?'<span class="rmark ex">仅这天</span>':'';
-        var ms=n.fromMenu?'<span class="menusrc">来自菜单</span>':'';
-        var dn=doneOn(n,k0);
-        return '<div class="rhyrow'+(dn?' done':'')+(isT?' istheme':'')+'" draggable="true" data-lp data-rid="'+esc(n.id)+'"><input type="checkbox" data-cdone="'+n.id+'" data-cdate="'+k0+'"'+(dn?' checked':'')+'>'+
-          (e.time?'<span style="font-size:10.5px;color:#5E5D57;font-variant-numeric:tabular-nums">'+esc(e.time)+'</span>':'')+
-          '<span class="rtx"'+(edit?' data-cedit="'+n.id+'"':'')+'>'+esc(n.title)+link+oe+ms+'</span>'+
-          (edit?'<button class="exbtn" data-except="'+n.id+'" title="只改这一天">仅这天</button>':'')+
-          '<span class="ltag" style="'+lineStyle(l)+'">'+esc(l.n)+'</span></div>';
-      }
-      function tipLine(cls,label,arr){return arr&&arr.length?'<div class="tipl '+cls+'"><em>'+label+'</em><span>'+esc(arr.join('、'))+'</span></div>':'';}
-      slots().forEach(function(s){
-        var list=dayItems.filter(function(n){return (effective(n,k0).slot||'')===s.k;});
-        list.sort(function(a,b){var x=effective(a,k0).time||'99:99',y=effective(b,k0).time||'99:99';return x===y?0:(x<y?-1:1);});
-        var rows=list.map(function(n){return dayRow(n,false);}).join('');
-        var tips='<div class="rhytips" data-tiptoggle title="点开看参考提示（不是任务）">'+
-          '<div class="tiphead"><b>生活 · 主题 · 拍摄</b><span>参考提示 · 非任务</span><span class="tiparw">▾</span></div>'+
-          '<div class="tipbody">'+
-            tipLine('tiplife','生活安排',s.life)+tipLine('tiptheme','可选主题',s.theme)+tipLine('tipshoot','拍摄提示',s.shoot)+
-            (s.pickup?'<div class="pickup">⏰ 接娃：'+esc(s.pickup)+'</div>':'')+
-          '</div></div>';
-        h3+='<div class="rhy" data-s="'+esc(s.k)+'">'+
-          '<div class="rhylab"><b>'+esc(s.n)+'</b><span>'+esc(s.t)+'</span></div>'+
-          '<div class="rhycont">'+tips+
-          '<div class="rhybox'+(rows?' filled':'')+'"'+(edit&&!rows?' data-cslot="'+esc(s.k)+'"':'')+'>'+(rows||(!edit?'<span class="rhyempty">未安排</span>':''))+'</div>'+
-          '<div class="rhyentry">'+
-            '<button data-cslot="'+esc(s.k)+'" title="手写一条，直接落进这个板块">＋ 添加事项</button>'+
-            '<button data-libpick="'+esc(s.k)+'" title="打开卡片库，把选的卡片排进这个板块">＋ 从卡片库选择</button>'+
-            '<button class="sop" data-sopsoon title="SOP 模块后续开发，暂未开放">＋ 从SOP选择</button>'+
-          '</div>'+
-          '</div></div>';
-      });
-      var loose=dayItems.filter(function(n){return !isTheme(n)&&!slotInfo(effective(n,k0).slot);});
-      if(loose.length)h3+='<div class="rhy" data-s=""><div class="rhylab gray"><b>未定时段</b><span>待归位</span></div>'+
-        '<div class="rhycont"><div class="rhyact">还没放进时段格的任务，等你决定放哪。</div>'+
-        '<div class="rhybox filled">'+loose.map(function(n){return dayRow(n,false);}).join('')+'</div></div></div>';
-      if(edit)h3+='<div class="rhylegend"><span><i class="lg1"></i>绿色 = 固定节奏（每天自动出现，不用管）</span>'+
-          '<span><i class="lg2"></i>橙色虚线 = 收集箱捞进来的零散任务（可勾选、可移走）</span></div>';
-      body.innerHTML=h3;
-      note.innerHTML=edit?'编辑中：把卡片库的卡片拖到对应时段框，或点「＋ 加一条零散任务」手写；点右上「✓ 完成」回到清单模式。':'清单模式：按时间排好的当天任务，勾选框直接打勾。点右上「✎ 编辑」可添加或拖卡片。';
-    }
   }
 
   /* ---------- 选项管理（归属线 / 一日时段） ---------- */
@@ -2989,9 +3999,26 @@
       rule={type:'once',scope:'day',from:datePick,days:[],dom:0,until:''};
     }
     if(modalCtx.mode==='add'){
+      /* 卡片调用排期：保存前检查周额度（口径与旧「从卡片库选择」一致），排满弹「临时加1张」，加1后重走本次保存 */
+      if(modalCtx.cardId){
+        var qcard=null;state.dayCards.forEach(function(c){if(c.id===modalCtx.cardId)qcard=c;});
+        var qtr=qcard?cardTrack(qcard):'legacy'; /* S2: 按轨道分流额度检查 */
+        if(qtr==='new-plan'){
+          var pq=cardQuotaOf(qcard,datePick),pu=cardPlanUsed(qcard,datePick);
+          if(pq&&pu>=pq){toast('该计划本期额度已排满（'+pu+'/'+pq+'），可在计划清单里调整额度');return;}
+        }else if(qtr==='legacy'){
+          var q=cardQty(qcard);
+          if(q&&cardUsed(modalCtx.cardId,datePick)>=q){openQuotaModal('day',modalCtx.cardId,datePick,slotPick,q,true);return;}
+        }
+      }
       var parent=find(modalCtx.parentId).node;
       var nextra={freq:freqPick,layer:layerPick,line:linePick,date:datePick,time:timePick,slot:slotPick,note:note,rule:rule,role:rolePick,color:colorPick>=0?colorPick:(parent.id==='root'?parent.children.length%5:-1)};
-      if(modalCtx.cardId)nextra.cardId=modalCtx.cardId;
+      if(modalCtx.cardId){
+        nextra.cardId=modalCtx.cardId;
+        /* 计划关联卡排入：节点带 planRef（指向原计划），额度仍读原计划，不在此复制 */
+        var pc=null;state.dayCards.forEach(function(c){if(c.id===modalCtx.cardId)pc=c;});
+        var pr=cardPlanRef(pc,datePick);if(pr)nextra.planRef=pr;
+      }
       var n=node(t,sub,[],nextra);
       parent.collapsed=false;parent.children.push(n);selectedId=n.id;
       toast(rule?'已添加 · '+repLabel(n)+(function(){var fo=firstOcc(n);return fo?'（'+fmtK(fo)+' 周'+WD2[pds(fo).getDay()]+'首次出现在日历）':'（日历自动展开）';})():'已添加：'+t);
@@ -2999,6 +4026,11 @@
       var n2=find(modalCtx.id).node;
       n2.title=t;n2.subtitle=sub;n2.note=note;n2.freq=freqPick;n2.layer=layerPick;
       n2.line=linePick;n2.date=datePick;n2.time=timePick;n2.slot=slotPick;n2.rule=rule;n2.role=rolePick;
+      /* S2: 编辑改日期后按新日期重算 planRef（节点来自 new-plan 卡时）；卡片已删/转轨→保留原快照 */
+      if(n2.cardId){
+        var pc2=null;state.dayCards.forEach(function(c){if(c.id===n2.cardId)pc2=c;});
+        if(pc2&&cardTrack(pc2)==='new-plan'){var pr2=cardPlanRef(pc2,datePick);if(pr2)n2.planRef=pr2;}
+      }
       if(document.getElementById('colorFld').hidden===false&&colorPick>=0)n2.color=colorPick;
       var fo2=rule?firstOcc(n2):'';
       toast(rule?(fo2?'已保存 · '+repLabel(n2)+'（'+fmtK(fo2)+' 周'+WD2[pds(fo2).getDay()]+'首次出现在日历）':'已保存 · '+repLabel(n2)+'（日历自动展开）'):'已保存');
@@ -3093,7 +4125,97 @@
     if(act==='inbox')toast('想法已定位，点「确认」进清单');
     else toast('卡片已定位，点卡片即可排进选中日期');
   }
-  function renderAll(){renderCards();renderDetail();renderMap();renderTasks();renderCalendar();}
+  /* ---------- 首页：实时读取日历，不另存快照 ---------- */
+  var ICON_PATHS={
+    calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+    compass:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
+    utensils:'<path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17.5 3c-2 2.2-2 6 0 8.2V21"/>',
+    home:'<path d="m3.5 10.5 8.5-7 8.5 7V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M9.5 21v-6.5h5V21"/>',
+    user:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/>',
+    video:'<rect x="3" y="6" width="12.5" height="12" rx="2"/><path d="m15.5 10.5 5.5-3v9l-5.5-3z"/>',
+    family:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.5M17.5 20c0-2.2-.7-4-2-5.2"/>',
+    bulb:'<path d="M9.5 18h5M10.5 21.5h3"/><path d="M12 2.5a6.8 6.8 0 0 0-3.9 12.4c.6.4 1 1.1 1 1.9h5.8c0-.8.4-1.5 1-1.9A6.8 6.8 0 0 0 12 2.5z"/>',
+    cards:'<rect x="4" y="3.5" width="11.5" height="11.5" rx="2"/><path d="M8.5 20.5H19a1.5 1.5 0 0 0 1.5-1.5V9"/>',
+    check:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m8 12 2.8 2.8L16.5 9"/>',
+    search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m20 20-4.7-4.7"/>',
+    chart:'<path d="M3 21h18"/><rect x="5" y="12" width="3.2" height="6" rx="1"/><rect x="10.4" y="7" width="3.2" height="11" rx="1"/><rect x="15.8" y="10" width="3.2" height="8" rx="1"/>',
+    sparkle:'<path d="m12 3 1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="m19 16 .7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/>'
+  };
+  function svgIcon(n,px){
+    px=px||17;
+    return '<svg viewBox="0 0 24 24" width="'+px+'" height="'+px+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none">'+(ICON_PATHS[n]||ICON_PATHS.cards)+'</svg>';
+  }
+  var HOME_DOMAINS=[
+    {ic:'calendar',n:'日历',d:'唯一排期中心 · 年/季/月/周/日',go:'calendar',on:1,tn:2},
+    {ic:'compass',n:'人生方向',d:'人生树 · 长期愿望与阶段目标',go:'cards',on:1,tn:4},
+    {ic:'utensils',n:'家庭饮食管理',d:'菜单 · 菜品 · 食材 · 采购（独立应用）',href:'./food.html',on:1,tn:1},
+    {ic:'home',n:'家庭运转',d:'家务 · 清洁 · 物品 · 耗材 · 日常事务',plan:'family',tn:5},
+    {ic:'user',n:'个人生活',d:'习惯 · 护肤 · 运动 · 阅读 · 成长',plan:'person',tn:3},
+    {ic:'video',n:'自媒体工作',d:'方向 · 选题 · 素材 · 文案 · 发布复盘',plan:'media',tn:4},
+    {ic:'family',n:'亲子与家庭活动',d:'成长 · 陪伴 · 兴趣 · 出行 · 节日',plan:'kid',tn:1}
+  ];
+  var HOME_TOOLS=[
+    {ic:'bulb',n:'想法收集箱',d:'想到先记，之后归类',act:'open-inbox',tn:5},
+    {ic:'cards',n:'卡片库',d:'七主题活动卡 · 日历内调用',act:'open-cardlib',tn:3},
+    {ic:'check',n:'任务清单',d:'全树任务按频率汇总',go:'tasks',tn:2},
+    {ic:'search',n:'全局搜索',d:'跨内容快速查找',act:'open-search',tn:1},
+    {ic:'chart',n:'复盘记录',d:'执行情况 · 阶段进度 · 生活积累',plan:'review',tn:4},
+    {ic:'sparkle',n:'未来功能灵感库',d:'先存灵感，按应用分类',plan:'idea',tn:5}
+  ];
+  var PLAN_INFO={
+    family:'家庭运转（规划中）<br>将来管理：家务清洁、物品整理、家庭耗材补充提醒、家庭日常事务。<br>本阶段只预留入口，不建空数据和空功能。',
+    person:'个人生活（规划中）<br>将来管理：个人习惯、自我照顾、护肤穿搭、运动、阅读学习与休闲成长。<br>本阶段只预留入口，不建空数据和空功能。',
+    media:'自媒体工作（规划中）<br>将来管理：方向与年度目标、季度月度计划、选题关键词、素材、文案、拍摄制作、发布与数据复盘。<br>本阶段只预留入口，不建空数据和空功能。',
+    kid:'亲子与家庭活动（规划中）<br>将来管理：孩子成长、亲子陪伴、兴趣活动、家庭出行、节日活动与家庭体验。<br>本阶段只预留入口，不建空数据和空功能。',
+    review:'复盘与成长记录（规划中）<br>将来用于：查看计划执行情况、阶段进度和生活积累。<br>本阶段只预留入口，不深入开发。',
+    idea:'未来功能灵感库（规划中）<br>将来用于：保存以后可能增加的功能灵感，按所属应用分类。<br>每条只记「所属应用 / 功能说明 / 解决什么问题 / 何时考虑」。<br>本阶段只预留位置，不做复杂页面。'
+  };
+  function renderHome(){
+    var k=todayS(),dt=new Date();
+    var wd=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][dt.getDay()];
+    document.getElementById('homeDate').textContent=(dt.getMonth()+1)+'月'+dt.getDate()+'日 · '+wd;
+    var items=itemsOn(k).slice().sort(function(a,b){
+      var x=effective(a,k).time||'99:99',y=effective(b,k).time||'99:99';return x<y?-1:(x>y?1:0);
+    });
+    var doneN=items.filter(function(n){return doneOn(n,k);}).length;
+    var pct=items.length?Math.round(doneN/items.length*100):0;
+    document.getElementById('homeStats').innerHTML=
+      '<div class="st"><b>'+items.length+'</b><span>今日安排</span></div>'+
+      '<div class="st"><b>'+doneN+'</b><span>已完成</span></div>'+
+      '<div class="st"><b>'+(items.length-doneN)+'</b><span>待完成</span></div>';
+    document.getElementById('homeBar').style.width=pct+'%';
+    var list='';
+    if(!items.length)list='<div class="hempty">今天日历里还没有安排。点下方「日历」去排一件，或从卡片库挑一张。</div>';
+    items.slice(0,8).forEach(function(n){
+      var dn=doneOn(n,k),tm=effective(n,k).time||'全天';
+      list+='<div class="hrow'+(dn?' done':'')+'"><span class="tm">'+esc(tm)+'</span><span class="tx">'+esc(n.title||'')+'</span><span class="ck">'+(dn?'✓':'○')+'</span></div>';
+    });
+    if(items.length>8)list+='<div class="hempty">还有 '+(items.length-8)+' 项，去「日历」看全部 →</div>';
+    document.getElementById('homeToday').innerHTML=list;
+    document.getElementById('homeDomainHint').textContent='3 已建 · 4 规划中';
+    document.getElementById('homeDomains').innerHTML=HOME_DOMAINS.map(function(x){
+      var ic=svgIcon(x.ic,18),tn=(x.n==='日历'?'':' tn-'+(x.tn||2));
+      var sub=x.plan?'规划中':x.d;
+      if(x.href)return '<a class="dcard'+tn+'" href="'+x.href+'"><span class="dc-ic">'+ic+'</span><b>'+x.n+'</b><small>'+sub+'</small><span class="tag">独立应用 ›</span></a>';
+      if(x.plan)return '<button class="dcard planned'+tn+'" data-plan="'+x.plan+'"><span class="dc-ic">'+ic+'</span><b>'+x.n+'</b><small>'+sub+'</small></button>';
+      return '<button class="dcard'+(x.n==='日历'?' core':tn)+'" data-view="'+x.go+'"><span class="dc-ic">'+ic+'</span><b>'+x.n+'</b><small>'+sub+'</small>'+(x.n==='日历'?'<span class="tag">进入 ›</span>':'')+'</button>';
+    }).join('');
+    document.getElementById('homeTools').innerHTML=HOME_TOOLS.map(function(x){
+      var ic=svgIcon(x.ic,17),sub=x.plan?'规划中':x.d;
+      if(x.plan)return '<button class="tcard planned" data-plan="'+x.plan+'"><span class="ti">'+ic+'</span><span><b>'+x.n+'</b><small>'+sub+'</small></span></button>';
+      var at=x.act?(' data-act="'+x.act+'"'):(' data-view="'+x.go+'"');
+      return '<button class="tcard"'+at+'><span class="ti">'+ic+'</span><span><b>'+x.n+'</b><small>'+sub+'</small></span></button>';
+    }).join('');
+    document.querySelectorAll('.bottomnav button i[data-ic]').forEach(function(el){
+      var s=svgIcon(el.dataset.ic,20);
+      if(el.innerHTML!==s)el.innerHTML=s;
+    });
+  }
+  function openPlan(k){
+    document.getElementById('planText').innerHTML=PLAN_INFO[k]||'规划中';
+    document.getElementById('planMask').hidden=false;
+  }
+  function renderAll(){renderHome();renderCards();renderDetail();renderMap();renderTasks();renderCalendar();}
 
   /* ---------- 事件 ---------- */
   document.addEventListener('click',function(e){
@@ -3152,6 +4274,9 @@
     var mn=t.closest('[data-mid]');if(mn){selectedId=mn.dataset.mid;renderMap();return;}
     var done=t.closest('[data-done]');if(done){var d=find(done.dataset.done).node;d.done=done.checked;save();renderTasks();renderCalendar();return;}
     var cdk=t.closest('[data-cdkind]');if(cdk){cardKindPick=cdk.dataset.cdkind;cdk.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===cdk);});return;}
+    var cdt=t.closest('[data-cdtheme]');if(cdt){cardThemePick=cdt.dataset.cdtheme;cdt.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===cdt);});return;}
+    var cdty=t.closest('[data-cdtype]');if(cdty){cardTypePick=cdty.dataset.cdtype;cdty.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===cdty);});document.getElementById('cdLinkFld').hidden=(cardCtx&&cardCtx.type==='week')||cardTypePick!=='plan';return;}
+    var cdli=t.closest('[data-cdlink]');if(cdli){cardLinkPick=cdli.dataset.cdlink||'';cdli.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===cdli);});return;}
     var cdc=t.closest('[data-cdcat]');if(cdc){cardCatPick=cdc.dataset.cdcat;cdc.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===cdc);});return;}
     var cds=t.closest('[data-cdslot]');if(cds){cardSlotPick=cds.dataset.cdslot;cds.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===cds);});return;}
     var cdl=t.closest('[data-cdline]');if(cdl){cardLinePick=cdl.dataset.cdline;cdl.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===cdl);});return;}
@@ -3164,7 +4289,6 @@
       document.querySelectorAll('#slotChips .chip').forEach(function(c){c.classList.toggle('on',c===sl);});return;
     }
     var lf=t.closest('[data-libfold]');if(lf){ensureCal();var fmap={week:'weekLibOpen',day:'dayLibOpen',supply:'supplyLibOpen'};if(fmap[lf.dataset.libfold]){state.cal[fmap[lf.dataset.libfold]]=!state.cal[fmap[lf.dataset.libfold]];save();renderCardLibs();}return;}
-    var de=t.closest('[data-dayedit]');if(de){ensureCal();state.cal.dayEdit=!state.cal.dayEdit;save();renderCalendar();toast(state.cal.dayEdit?'已进入编辑模式 · 可拖卡片进时段框':'已回到清单模式');return;}
     var hr=t.closest('[data-histrestore]');if(hr){restoreHist(hr.dataset.histrestore);return;}
     var tfr=t.closest('[data-tfremove]');if(tfr){removeThemeSlot(tfr.dataset.tfremove,state.cal.cursor);return;}
     var at=t.closest('[data-addtheme]');if(at){
@@ -3261,14 +4385,19 @@
     var dg=t.closest('[data-daygo]');if(dg){ensureCal();state.cal.cursor=dg.dataset.daygo;state.cal.view='day';save();renderCalendar();return;}
     var cd=t.closest('[data-caldate]');if(cd){ensureCal();state.cal.cursor=cd.dataset.caldate;save();renderCalendar();return;}
     var tt=t.closest('[data-tiptoggle]');if(tt){tt.classList.toggle('open');return;}
+    var sh=t.closest('.schead');if(sh){var card=sh.closest('.slotcard');if(card){var op=!card.classList.contains('open');card.classList.toggle('open');slotOpenSet(card.dataset.sc,op);}return;}
     var fx=t.closest('[data-flextoggle]');if(fx){fx.classList.toggle('open');return;}
     var sp=t.closest('[data-sopsoon]');if(sp){toast('SOP 模块后续开发，暂未开放');return;}
     var lpk=t.closest('[data-libpick]');if(lpk){
-      /* 卡片自由排期：记住当前板块 → 打开卡片库 → 点卡片时排进这个板块，不按卡片默认时段 */
-      pickSlot=lpk.dataset.libpick;
-      ensureCal();state.cal.libDrawerOpen=true;state.cal.dayLibOpen=true;save();renderLibDrawer();
-      var lib=document.getElementById('dayLib');if(lib)setTimeout(function(){lib.scrollIntoView({behavior:'smooth',block:'center'});},80);
-      toast('已选「'+slotName(pickSlot)+'」· 点卡片库里的卡片就排进这里');
+      /* 卡片自由排期：弹出卡片库选择窗，点卡片直接排进这个板块 */
+      openCardPick(lpk.dataset.libpick);
+      return;
+    }
+    var pkc=t.closest('[data-pickcard]');if(pkc){
+      var pid=pkc.dataset.pickcard,ps=pickSlot;
+      document.getElementById('pickMask').hidden=true;pickSlot='';
+      /* 统一排期：打开日历现有排期表单（默认仅一次+今天+预选板块时段），保存走 saveModal */
+      openCardPlace(pid,{date:state.cal.cursor||todayS(),slot:ps||undefined});
       return;
     }
     var cs=t.closest('[data-cslot]');if(cs){
@@ -3293,9 +4422,24 @@
       openModal('add',null,p.id,{title:'',freq:'',layer:'daily',line:lk2,date:state.cal.cursor,slot:'',time:'',rtype:'once',scope:'day'});return;
     }
     var pa=t.closest('[data-planadd]');if(pa){openPlanEdit(pa.dataset.planadd,null);return;}
+    var ibf=t.closest('[data-ibfocus]');if(ibf){
+      /* P4：折叠态点「记个想法」先展开想法箱（否则输入框不存在），再滚动聚焦 */
+      if(!state.cal.inboxOpen){ensureCal();state.cal.inboxOpen=true;save();renderInbox();}
+      var ibx=document.getElementById('inboxBox'),ibi=document.getElementById('ibInput');
+      if(ibx){ibx.scrollIntoView({behavior:'smooth',block:'center'});}
+      if(ibi)setTimeout(function(){ibi.focus();},350);return;
+    }
     var pe=t.closest('[data-planedit]');if(pe){var prow=pe.closest('[data-planrow]');if(prow)openPlanEdit(prow.dataset.planlv,prow.dataset.planid);return;}
-    var pdel=t.closest('[data-plandel]');if(pdel){var prow2=pdel.closest('[data-planrow]');if(prow2&&confirm('删除这条清单项？已经排出去的任务不受影响。')){planEditCtx={lv:prow2.dataset.planlv,id:prow2.dataset.planid};delPlanItem();}return;}
-    var pp=t.closest('[data-planplace]');if(pp){var par=pp.dataset.planplace.split('|');openPlanPlace(par[0],par[1]);return;}
+    /* V3：「这页做什么」收缩/关闭（am 定稿：首开展开、之后收缩、×永久关闭） */
+    var dhy=t.closest('[data-dutyhide]');if(dhy){ensureCal();state.cal.dutyHidden=true;state.cal.dutyOpen=false;save();renderCalendar();toast('已关闭「这页做什么」，不再显示');return;}
+    var dtt=t.closest('[data-dutytoggle]');if(dtt){ensureCal();state.cal.dutyOpen=!state.cal.dutyOpen;save();renderCalendar();return;}
+    var pud=t.closest('[data-planup]');if(pud){var prowu=pud.closest('[data-planrow]');if(prowu)planMove(prowu.dataset.planlv,prowu.dataset.planid,-1);return;}
+    var pdd=t.closest('[data-plandown]');if(pdd){var prowd=pdd.closest('[data-planrow]');if(prowd)planMove(prowd.dataset.planlv,prowd.dataset.planid,1);return;}
+    var ped=t.closest('[data-planeditdone]');if(ped){togglePlanEdit();return;}
+    var pdel=t.closest('[data-plandel]');if(pdel){var prow2=pdel.closest('[data-planrow]');if(prow2)openPlanDel(prow2.dataset.planlv,prow2.dataset.planid);return;}
+    var pp=t.closest('[data-planplace]');if(pp){var par=pp.dataset.planplace.split('|');openPlanPlace(par[0],par[1],par[2]);return;}
+    var se=t.closest('[data-subedit]');if(se){var pse=se.dataset.subedit.split('|');openSubEdit(pse[0],pse[1],pse[2]);return;}
+    var sa=t.closest('[data-subadd]');if(sa){var psa=sa.dataset.subadd.split('|');openSubEdit(psa[0],psa[1],null);return;}
     var pps=t.closest('[data-ppslot]');if(pps){planPlaceSlot=pps.dataset.ppslot;document.querySelectorAll('#ppSlots .chip').forEach(function(c){c.classList.toggle('on',c===pps);});return;}
     var crs=t.closest('[data-creset]');if(crs){
       if(!confirm('恢复标准 8 格？自定义的时段名称/时间会恢复成默认（已有任务不会删除，落到未定时段的需手动归位）。'))return;
@@ -3305,6 +4449,10 @@
     }
     var ca=t.closest('[data-cadd]');if(ca){cfgAddRow();return;}
     var cd=t.closest('[data-cdel]');if(cd){cfgDel(+cd.dataset.cdel);return;}
+    var pl=t.closest('#viewHome [data-plan]');if(pl){openPlan(pl.dataset.plan);return;}
+    var hv=t.closest('#viewHome [data-view]');if(hv){setView(hv.dataset.view);return;}
+    /* P5：季度重点绿卡点击展开/收起（放在所有按钮分支之后，展开区内的＋添加/排一次等已被上方分支处理） */
+    var qf=t.closest('[data-qfocus]');if(qf){ensureCal();state.cal.qfocusOpen=!state.cal.qfocusOpen;save();renderCalendar();return;}
     var b=t.closest('[data-act]');if(b){act(b.dataset.act);}
   });
 
@@ -3342,41 +4490,88 @@
     document.getElementById('putMask').hidden=false;
   }
   function putDate(){return (document.querySelector('#putDates .on')||{}).dataset?document.querySelector('#putDates .on').dataset.putdate:(state.cal.cursor||todayS());}
+  /* ---- 卡片调用统一排期：复用编辑节点弹窗（openModal add + saveModal 同一套表单/校验/保存），卡片信息预填 ---- */
+  function openCardPlace(cardId, preset){
+    preset=preset||{};
+    var card=null;state.dayCards.forEach(function(c){if(c.id===cardId)card=c;});
+    if(!card){toast('卡片不存在或已删除');return;}
+    openModal('add',null,branchOfLine(card.line||'personal'),{
+      cardId:card.id,title:card.t,time:card.time||'',
+      slot:preset.slot||card.slot||'',
+      date:preset.date||state.cal.cursor||todayS(),
+      line:card.line||'personal',
+      freq:'',layer:'daily',role:'detail'
+    });
+  }
+  /* ---- 从卡片库选择弹窗：点板块按钮弹出，点卡片直接排进该板块 ---- */
+  function openCardPick(slot){
+    ensureCal();
+    pickSlot=slot||'';
+    document.getElementById('pickTitle').textContent='从卡片库选择';
+    document.getElementById('pickHint').textContent=slot
+      ?('点一张动作卡，直接排进「'+slotName(slot)+'」板块；次数已排满的卡会先询问。')
+      :'点一张动作卡排进今天。';
+    var h='',total=0;
+    DAY_CATS.forEach(function(cat){
+      var list=state.dayCards.filter(function(c){return (c.cat||'')===cat;});
+      if(!list.length)return;
+      total+=list.length;
+      h+='<div class="pickgrp"><h6>'+esc(cat)+'</h6><div class="pickrow">';
+      h+=list.map(function(c){
+        var q,u;if(cardTrack(c)==='new-plan'){q=cardQuotaOf(c,state.cal.cursor);u=q?cardPlanUsed(c,state.cal.cursor):0;}else{q=cardQty(c);u=cardUsed(c.id,state.cal.cursor);} /* S2: 徽标按轨道取口径 */
+        var badge=q?'<span class="qty'+(u>=q?' full':'')+'">'+u+'/'+q+'</span>':'';
+        return '<button class="pickcard" data-pickcard="'+esc(c.id)+'"><b>'+esc(c.t)+'</b>'+(c.time?'<small>'+esc(c.time)+'</small>':'')+badge+'</button>';
+      }).join('');
+      h+='</div></div>';
+    });
+    if(!total)h='<div class="pickempty">卡片库还是空的。先去底部「卡片库」页新建几张日动作卡，再回来选。</div>';
+    document.getElementById('pickBody').innerHTML=h;
+    document.getElementById('pickMask').hidden=false;
+  }
   function doPut(slot){
     if(!putCtx)return;
     var date=putCtx.kind==='T'?(state.cal.cursor||todayS()):putDate();
     if(putCtx.kind==='W')placeWeekCard(putCtx.id,date);
-    else if(putCtx.kind==='D')placeDayCard(putCtx.id,date,slot);
+    else if(putCtx.kind==='D'){var dId=putCtx.id,dSlot=slot;document.getElementById('putMask').hidden=true;putCtx=null;openCardPlace(dId,{date:date,slot:dSlot});return;}
     else assignThemeSlot(putCtx.id,slot);
     document.getElementById('putMask').hidden=true;putCtx=null;
   }
 
   /* 卡片拖放：拖到日历格子 / 时段格；任务行拖到其他时段；清单行拖动排序 */
+  var dragKind=''; /* 当前拖拽类型：T 主题 / W 周卡 / D 日卡 / R 已排事项 / P 计划行 */
   document.addEventListener('dragstart',function(e){
+    dragKind='';
     var tf=e.target.closest&&e.target.closest('[data-tfrow]');
-    if(tf){e.dataTransfer.setData('text/plain','T:'+tf.dataset.tfrow);e.dataTransfer.effectAllowed='copy';return;}
+    if(tf){dragKind='T';e.dataTransfer.setData('text/plain','T:'+tf.dataset.tfrow);e.dataTransfer.effectAllowed='copy';return;}
     var c=e.target.closest&&e.target.closest('[data-wcard]');
-    if(c){e.dataTransfer.setData('text/plain','W:'+c.dataset.wcard);e.dataTransfer.effectAllowed='copy';return;}
+    if(c){dragKind='W';e.dataTransfer.setData('text/plain','W:'+c.dataset.wcard);e.dataTransfer.effectAllowed='copy';return;}
     var d=e.target.closest&&e.target.closest('[data-dcard]');
-    if(d){e.dataTransfer.setData('text/plain','D:'+d.dataset.dcard);e.dataTransfer.effectAllowed='copy';return;}
+    if(d){dragKind='D';e.dataTransfer.setData('text/plain','D:'+d.dataset.dcard);e.dataTransfer.effectAllowed='copy';return;}
     var rr=e.target.closest&&e.target.closest('[data-rid]');
-    if(rr){e.dataTransfer.setData('text/plain','R:'+rr.dataset.rid);e.dataTransfer.effectAllowed='move';rr.classList.add('dragging');return;}
+    if(rr){dragKind='R';e.dataTransfer.setData('text/plain','R:'+rr.dataset.rid);e.dataTransfer.effectAllowed='move';rr.classList.add('dragging');return;}
     var pr=e.target.closest&&e.target.closest('[data-planrow]');
-    if(pr){e.dataTransfer.setData('text/plain','P:'+pr.dataset.planlv+'|'+pr.dataset.planid);e.dataTransfer.effectAllowed='move';return;}
+    if(pr){dragKind='P';e.dataTransfer.setData('text/plain','P:'+pr.dataset.planlv+'|'+pr.dataset.planid);e.dataTransfer.effectAllowed='move';return;}
   });
   document.addEventListener('dragend',function(e){
+    dragKind='';document.querySelectorAll('.dropbefore,.dropafter').forEach(function(x){x.classList.remove('dropbefore','dropafter');});
     var d=e.target.closest&&e.target.closest('.dragging');
     if(d)d.classList.remove('dragging');
     document.querySelectorAll('.dragover').forEach(function(x){x.classList.remove('dragover');});
   });
-  var DROPSEL='[data-caldate],.rhy';
+  var DROPSEL='[data-caldate],.rhy,.rhybox[data-s],.schead[data-s]';
   function validDrop(el){return el;}
+  function clearIns(){document.querySelectorAll('.dropbefore,.dropafter').forEach(function(x){x.classList.remove('dropbefore','dropafter');});}
   document.addEventListener('dragover',function(e){
     if(!e.dataTransfer||!e.dataTransfer.types||Array.prototype.indexOf.call(e.dataTransfer.types,'text/plain')<0)return;
     var prow=e.target.closest&&e.target.closest('[data-planrow]');
     if(prow){e.preventDefault();e.dataTransfer.dropEffect='move';prow.classList.add('dragover');return;}
+    if(dragKind==='R'){
+      var rr=e.target.closest&&e.target.closest('.rhyrow[data-rid]');
+      if(rr){e.preventDefault();e.dataTransfer.dropEffect='move';clearIns();var rc=rr.getBoundingClientRect();rr.classList.add(e.clientY<rc.top+rc.height/2?'dropbefore':'dropafter');return;}
+    }
+    clearIns();
     var cell=validDrop(e.target.closest&&e.target.closest(DROPSEL));
-    if(cell){e.preventDefault();e.dataTransfer.dropEffect='copy';cell.classList.add('dragover');}
+    if(cell){e.preventDefault();e.dataTransfer.dropEffect=dragKind==='R'?'move':'copy';cell.classList.add('dragover');}
   });
   document.addEventListener('dragleave',function(e){
     var pr=e.target.closest&&e.target.closest('[data-planrow]');
@@ -3388,9 +4583,13 @@
     var raw=e.dataTransfer&&e.dataTransfer.getData?e.dataTransfer.getData('text/plain')||'':'';
     var prow=e.target.closest&&e.target.closest('[data-planrow]');
     if(prow&&raw.indexOf('P:')===0){e.preventDefault();prow.classList.remove('dragover');planReorder(raw.slice(2),prow);return;}
+    if(raw.indexOf('R:')===0){
+      var rr=e.target.closest&&e.target.closest('.rhyrow[data-rid]');
+      if(rr){e.preventDefault();clearIns();var rect=rr.getBoundingClientRect();reorderRow(raw.slice(2),rr,e.clientY<rect.top+rect.height/2);return;}
+    }
     var cell=validDrop(e.target.closest&&e.target.closest(DROPSEL));
     if(!cell)return;
-    e.preventDefault();cell.classList.remove('dragover');
+    e.preventDefault();cell.classList.remove('dragover');clearIns();
     var slot=cell.dataset.s||'';
     if(raw.indexOf('R:')===0){if(cell.dataset.s!==undefined)moveRowSlot(raw.slice(2),slot);return;}
     if(raw.indexOf('T:')===0){if(cell.dataset.s!==undefined)assignThemeSlot(raw.slice(2),slot);return;}
@@ -3456,13 +4655,8 @@
       return;
     }
     if(el.hasAttribute('data-planlv')&&el.hasAttribute('data-planid')){
-      var lv=el.getAttribute('data-planlv'),pid=el.getAttribute('data-planid');
-      lpShow(pos.x,pos.y,[
-        {t:'✎ 编辑清单项',fn:function(){openPlanEdit(lv,pid);}},
-        {t:'▲ 上移',fn:function(){planMove(lv,pid,-1);}},
-        {t:'▼ 下移',fn:function(){planMove(lv,pid,1);}},
-        {t:'✕ 删除清单项',d:1,fn:function(){if(confirm('删除这条清单项？已经排出去的任务不受影响。')){planEditCtx={lv:lv,id:pid};delPlanItem();}}}
-      ]);
+      /* 长按清单项 = 进入/退出清单编辑模式（默认清单模式无按钮） */
+      togglePlanEdit();
       return;
     }
     if(el.hasAttribute('data-wcard')){
@@ -3509,13 +4703,53 @@
   document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('[data-lp]'))e.preventDefault();});
 
   /* ---- 长按/拖拽配套动作 ---- */
+  /* 当日事项排序键：有时间→时间分钟数（按时间排，数值不动）；没时间→手动位置值 ord（默认沉底） */
+  function tminOf(t){var p=(t||'').split(':');return p.length===2&&/^\d+$/.test(p[0])&&/^\d+$/.test(p[1])?(+p[0])*60+(+p[1]):null;}
+  function setRowOrd(n,k,ord){
+    if(n.rule&&n.rule.type!=='once'){if(!n.exc)n.exc={};var o=n.exc[k]||{};o.ord=ord;n.exc[k]=o;}
+    else n.ord=ord;
+  }
+  function rowOrd(n,k){
+    if(n.rule&&n.rule.type!=='once'){var e=(n.exc||{})[k];return e&&typeof e.ord==='number'?e.ord:null;}
+    return typeof n.ord==='number'?n.ord:null;
+  }
+  var NO_TIME_ORD=100000; /* 没手动排过位置 → 沉底，与旧「99:99」行为一致 */
+  function rowSortVal(n,k){
+    var t=effective(n,k).time,tm=tminOf(t);
+    if(tm!==null)return tm;
+    var o=rowOrd(n,k);return o===null?NO_TIME_ORD:o;
+  }
+  /* 手动换序：只对「没时间」的当日事项生效，改位置值、绝不写时间 */
+  function reorderRow(id,targetRow,before){
+    if(id===targetRow.dataset.rid)return;
+    var f=find(id),tf=find(targetRow.dataset.rid);if(!f||!tf)return;
+    var k0=state.cal.cursor,n=f.node;
+    if(effective(n,k0).time){toast('这条有时间，按时间自动排；要换位置请先清掉时间');return;}
+    var rows=[].slice.call(targetRow.parentNode.querySelectorAll('.rhyrow[data-rid]'));
+    var ti=-1;rows.forEach(function(r,i){if(r.dataset.rid===targetRow.dataset.rid)ti=i;});
+    if(ti<0)return;
+    var seq=rows.map(function(r){var q=find(r.dataset.rid);return q?{id:r.dataset.rid,val:rowSortVal(q.node,k0),self:r.dataset.rid===id}:null;}).filter(Boolean);
+    var anchor=before?ti:ti+1,prevV=null,nextV=null;
+    for(var i=anchor-1;i>=0;i--){if(seq[i].self)continue;if(seq[i].val>=NO_TIME_ORD||seq[i].val<NO_TIME_ORD){prevV=seq[i].val;break;}}
+    for(var j=anchor;j<seq.length;j++){if(seq[j].self)continue;if(seq[j].val<NO_TIME_ORD||seq[j].val>=NO_TIME_ORD){nextV=seq[j].val;break;}}
+    var ord;
+    if(prevV!==null&&nextV!==null)ord=(prevV+nextV)/2;
+    else if(prevV!==null)ord=prevV+1;
+    else if(nextV!==null)ord=nextV-1;
+    else ord=NO_TIME_ORD-1;
+    setRowOrd(n,k0,ord);
+    var sk=(effective(n,k0).slot||'');if(sk)slotOpenSet(sk,true); /* 保持展开，不收缩 */
+    save();renderCalendar();
+    toast('已换位置，时间保持空白');
+  }
   function moveRowSlot(id,slot){
     var f=find(id);if(!f)return;
     var n=f.node,k0=state.cal.cursor;
     if(n.rule&&n.rule.type!=='once'){if(!n.exc)n.exc={};var o=n.exc[k0]||{};o.slot=slot;n.exc[k0]=o;}
     else n.slot=slot;
+    if(slot)slotOpenSet(slot,true); /* 目标板块保持展开，不收缩 */
     save();renderCalendar();
-    var si=slotInfo(slot);toast('已移到「'+(si?si.n:'未定时段')+'」');
+    var si=slotInfo(slot);toast('已移到「'+(si?si.n:'未定时段')+'」（时间不变）');
   }
   function skipRowToday(id){
     var f=find(id);if(!f)return;
@@ -3654,6 +4888,13 @@
       case 'undo-clean':undoClean();break;
       case 'route':routeIdea();break;
       case 'go-calendar':setView('calendar');break;
+      case 'close-plan':document.getElementById('planMask').hidden=true;break;
+      case 'open-cardlib':
+        setView('calendar');ensureCal();state.cal.libDrawerOpen=true;save();renderCalendar();
+        setTimeout(function(){var b=document.getElementById('libDrawer');if(b)b.scrollIntoView({behavior:'smooth',block:'start'});},80);break;
+      case 'open-inbox':
+        setView('calendar');ensureCal();state.cal.inboxOpen=true;save();renderCalendar();
+        setTimeout(function(){var b=document.getElementById('inboxBox');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});},80);break;
       case 'open-search':openSearch();break;
       case 'hist':renderHist();document.getElementById('histMask').hidden=false;break;
       case 'cfg-lines':openCfg('lines');break;
@@ -3788,6 +5029,8 @@
 
   /* 手机排入弹窗按钮 */
   document.getElementById('putClose').onclick=function(){document.getElementById('putMask').hidden=true;putCtx=null;};
+  document.getElementById('pickClose').onclick=function(){document.getElementById('pickMask').hidden=true;pickSlot='';};
+  document.getElementById('pickMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;pickSlot='';}});
   document.getElementById('putMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;putCtx=null;}});
   /* 首次启动：显示数据迁移提示（只显示一次） */
   try{if(!localStorage.getItem('lifeTree.tipSeen'))document.getElementById('firstTip').hidden=false;}catch(e){}
@@ -3811,16 +5054,28 @@
 
   document.getElementById('peClose').onclick=function(){document.getElementById('planEditMask').hidden=true;planEditCtx=null;};
   document.getElementById('peSave').onclick=savePlanEdit;
-  document.getElementById('peDel').onclick=function(){if(planEditCtx&&confirm('删除这条清单项？已经排出去的任务不受影响。'))delPlanItem();};
+  document.getElementById('peArch').onclick=togglePlanArch;
+  document.getElementById('peDel').onclick=function(){if(planEditCtx){var c={lv:planEditCtx.lv,id:planEditCtx.id};document.getElementById('planEditMask').hidden=true;planEditCtx=null;openPlanDel(c.lv,c.id);}};
+  document.getElementById('pdClose').onclick=function(){document.getElementById('planDelMask').hidden=true;planDelCtx=null;};
+  document.getElementById('pdCancel').onclick=function(){document.getElementById('planDelMask').hidden=true;planDelCtx=null;};
+  document.getElementById('pdKeep').onclick=function(){doPlanDel(true);};
+  document.getElementById('pdDelAll').onclick=function(){doPlanDel(false);};
+  document.getElementById('planDelMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;planDelCtx=null;}});
   document.getElementById('planEditMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;planEditCtx=null;}});
   document.getElementById('ppCancel').onclick=function(){document.getElementById('planPlaceMask').hidden=true;planPlaceCtx=null;};
   document.getElementById('ppSave').onclick=savePlanPlace;
+  /* D3 子项弹窗接线 */
+  document.getElementById('suClose').onclick=function(){document.getElementById('subEditMask').hidden=true;subEditCtx=null;};
+  document.getElementById('suSave').onclick=saveSubEdit;
+  document.getElementById('suToggle').onclick=toggleSubItem;
+  document.getElementById('suDel').onclick=delSubItem;
+  document.getElementById('subEditMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;subEditCtx=null;}});
   document.getElementById('planPlaceMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;planPlaceCtx=null;}});
   document.getElementById('schClose').addEventListener('click',function(){document.getElementById('schMask').hidden=true;schCtx=null;});
   document.getElementById('schSave').addEventListener('click',saveSchedule);
   document.getElementById('schOff').addEventListener('click',cancelSchedule);
   document.getElementById('schMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;schCtx=null;}});
-  state=load();ensureCal();migratePlanner();migrateRules();migrateInbox();migrateRoles();planMigrate();crumbIds=['root'];renderAll();setView('calendar');save();
+  state=load();ensureCal();migratePlanner();migrateRules();migrateInbox();migrateRoles();planMigrate();seedDemoPlans();seedFlexCards();crumbIds=['root'];renderAll();setView('home');save();
 })();
 </script>
 </body>
