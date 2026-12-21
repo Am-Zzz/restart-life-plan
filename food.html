@@ -106,6 +106,7 @@
   .igedit .igfront .pn{cursor:default}
   .igedit .iggrip{color:#9BB48C;font-size:12px;flex:none;padding:0 1px}
   .igmask{position:fixed;inset:0;background:rgba(24,24,20,.34);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
+  #itemMask{z-index:75}
   .igmask .modal{max-width:340px;width:100%}
   .psub{font-size:10.5px;color:var(--muted);margin:8px 0 4px;padding-left:2px;letter-spacing:.3px}
   .grade{font-size:9px;border-radius:5px;padding:1px 5px;white-space:nowrap;flex:none}
@@ -135,14 +136,35 @@
   .meal.mode{background:#F2E9CE;color:#4C4326;cursor:default}
   .meal.empty{color:#A5A49D}
   .wtable{overflow-x:auto}
-  .modebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:11px}
-  .segmode{display:flex;background:#ECEBE5;border-radius:10px;padding:3px;gap:2px}
-  .segmode button{border:0;background:transparent;color:#77766F;font-size:11.5px;padding:7px 12px;border-radius:8px;cursor:pointer;font-family:inherit;min-height:34px;white-space:nowrap}
-  .segmode button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:600}
-  .modehint{border-radius:10px;padding:9px 12px;font-size:11px;margin-bottom:12px;line-height:1.75;border:1px solid #D8E4CE;background:#EFF4EA;color:#4B5E3E}
-  .modehint.random{border-color:#E6DCC9;background:#F7F1E4;color:#6B5A35}
-  .modehint b{color:var(--green2)}
-  .modehint.random b{color:#8A6B28}
+  /* 菜系生成区：两卡片·两列胶囊·浅色标题条·抽屉展开收起（沿用主题色） */
+  .cuisine-wrap{margin-bottom:13px}
+  .cuisine-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+  .cuisine-hd b{font-size:13px;font-weight:650}
+  .cuisine-hd .tip{font-size:10.5px;color:var(--muted)}
+  .cuisine-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.cuisine-grid{grid-template-columns:1fr}}
+  .cui-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .cui-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;cursor:pointer;user-select:none}
+  .cui-head.g1{background:var(--greenbg)}
+  .cui-head.g2{background:var(--beige)}
+  .cui-head .ct{font-size:12px;font-weight:700}
+  .cui-head.g1 .ct{color:var(--greeni)}
+  .cui-head.g2 .ct{color:var(--beigei)}
+  .cui-head .cs{font-size:10px;opacity:.78;display:block;font-weight:400;line-height:1.5}
+  .cui-arrow{font-size:15px;line-height:1;transition:transform .18s}
+  .cui-card.closed .cui-arrow{transform:rotate(180deg)}
+  .cui-body{padding:11px 12px 12px}
+  .cui-card.closed .cui-body{display:none}
+  .cui-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cui-pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 6px;font-size:11.5px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);min-height:34px;position:relative}
+  .cui-pill.on{background:var(--greenbg);border-color:#B9D0AE;color:var(--green);font-weight:600}
+  .cui-card.g2 .cui-pill.on{background:var(--beige);border-color:#D8C39E;color:var(--beigei)}
+  .cui-pill.disabled{opacity:.5;border-style:dashed;cursor:default}
+  .cui-x{display:inline-block;margin-left:5px;color:#A24A3E;font-size:12px;line-height:1;vertical-align:middle}
+  .cui-note{font-size:10px;color:var(--muted);margin-top:9px;line-height:1.7}
+  .cui-note.warn{color:#9A5B23}
+  .cui-add{display:inline-block;margin-top:9px;font-size:10.5px;color:var(--green2);cursor:pointer;border:1px dashed #B9D0AE;border-radius:8px;padding:4px 9px;background:#fff;font-family:inherit}
+  .cui-add.g2{color:var(--beigei);border-color:#D8C39E}
   .shoprow{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff}
   .shoprow input{margin-top:3px;accent-color:var(--green);width:16px;height:16px}
   .shoprow .sx{flex:1}
@@ -189,6 +211,18 @@
   .fld input:focus,.fld textarea:focus{border-color:#9FB89E}
   .fld textarea{resize:vertical;min-height:52px}
   .mact{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+  /* 菜品主要食材 · 食材库选择器 */
+  .ingsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;min-height:20px}
+  .ischip{display:inline-flex;align-items:center;gap:5px;background:#E1ECD9;color:#1C4B3A;border:1px solid #C7D9BE;border-radius:8px;padding:4px 7px;font-size:12px}
+  .isx{border:none;background:none;color:#5A6B52;font-size:14px;line-height:1;cursor:pointer;padding:0 1px}
+  .isempty{font-size:11px;color:var(--muted)}
+  .ingsel-sug{margin-top:6px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+  .ingsel-sug:empty{display:none}
+  .isopt{display:flex;align-items:center;justify-content:space-between;width:100%;border:none;border-bottom:1px solid #F0EEE7;background:#fff;padding:9px 11px;font-size:12.5px;font-family:inherit;color:var(--ink);cursor:pointer;text-align:left}
+  .isopt:last-child{border-bottom:none}
+  .isopt small{color:var(--muted);font-size:10.5px}
+  .isopt.isnew{color:#1C4B3A;background:#F4F8EF;font-weight:500}
+  .isopt:hover{background:#F7FAF4}
   .picklist{display:grid;grid-template-columns:1fr 1fr;gap:7px}
   .pick{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 10px;font-size:12px;cursor:pointer;text-align:left;font-family:inherit;min-height:42px}
   .pick:hover{border-color:#9FB89E;background:#F7FAF4}
@@ -221,12 +255,548 @@
   .inggroup{margin-bottom:14px}
   .inggroup h3{margin:0 0 7px;font-size:12.5px;color:#4A3A28}
   .inggroup h3 small{color:#8A8983;font-weight:400}
+
+  /* ===== 外观升级 2026-12-12 · 只改视觉，不动功能/交互/数据 ===== */
+  :root{
+    --u-line:#E7E3D8;--u-soft:#FAF8F2;--u-green:#1C4B3A;
+    --u-green-soft:#EAF1E6;--u-shadow:0 6px 20px rgba(40,38,28,.055)
+  }
+  .top h1{font-size:20px;letter-spacing:.2px}
+  .top h1::before{content:"";display:inline-block;width:5px;height:18px;background:var(--u-green);border-radius:3px;margin-right:9px;vertical-align:-2px}
+  .tabs{background:#EFEDE6;padding:4px;border-radius:13px}
+  .tabs button{padding:9px 14px}
+  .tabs button.on{box-shadow:0 2px 8px rgba(28,75,58,.14);color:var(--u-green)}
+  .panel{border-radius:20px;box-shadow:var(--u-shadow);padding:18px}
+  .bar h2{font-size:15px}
+  .note{background:var(--u-soft);border:1px solid var(--u-line);border-left:3px solid #B9CFAB;border-radius:10px;padding:10px 13px;font-size:11px;line-height:1.75;margin-bottom:14px}
+  .btn{border-radius:9px}
+  /* 食材库 · 收纳盒 + 分组卡 */
+  .mybox{background:#F4F8EF;border:1px solid #CFE0C2;border-radius:15px;padding:14px 15px;box-shadow:inset 0 1px 0 #fff}
+  .mybox .myhead h3{font-size:14px}
+  .mcat{background:#E4EFDA;color:#3B5B2E;border-radius:6px}
+  .pantrycat,.inggroup{background:#fff;border:1px solid var(--u-line);border-radius:13px;padding:10px 12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(40,38,28,.03)}
+  .pantrycat h3,.inggroup h3{font-size:13px;color:var(--u-green);padding:2px 0 8px;border-bottom:1px solid var(--u-line);margin-bottom:8px}
+  .catcnt,.catnum{background:#EDF1E7;color:#6B7A5E;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:400}
+  .psub{font-size:11px;color:#7C846F;background:#F1F4EC;border-radius:6px;padding:2px 9px;display:inline-block;margin:8px 0 6px}
+  .prow{background:#FCFBF7;border:1px solid #E7E4DA;border-radius:9px;padding:8px 10px;margin-bottom:6px;transition:border-color .15s,background .15s}
+  .prow:hover{border-color:#B9CFAB;background:#F7FAF3}
+  .prow .pn{font-size:13px;font-weight:500}
+  .grade{border-radius:5px;font-weight:600}
+  .nb{border-radius:6px}
+  /* 食材库 · 数据卡片（2026-12-18）：纯静态属性，浅底深绿节制 */
+  .ingcard-cat{margin-bottom:18px}
+  .ingcard-cat-hd{font-size:12.5px;font-weight:600;color:var(--u-green);margin-bottom:9px;padding-bottom:6px;border-bottom:1px solid var(--u-line)}
+  .ingcard-cat-hd span{color:#9A9992;font-weight:400}
+  .ingcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .ingcard{background:#fff;border:1px solid var(--u-line);border-radius:13px;padding:12px 12px 10px;cursor:pointer;transition:border-color .16s,box-shadow .16s,transform .16s;box-shadow:0 2px 8px rgba(40,38,28,.03)}
+  .ingcard:hover{border-color:#AFC9A0;box-shadow:0 6px 18px rgba(40,38,28,.08);transform:translateY(-2px)}
+  .ingcard-top{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .ingcard-nm{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .ingcard-nm b{font-size:14px;color:#23342A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ingcard-nm span{font-size:10.5px;color:#9A9992}
+  .ingcard-rows{border-top:1px dashed #E7E4DA;padding-top:7px}
+  .ingcard-rows>div{display:flex;justify-content:space-between;font-size:11px;line-height:1.9}
+  .ingcard-rows>div span{color:#8A8890}
+  .ingcard-rows>div b{color:#4C5A47;font-weight:500}
+  .ingcatnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+  .ingcatnav .icn{border:1px solid var(--u-line);background:#fff;color:#5B6656;border-radius:999px;padding:5px 11px;font-size:11.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .ingcatnav .icn span{color:#A6A49B;margin-left:2px}
+  .ingcatnav .icn.on{background:var(--u-soft);border-color:#9EBE8C;color:var(--u-green);font-weight:600}
+  .ingcatnav .icn.on span{color:#7A9A68}
+  /* 菜品库 · 菜谱卡 */
+  .dishgrid{gap:12px}
+  .dish{border:1px solid var(--u-line);border-radius:14px;padding:13px 14px;box-shadow:0 2px 9px rgba(40,38,28,.04);transition:border-color .16s,box-shadow .16s,transform .16s;min-height:114px}
+  .dish:hover{border-color:#AFC9A0;box-shadow:0 7px 20px rgba(40,38,28,.09);transform:translateY(-2px)}
+  .dish .nm{font-size:14px;color:#23342A;padding-right:48px}
+  .dish .ig{background:var(--u-soft);border-radius:8px;padding:5px 9px;margin-top:9px;margin-right:52px;font-size:11px}
+  .dish .tm{margin-top:8px}
+  .dish .ed{border:1px solid #CFE0C2;border-radius:7px;padding:2px 9px;background:#F4F8EF}
+  .chip{border-radius:8px}
+  /* 菜品库 · 四维浏览：维度切换 + 类型胶囊 + 单列分组 */
+  .dimseg{display:flex;gap:5px;background:#ECEBE5;border-radius:10px;padding:3px;margin-bottom:11px;overflow-x:auto}
+  .dimseg button{flex:0 0 auto;border:0;background:transparent;color:#77766F;font-size:11.5px;padding:7px 13px;border-radius:8px;cursor:pointer;font-family:inherit;min-height:34px;white-space:nowrap}
+  .dimseg button.on{background:#1C4B3A;color:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .dishfilter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+  .dishfilter .chip{flex:0 0 auto}
+  .dhgroup{margin-bottom:16px}
+  .dhgroup h3{font-size:12.5px;color:#2E5E45;margin:2px 0 9px;font-weight:650;padding-left:2px}
+  .dhgroup h3 small{font-size:10.5px;color:#9B9A93;font-weight:400;margin-left:5px}
+  #dishGrid{grid-template-columns:1fr !important;gap:8px}
+  .dish{min-height:0;padding:10px 12px}
+  .dish .nm{padding-right:150px}
+  .tp-汤羹{background:#DDE8F3;color:#2C4054}.tp-饮品{background:#EAF3DE;color:#37521F}.tp-甜品{background:#FBEAF0;color:#8A3550}
+  .tp-家常{background:#F1EFE8;color:#5F5E5A}.tp-西餐{background:#F2E9CE;color:#4C4326}.tp-轻食{background:#E1F5EE;color:#0F6E56}.tp-快手{background:#FAEEDA;color:#854F0B}.tp-小吃{background:#FAECE7;color:#993C1D}.tp-融合菜{background:#EEEDFE;color:#534AB7}
+  /* 冰箱与库存 · 冰箱框架 */
+  .fridge-case{position:relative;background:linear-gradient(180deg,#F8FBFC,#EEF3F6);border:2px solid #D6E1E8;border-radius:20px;padding:14px 14px 16px;box-shadow:0 8px 26px rgba(40,60,75,.09),inset 0 2px 0 #fff}
+  .fridge-case::before{content:"";position:absolute;top:9px;right:17px;width:5px;height:36px;background:#C4D3DC;border-radius:4px;box-shadow:0 0 0 1px #B4C6D1}
+  .fridge-hd{display:flex;align-items:center;gap:8px;margin:2px 0 9px;padding:6px 12px;border-radius:9px;font-size:12px}
+  .fridge-hd+.fridge-grid+.fridge-hd{margin-top:16px}
+  .cold-hd{background:#E4F0F7;color:#2C4054}
+  .frozen-hd{background:#E8E8F5;color:#433553}
+  .fridge-hdtitle{font-weight:600}
+  .fridge-hdsub{font-weight:400;opacity:.72;font-size:11px}
+  .fridge-hd[data-fold]{cursor:pointer;user-select:none}
+  .fold-arrow{margin-left:auto;font-size:13px;opacity:.7}
+  .fridge{display:block;margin-bottom:4px}
+  .fridge-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .zslot{position:relative;overflow:hidden;border-radius:11px;padding:10px 12px;box-shadow:0 2px 7px rgba(40,60,75,.05)}
+  .zslot::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:#BFD8E6}
+  .zslot.cold{background:#fff;border:1px solid #D8E6EE}
+  .zslot.frozen{background:#fff;border:1px solid #DDE0EF}
+  .zslot.frozen::before{background:#C9C8E8}
+  .zslot .zh{font-size:12px;font-weight:600}
+  .zslot .zu{font-size:10px;min-height:24px}
+  .zslot .zc{font-size:10.5px;border-top:1px dashed #DDE4E9;padding-top:6px;margin-top:6px}
+  .prio{border-radius:13px;box-shadow:0 2px 9px rgba(140,110,40,.05)}
+  .prio .pit{background:#fff}
+  /* 单品食材卡 · 日期区（2026-12-13）*/
+  .fc-card{display:block;padding:0}
+  .fc-head{display:flex;align-items:center;gap:8px;padding:9px 10px;cursor:pointer;user-select:none}
+  .fc-head .pn{flex:0 1 auto;min-width:0}
+  .fc-head .fc-caret{margin-left:auto;color:#9FB89E;font-size:12px;flex:none}
+  .fc-exp{font-size:10px;border-radius:6px;padding:2px 7px;white-space:nowrap;flex:none}
+  .fc-exp.fc-bad{background:#FAECE7;color:#993C1D}
+  .fc-exp.fc-mid{background:#FAEEDA;color:#854F0B}
+  .fc-exp.fc-keep{background:#EAF3DE;color:#3B6D11}
+  .fc-exp.fc-long{background:#F1EFE8;color:#77766F}
+  .fc-meta{font-size:10px;color:#8A8983;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;flex:none}
+  .fc-detail{border-top:1px dashed var(--u-line);background:#FCFBF7;padding:10px 12px 8px}
+  .fc-fld{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .fc-lb{font-size:11px;color:#7C846F;width:56px;flex:none}
+  .fc-fld input,.fc-inline input{border:1px solid var(--u-line);border-radius:7px;padding:6px 8px;font-size:12px;font-family:inherit;background:#fff;min-height:32px;color:var(--ink)}
+  .fc-fld input[type=text],.fc-fld input:not([type]),.fc-inline input:not([type]){flex:1;min-width:0}
+  .fc-inline{font-size:11px;color:#5F5E5A}
+  .fc-inline input[type=number]{width:64px}
+  .fc-inline input[type=date]{width:150px}
+  .fc-expbox{flex:1;min-width:0}
+  .fc-tri{display:flex;gap:5px;margin-bottom:7px;flex-wrap:wrap}
+  .fc-tri button{border:1px solid var(--u-line);background:#fff;color:#77766F;border-radius:7px;font-size:11px;padding:5px 9px;cursor:pointer;font-family:inherit;min-height:28px}
+  .fc-tri button.on{background:#EAF1E6;color:#27500A;border-color:#9FB89E;font-weight:600}
+  .fc-hint{font-size:10.5px;color:#8A8983;line-height:1.6}
+  .fc-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--u-line);padding-top:7px;margin-top:2px}
+  .fc-foot span{font-size:10px;color:#A8A79F}
+  .fc-del{border:0;background:none;color:#A04343;font-size:11px;cursor:pointer;font-family:inherit;padding:3px 6px}
+  .fc-ops{display:flex;align-items:center;gap:8px;padding:0 10px 9px}
+  .fc-ops .locsel{max-width:130px;flex:0 1 auto}
+  .fc-ops .seg3{margin-left:auto}
+  @media(max-width:600px){.fc-head{flex-wrap:wrap}.fc-meta{max-width:none;flex:1 1 100%;padding-left:2px}.fc-ops{flex-wrap:wrap}.fc-ops .seg3{margin-left:0}}
+  /* 区域详情页 · 定稿单品卡（四行看懂 / 详情收起 / 卡片留白区分） */
+  #zoneList .zc-card{border:1px solid var(--u-line);border-radius:12px;background:#fff;margin-bottom:14px;overflow:hidden}
+  #zoneList .zc-card.open{border-color:#BED3B3}
+  .zc-head{padding:13px 14px 0;cursor:pointer;user-select:none}
+  .zc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .zc-name{font-size:15px;font-weight:600;color:#3B3A35}
+  .zc-badge{font-size:11px;border-radius:6px;padding:3px 8px;white-space:nowrap;flex:none}
+  .zc-badge.zc-bad{background:#FAECE7;color:#993C1D}
+  .zc-badge.zc-mid{background:#FAEEDA;color:#854F0B}
+  .zc-badge.zc-keep{background:#EAF3DE;color:#3B6D11}
+  .zc-badge.zc-long{background:#F1EFE8;color:#77766F}
+  .zc-sub{font-size:12px;color:#8A8983;line-height:1.6;margin-top:4px}
+  .zc-expand{border-top:0.5px dashed var(--u-line);margin-top:10px;padding:9px 0 10px;text-align:center;font-size:11px;color:#639922}
+  .zc-detail{border-top:0.5px solid var(--u-line);background:#FCFBF7;padding:12px 14px 10px}
+  .zc-fld{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .zc-lb{font-size:11px;color:#7C846F;width:58px;flex:none}
+  .zc-fld input,.zc-inline input{border:1px solid var(--u-line);border-radius:7px;padding:6px 8px;font-size:12px;font-family:inherit;background:#fff;min-height:32px;color:var(--ink)}
+  .zc-fld input:not([type=date]):not([type=number]){flex:1;min-width:0}
+  .zc-inline{font-size:11px;color:#5F5E5A}
+  .zc-inline input[type=number]{width:66px}
+  .zc-inline input[type=date]{width:150px}
+  .zc-expbox{flex:1;min-width:0}
+  .zc-tri{display:flex;gap:6px;margin-bottom:7px;flex-wrap:wrap}
+  .zc-tri button{border:1px solid var(--u-line);background:#fff;color:#77766F;border-radius:7px;font-size:11px;padding:5px 10px;cursor:pointer;font-family:inherit;min-height:28px}
+  .zc-tri button.on{background:#EAF1E6;color:#27500A;border-color:#9FB89E;font-weight:600}
+  .zc-hint{font-size:10.5px;color:#8A8983;line-height:1.6}
+  .zc-fld .locsel{flex:1;min-width:0;max-width:none}
+  .zc-acts{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--u-line);padding-top:9px;margin-top:2px}
+  .zc-edit{border:0;background:none;color:#3B6D11;font-size:11px;cursor:pointer;font-family:inherit;padding:3px 0}
+  .zc-del{border:0;background:none;color:#A04343;font-size:11px;cursor:pointer;font-family:inherit;padding:3px 0}
+  .zc-tip{font-size:10px;color:#A8A79F;text-align:center;margin-top:7px}
+  /* 冰箱库存 · 分区清单式（2026-12-14 效果图定稿） */
+  .statbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+  .statbar .sb{background:#F4F7F1;border-radius:12px;padding:11px 6px;text-align:center;border:1px solid #E7EEE0}
+  .statbar .sb.warn{background:#FFF6E9;border-color:#F3E3C8}
+  .statbar .sb.danger{background:#FDEFEA;border-color:#F3DCD2}
+  .statbar .sb .n{font-size:19px;font-weight:650;color:var(--green);line-height:1.2}
+  .statbar .sb.warn .n{color:#B9741B}
+  .statbar .sb.danger .n{color:#B24A32}
+  .statbar .sb .lb{font-size:10px;color:#7C8375;margin-top:2px}
+  .prio.slim{background:#FFF9EE;border:1px solid #F2E6CD;border-radius:10px;padding:8px 11px;font-size:11px;color:#8A6B28;margin:0 0 12px;line-height:1.5}
+  .fridge-zonelist .zbox{border:1px solid #E2E9DF;border-radius:15px;margin-bottom:13px;overflow:hidden;background:#FBFCF9}
+  .zbox .zbox-hd{display:flex;align-items:center;gap:8px;padding:11px 13px;background:#EAF2EC;cursor:pointer;user-select:none}
+  .zbox .zbox-hd.frozen-hd{background:#EBEEF7}
+  .zbox .zbox-hd .snow{font-size:14px;color:var(--green2)}
+  .zbox .zbox-hd.frozen-hd .snow{color:#4A5B8C}
+  .zbox .zbox-hd .t{font-size:13px;font-weight:600;color:var(--green)}
+  .zbox .zbox-hd.frozen-hd .t{color:#3B4C7C}
+  .zbox .zbox-hd .c{margin-left:auto;font-size:11px;color:#7C8375}
+  .zbox .zbox-hd .fold{font-size:12px;color:#9AA693;margin-left:4px}
+  .zbox .zbox-body{padding:10px 11px 12px}
+  .zr{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E7EBE2;border-radius:11px;padding:10px 11px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,transform .1s}
+  .zr:last-child{margin-bottom:0}
+  .zr:hover{border-color:#AFCE9E}
+  .zr:active{transform:scale(.995)}
+  .zr .zic{width:38px;height:38px;border-radius:10px;background:#F0F6EC;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+  .zr.frozen .zic{background:#EFF1F9}
+  .zr .zk{flex:1;min-width:0}
+  .zr .zk .kn{display:block;font-size:12.5px;font-weight:600;color:#2E3A2A;line-height:1.35}
+  .zr .zk .ku{display:block;font-size:10.5px;color:#8A9186;line-height:1.4;margin-top:1px}
+  .zr .zk .kp{display:block;font-size:10px;color:#A7ADA2;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .zr .zright{display:flex;align-items:center;gap:7px;flex:none}
+  .zr .zbadge{font-size:10px;border-radius:20px;padding:3px 9px;white-space:nowrap;background:#F1F4EE;color:#8A9186}
+  .zr .zbadge.has{background:#E4F2DC;color:#3B6D11}
+  .zr .zbadge.near{background:#FBEAD2;color:#A15A12}
+  .zr .zgo{font-size:11px;color:#B0B6AB}
+  .zgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .zgrid2 .zr{margin-bottom:0;flex-wrap:wrap;align-items:flex-start}
+  .zgrid2 .zr .zic{width:32px;height:32px;font-size:17px}
+  .zgrid2 .zr .zk{flex:1 1 calc(100% - 42px)}
+  .zgrid2 .zr .zright{flex:1 1 100%;justify-content:flex-end;margin-top:2px}
+  .zonemodal{max-width:460px;padding:0;overflow:hidden;display:flex;flex-direction:column;max-height:82vh}
+  .zonemodal .zhd{flex:none}
+  .zonemodal .zadd,.zonemodal .zfoot{flex:none}
+  .zonemodal .zone-add{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .zonemodal .zone-add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;font-family:inherit;background:#fff}
+  /* 区域页（第②层）：绿标题栏 + 建议框 + 紧凑清单行 */
+  .zhd{display:flex;align-items:center;justify-content:space-between;background:var(--u-green);color:#fff;padding:14px 16px;font-size:14px;font-weight:600}
+  .zhd button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:7px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+  .zsug{margin:12px 14px 0;background:#F7F8F4;border:1px solid var(--u-line);border-radius:11px;padding:10px 12px;font-size:12px;color:#5F5E5A;line-height:1.6;cursor:pointer;flex:none}
+  .zsug b{color:#3B3A35;font-weight:600}
+  .zsug-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .zsug-arrow{font-size:11px;color:#7C846F;white-space:nowrap;flex:none}
+  .zsug-body{margin-top:8px;padding-top:8px;border-top:1px dashed var(--u-line);font-size:11.5px;color:#6E7568}
+  .zsug .zsug-note{color:#9A9C93;font-size:11px;margin-top:4px}
+  .zlist{padding:12px 14px 4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;flex:1;min-height:0;overflow-y:auto}
+  .zrow{position:relative;background:#fff;border:1px solid var(--u-line);border-radius:11px;padding:11px 12px;cursor:pointer;transition:border-color .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;min-width:0;min-height:70px}
+  .zrow:active{border-color:#9FB89E}
+  .zrow.warn{background:#FFF8EE;border-color:#F0D9B4}
+  .zrow.danger{background:#FDF0ED;border-color:#EDC4BC}
+  .zic{display:inline-flex;width:20px;height:20px;vertical-align:middle;border-radius:6px;background:#EAF1E6;color:#3B6D11;align-items:center;justify-content:center;font-size:11px;font-weight:600;margin-right:5px}
+  .zrow.warn .zic{background:#FBEAD2;color:#A15A12}
+  .zrow.danger .zic{background:#F8DEDA;color:#A04343}
+  .zrow-name{font-size:13px;color:#3B3A35;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .zst{position:absolute;top:9px;right:9px;font-size:9.5px;font-weight:400;border-radius:20px;padding:2px 7px;background:#E4F2DC;color:#3B6D11}
+  .zst.mid{background:#FBEAD2;color:#A15A12}
+  .zst.bad{background:#F8DEDA;color:#A04343}
+  .zrow-exp{font-size:11px;margin-top:3px;color:#8A8983;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .zrow-qty{font-size:13px;margin-top:7px;color:#3B6D11;font-weight:600}
+  .zempty{grid-column:1/-1;text-align:center;color:#9A9C93;font-size:12px;padding:34px 12px;line-height:1.7}
+  .zadd{display:block;width:calc(100% - 28px);margin:2px 14px 0;border:1px dashed #9FB89E;background:#fff;color:#3B6D11;border-radius:11px;padding:11px;font-size:12px;cursor:pointer;font-family:inherit}
+  .zadd-choose{display:flex;gap:8px;margin:8px 14px 0}
+  .zadd-choose button{flex:1;border:1px solid var(--u-line);background:#fff;border-radius:11px;padding:10px 8px;font-size:12.5px;cursor:pointer;font-family:inherit;color:#3B3A35;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .zadd-choose button:first-child{color:#0F6E56;border-color:#9FE1CB;background:#F2FAF6}
+  .zadd-choose button:last-child{color:#185FA5;border-color:#B5D4F4;background:#F4F9FD}
+  .zadd-choose .zc-sub2{font-size:10px;opacity:.75;font-weight:400}
+  .pick-list{padding:10px 14px 14px;overflow-y:auto;flex:1;min-height:0}
+  .zonemodal #pickSearch{flex:none}
+  .pick-group{font-size:10.5px;color:#8A8983;margin:8px 0 6px}
+  .pick-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--u-line);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
+  .pick-row:active{border-color:#9FB89E}
+  .pick-row .pick-name{font-size:13px;color:#3B3A35;font-weight:600}
+  .pick-row .pick-note{flex:1;text-align:right;font-size:10.5px;color:#A8A79F}
+  .pick-row.inzone .pick-note{color:#A15A12}
+  .pick-row .pick-go{width:22px;height:22px;flex:none;border-radius:50%;background:#EAF3DE;color:#3B6D11;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .pick-empty{font-size:11.5px;color:#A8A79F;padding:8px 0;line-height:1.6}
+  .zsug-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .zsug-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #C0DD97;background:#fff;color:#3B6D11;border-radius:20px;padding:4px 10px;font-size:11.5px;cursor:pointer}
+  .zsug-chip i{font-style:normal;font-weight:600}
+  .it-iconrow{display:flex;align-items:center;gap:12px;padding:14px 0 12px;border-bottom:0.5px solid var(--u-line)}
+  .it-iconprev{width:52px;height:52px;flex:none;border-radius:12px;background:#EAF1E6;color:#3B6D11;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;overflow:hidden}
+  .it-iconinp{flex:1;min-width:0}
+  .it-iconinp input{width:100%;border:1px solid var(--u-line);border-radius:8px;padding:7px 9px;font-size:13px;font-family:inherit;background:#fff;min-height:34px;color:var(--ink);box-sizing:border-box}
+  .it-icontip{font-size:10.5px;color:#8A8983;line-height:1.5;margin-top:5px}
+  .it-locfix{font-size:12px;color:#5F5E5A}
+  .zfoot{font-size:11px;color:#A8A79F;text-align:center;padding:11px 14px 15px;line-height:1.6}
+  /* 单品食材卡编辑（第③层） */
+  .itemmodal{max-width:420px;padding:0;overflow:hidden}
+  #itemBody{padding:4px 16px 16px}
+  .it-fld{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:11px 0;border-bottom:0.5px solid var(--u-line)}
+  .it-fld>span{font-size:11px;color:#7C846F;width:60px;flex:none}
+  .it-fld input,.it-fld select{border:1px solid var(--u-line);border-radius:8px;padding:7px 9px;font-size:12px;font-family:inherit;background:#fff;min-height:32px;color:var(--ink);flex:1;min-width:90px}
+  .it-fld input[type=date]{flex:1}
+  .it-tri{display:flex;gap:6px;flex:1 1 100%;flex-wrap:wrap}
+  .it-tri button{border:1px solid var(--u-line);background:#fff;color:#77766F;border-radius:7px;font-size:11px;padding:5px 10px;cursor:pointer;font-family:inherit;min-height:28px}
+  .it-tri button.on{background:#EAF1E6;color:#27500A;border-color:#9FB89E;font-weight:600}
+  .it-inline{font-size:11px;color:#5F5E5A;flex:1 1 100%}
+  .it-inline input[type=number]{width:66px;border:1px solid var(--u-line);border-radius:7px;padding:6px 8px;font-family:inherit}
+  .it-inline input[type=date]{width:150px;border:1px solid var(--u-line);border-radius:7px;padding:6px 8px;font-family:inherit}
+  .it-hint{font-size:10.5px;color:#8A8983;line-height:1.6;flex:1 1 100%}
+  .it-nobuy{font-size:11px;color:#A8A79F;text-align:center;padding:12px 0 2px}
+  .it-acts{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+  .it-acts button{border:1px solid var(--u-line);background:#fff;color:#A04343;border-radius:9px;padding:9px 18px;font-size:12px;cursor:pointer;font-family:inherit}
+  .it-acts button.primary{background:var(--u-green);color:#fff;border-color:var(--u-green);flex:1}
+  /* 食材详情卡（第③层，参考图2）：顶部名称状态数量 + 左右对齐信息行 + 底部三操作 */
+  .detailmodal{max-width:420px;padding:0;overflow:hidden}
+  #detailBody{padding:15px 16px 16px}
+  .dt-hero{display:flex;gap:12px;align-items:center;padding:4px 0 13px;border-bottom:1px solid var(--u-line)}
+  .dt-pic{width:64px;height:64px;flex:none;border-radius:12px;background:#EAF1E6;color:#3B6D11;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600}
+  .dt-name{font-size:16px;font-weight:600;color:#3B3A35;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .dt-qty{font-size:12px;color:#8A8983;margin-top:5px}
+  .dt-info{padding:6px 0}
+  .dt-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:0.5px solid var(--u-line);font-size:12px}
+  .dt-line .k{color:#8A8983;flex:none}
+  .dt-line .v{color:#3B3A35;text-align:right}
+  .dt-acts{display:flex;gap:8px;margin-top:14px}
+  .dt-acts button{flex:1;border:1px solid var(--u-line);background:#fff;color:#5F5E5A;border-radius:9px;padding:10px 4px;font-size:12px;cursor:pointer;font-family:inherit;min-height:38px}
+  .dt-acts button.dt-del{color:#A04343;border-color:#E8C6C0}
+  .dt-nobuy{font-size:11px;color:#A8A79F;text-align:center;padding:11px 0 0}
+  @media(max-width:600px){.statbar{gap:5px}.statbar .sb .n{font-size:17px}.statbar .sb .lb{font-size:9px}.zgrid2{gap:6px}.zr{padding:9px}.zr .zic{width:32px;height:32px;font-size:16px}}
+  /* 每周菜单 · 表格美化（保持 table 结构不变） */
+  .wtable{border:1px solid var(--u-line);border-radius:14px;overflow:hidden;box-shadow:var(--u-shadow)}
+  .week th{background:var(--u-green);color:#fff;font-weight:500;padding:10px 8px;text-align:center}
+  .week td{padding:8px;border-color:#EDEAE0}
+  .week td.day{background:#F3F7EF;color:var(--u-green);font-weight:600;text-align:center;width:54px}
+  .meal{background:#F5F7F2;border:1px solid #E6EADF;border-radius:8px}
+  .meal:hover{background:#EAF1E4;border-color:#B9CFAB}
+  /* 采购清单 */
+  .shoprow{border-radius:11px;padding:10px 12px;box-shadow:0 2px 6px rgba(40,38,28,.03)}
+  .shoprow:hover{border-color:#B9CFAB}
+  .shoprow.done{background:#F7F7F3}
+  .stag,.locsel{border-radius:7px}
+
+  /* ================= 精简重构（界面层；数据/生成/采购逻辑零改动） ================= */
+  /* 砍① 食材库「我有的食材」重复展示 —— 只留添加入口，chips 隐藏（数据仍保留） */
+  #myIngChips,.mybox .mh,.mybox .myhead h3{display:none!important}
+  .mybox{padding:10px 12px!important;background:var(--greenbg)!important}
+  .mybox .myhead{margin:0}
+  /* 砍② 每周复盘 —— 界面隐藏（state.review 数据保留） */
+  #reviewBox{display:none!important}
+  /* 砍③ 顶部「关联日历」入口 —— 移进设置折叠区（renderHead 仍按 id 更新） */
+  .top p #mealDayHead{display:none!important}
+  /* 折叠块（原生 details，默认收起） */
+  details.foldnote,details.foldbox{border:1px solid var(--line);border-radius:11px;background:var(--u-soft);margin-bottom:13px;overflow:hidden}
+  details.foldnote>summary,details.foldbox>summary{cursor:pointer;padding:9px 13px;font-size:11.5px;color:var(--green2);font-weight:600;list-style:none;user-select:none;min-height:34px}
+  details.foldnote>summary::after,details.foldbox>summary::after{content:' ▾';float:right;color:var(--muted);font-weight:400}
+  details[open].foldnote>summary::after,details[open].foldbox>summary::after{content:' ▴'}
+  details.foldnote>summary::-webkit-details-marker,details.foldbox>summary::-webkit-details-marker{display:none}
+  details.foldnote .note{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
+  details.foldbox>div{padding:2px 13px 12px}
+  details.foldbox .sunday{margin-bottom:0}
+  /* 菜单主页标题与其它页统一用 .bar；按钮区独立成块 */
+  .weekentry{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:var(--greenbg);border:1px solid #CFE0C2;border-top:0;border-radius:0 0 12px 12px;margin-bottom:14px}
+  .weekentry button{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:10px;padding:11px 8px;font-size:13px;font-weight:650;cursor:pointer;font-family:inherit;min-height:48px}
+  .weekentry button.on{background:var(--green);color:#fff}
+  .weekentry button small{display:block;font-size:9.5px;font-weight:400;opacity:.8;margin-top:2px}
+  /* 采购快捷入口（明细下方） */
+  .toshop{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--greenbg);border:1px solid #B9D0AE;border-radius:11px;padding:12px 14px;margin-top:12px;cursor:pointer}
+  .toshop:hover{border-color:var(--green)}
+  .toshop b{color:var(--green);font-size:12.5px}
+  .toshop span{display:block;font-size:10px;color:var(--green2);margin-top:1px}
+  .toshop i{font-style:normal;color:var(--green);font-size:17px}
+  /* 菜单主页三入口卡（效果图统一外观：图标+标题+副标题+右箭头） */
+  .ecard{display:flex;align-items:center;gap:12px;border-radius:13px;padding:13px 13px;background:#fff;border:1px solid var(--line)}
+  .ecard.green{background:var(--greenbg);border-color:#B9D0AE}
+  .ecard .ec-ic{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center}
+  .ecard .ec-ic svg{width:27px;height:27px;color:var(--green)}
+  .ecard .ec-tx{flex:1;min-width:0}
+  .ecard .ec-tx b{display:block;font-size:13.5px;color:var(--ink);font-weight:700;line-height:1.3}
+  .ecard .ec-tx small{display:block;font-size:10.5px;color:#888D86;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ecard .ec-ar{font-size:20px;color:#B6BAB2;flex:none;font-style:normal;line-height:1}
+  details.ecard-fold{border:1px solid var(--line);border-radius:13px;background:#fff;margin-bottom:9px;overflow:hidden}
+  details.ecard-fold>summary{padding:13px 13px;display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;user-select:none;min-height:0;color:var(--ink);font-size:13.5px;font-weight:400}
+  details.ecard-fold>summary::after,details[open].ecard-fold>summary::after{content:none!important;float:none!important}
+  details.ecard-fold>summary::-webkit-details-marker{display:none}
+  details.ecard-fold>summary .ec-ic{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center}
+  details.ecard-fold>summary .ec-ic svg{width:27px;height:27px;color:var(--green)}
+  details.ecard-fold>summary .ec-tx{flex:1;min-width:0}
+  details.ecard-fold>summary .ec-tx b{display:block;font-size:13.5px;color:var(--ink);font-weight:700;line-height:1.3}
+  details.ecard-fold>summary .ec-tx small{display:block;font-size:10.5px;color:#888D86;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  details.ecard-fold>summary .ec-ar{font-size:20px;color:#B6BAB2;flex:none;font-style:normal;line-height:1}
+  details.ecard-fold>div{padding:4px 13px 13px}
+  .md-inline{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .md-inline .md-hint{font-size:10.5px;color:var(--muted);line-height:1.5}
+  /* 菜单主页空状态（灯泡提示，去虚线框） */
+  .wk-empty{display:flex;align-items:center;justify-content:center;gap:8px;padding:26px 10px 22px;color:var(--muted);font-size:12.5px}
+  .wk-empty svg{width:20px;height:20px;color:#E8A317;flex:none}
+  /* 菜单主页底部绿叶标语条 */
+  .week-foot{margin-top:14px;background:var(--greenbg);border-radius:13px;padding:17px 10px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+  .week-foot .leaf{width:66px;height:48px;flex:none}
+  .week-foot .leaf.r{transform:scaleX(-1)}
+  .week-foot .wm{display:flex;align-items:center;gap:7px;justify-content:center;flex:1}
+  .week-foot .wm span{font-size:13px;color:var(--green2);letter-spacing:.3px}
+  .week-foot .wm svg{width:15px;height:15px;flex:none;color:#E2573F}
+  /* 每周菜单页：标语条出血到面板边（面板 padding 18px），去掉四周白边 */
+  #tabWeek{overflow:hidden}
+  #tabWeek .week-foot{margin:14px -18px -18px;border-radius:0}
+  /* 冰箱 / 货架 存放切换 */
+  .locseg{display:flex;gap:8px;margin-bottom:13px}
+  .locseg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--muted);min-height:38px}
+  .locseg button.on{background:var(--greenbg);border-color:#B9D0AE;color:var(--green)}
+  .shelfzone .zr{border-left:3px solid #D8C39E}
+  /* 二级视图容器 */
+  .week-sub[hidden]{display:none!important}
+  /* 菜单工具条：随机菜单 / 食材菜单 双按钮 + 设置入口 */
+  .wkbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px;background:var(--greenbg);border:1px solid #CFE0C2;border-radius:12px;margin-bottom:14px;align-items:stretch;box-shadow:0 6px 16px rgba(27,77,60,.10)}
+  .wkbar .btn{border-radius:10px}
+  .wkbar-mode .modegen{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;line-height:1.25}
+  .wkbar-mode .modegen b{font-size:14px;font-weight:650}
+  .wkbar-mode .modegen small{font-size:10px;font-weight:400;opacity:.85}
+  .wkbar .wkgen{font-weight:650;background:var(--green);border-color:var(--green);color:#fff}
+  .wkbar .wkseticon{background:#fff;border-color:#B9D0AE;color:var(--green);white-space:nowrap;padding:0 15px;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center}
+  .wkbar .wkseticon svg{width:22px;height:22px}
+  .setmodal{max-width:440px;padding:0;overflow:hidden;display:flex;flex-direction:column;max-height:86vh}
+  .setbody{padding:13px 15px 18px;overflow-y:auto;flex:1}
+  .settip{font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+  .setbody .scale-rule-box{margin-top:6px}
+  /* 菜单设置v2：首页入口卡（彩色图标chip+摘要+箭头，无状态标签） + 二级整页 */
+  .set-entry{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:11px 13px;margin-bottom:9px;cursor:pointer}
+  .set-entry:active{background:var(--greenbg)}
+  .se-ic{flex:0 0 40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+  .se-ic svg{width:22px;height:22px}
+  .se-o{background:#FFF3E0;color:#E8890C}.se-b{background:#E8F1FF;color:#3B82F6}.se-g{background:#E8F5E9;color:#34A853}.se-p{background:#F3E8FF;color:#8B5CF6}
+  .se-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .se-txt b{font-size:13.5px;font-weight:650;color:var(--ink)}
+  .se-txt small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .se-ar{font-size:16px;color:#B4B3AB;line-height:1;font-weight:600}
+  .set-back{border:0;background:none;color:var(--green);font-size:12.5px;font-family:inherit;cursor:pointer;padding:2px 0 12px}
+  .sd-sec{margin-bottom:18px}
+  .sd-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .sd-hd b{font-size:14px;font-weight:650;color:var(--ink)}
+  .sd-hd span{font-size:10.5px;color:var(--muted);background:var(--bg2,#F5F5F0);border-radius:10px;padding:3px 8px}
+  .sd-row{padding:9px 0;border-bottom:1px dashed var(--line)}
+  .sd-row:last-child{border-bottom:0}
+  .sd-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .sd-name{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .sd-desc{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .lv-tag{font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:11px;cursor:pointer;white-space:nowrap;border:1px solid transparent}
+  .lv-normal{background:#F1F0EC;color:#8A8983}
+  .lv-more{background:#E9F5E6;color:#3E7A34;border-color:#CDE3C6}
+  .lv-less{background:#FFF3E6;color:#C66A1E;border-color:#F2DCC2}
+  .lv-off{background:#F5F5F3;color:#B4B3AB;text-decoration:line-through}
+  .sd-adv{font-size:11px;color:var(--green);cursor:pointer;padding-top:8px;display:flex;align-items:center;gap:4px}
+  .sd-adv-body{display:none;font-size:10.5px;color:var(--muted);line-height:1.7;background:var(--greenbg);border-radius:8px;padding:9px 10px;margin-top:6px}
+  .sd-adv-body.open{display:block}
+  /* 早餐高级设置：百分比面板（参考图样式） */
+  .bpct-hd{font-size:11px;color:var(--muted);margin-bottom:11px}
+  .bpct-row{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .bpct-ic{width:30px;height:30px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center}
+  .bpct-ic svg{width:18px;height:18px}
+  .bpct-name{font-size:12px;flex:0 0 62px;color:var(--ink)}
+  .bpct-bar{flex:1;height:6px;background:#EAF3DE;border-radius:3px;overflow:hidden;min-width:24px}
+  .bpct-bar i{display:block;height:100%;background:#7FB45C;border-radius:3px}
+  .bpct-num{font-size:12px;color:#3B6D11;font-weight:600;flex:0 0 34px;text-align:right}
+  .bpct-op{display:flex;gap:3px;flex:none}
+  .bpct-op button{width:23px;height:23px;line-height:1;border:1px solid var(--line);background:#fff;border-radius:6px;color:var(--green);font-size:14px;padding:0;cursor:pointer;font-family:inherit}
+  .bpct-op button:hover{border-color:var(--green);background:#F7FAF4}
+  .bpct-sum{display:flex;justify-content:space-between;align-items:center;background:#F3F7EE;border-radius:9px;padding:10px 12px;font-size:12px;margin:14px 0 12px}
+  .bpct-sum b{color:#2F7A20;font-weight:650}
+  .bpct-act{display:flex;gap:8px}
+  .bpct-act button{flex:1;padding:9px;border-radius:9px;font-size:12px;cursor:pointer;font-family:inherit}
+  .bpct-act .reset{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .bpct-act .done{background:var(--green);border:1px solid var(--green);color:#fff}
+  .goal-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+  .goal-row:last-child{border-bottom:0}
+  .goal-row .gn{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .goal-row.on .gn{color:var(--green)}
+  .goal-tag{font-size:10.5px;padding:3px 8px;border-radius:10px}
+  .gt-def{background:#E9F5E6;color:#3E7A34}.gt-opt{background:#F1F0EC;color:#8A8983}.gt-wait{background:#FFF3E6;color:#C66A1E}
+  .set-cui-add{display:inline-block;font-size:11px;color:var(--green);cursor:pointer;padding:8px 0 2px}
+  /* 二级独立页：白底顶栏 + 插画卡 + 彩色图标行 + 开关（参考图风格） */
+  .zhd.sub{background:#fff;color:#222;border-bottom:1px solid var(--line)}
+  .zhd-back{font-size:22px;line-height:1;cursor:pointer;width:24px;color:#333;flex:0 0 auto}
+  .zhd.sub #setTitle{font-size:15px;font-weight:650}
+  .zhd.sub button{background:none;color:var(--green);font-weight:600;padding:5px 2px}
+  .dbody{padding:2px 0 6px}
+  .hcard{background:#F3F5EF;border-radius:14px;display:flex;align-items:center;gap:11px;padding:11px 12px;margin-bottom:13px}
+  .hcard svg{width:88px;height:64px;flex:0 0 auto;border-radius:10px}
+  .hcard .t b{font-size:14px;display:block;margin-bottom:5px;color:var(--ink)}
+  .hcard .t span{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .sec-tip{font-size:11px;color:var(--muted);line-height:1.6;margin:0 2px 11px}
+  .flavor-cnt{font-size:11.5px;color:var(--green2);font-weight:600;margin:1px 2px 8px}
+  .si-item{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #F0F0F0;border-radius:13px;padding:10px 12px;margin-bottom:9px;box-shadow:0 1px 3px rgba(0,0,0,.02)}
+  .si-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .si-ico svg{width:22px;height:22px}
+  .si-tx{flex:1;min-width:0}
+  .si-tx b{font-size:13.5px;font-weight:650;display:block;color:var(--ink)}
+  .si-tx span{font-size:11px;color:#A0A0A0;display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sw{width:42px;height:24px;border-radius:14px;background:#1D9E75;position:relative;flex:0 0 auto;cursor:pointer;transition:background .2s}
+  .sw::after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:right .2s}
+  .sw.off{background:#D9D9D9}
+  .sw.off::after{right:auto;left:3px}
+  .goal-main{background:#F0F8E9;border:1.5px solid #1D9E75;border-radius:14px;display:flex;align-items:center;gap:11px;padding:12px 13px;margin-bottom:15px;cursor:pointer}
+  .goal-main.off{background:#fff;border-color:var(--line)}
+  .gm-ico{width:34px;height:34px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .gm-ico svg{width:20px;height:20px}
+  .gm-tx b{font-size:14px;display:block;color:var(--ink)}
+  .gm-tx span{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+  .gm-ck{width:22px;height:22px;border-radius:50%;background:#1D9E75;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:auto}
+  .gm-ck svg{width:13px;height:13px}
+  .goal-main.off .gm-ck{background:transparent;border:1.5px solid #D9D9D9}
+  .goal-h{font-size:13px;font-weight:650;margin:2px 2px 10px;color:var(--ink)}
+  .note{background:#EEF6FF;border-radius:12px;padding:12px 13px;display:flex;gap:9px;align-items:center;margin-top:14px;font-size:11.5px;color:#5A7CA8}
+  .note svg{width:18px;height:18px;flex:0 0 auto}
+  /* 每天一张卡（替代横排表格） */
+  .wcards{display:flex;flex-direction:column;gap:10px}
+  .wcard{border:1px solid var(--u-line);border-radius:13px;background:#fff;box-shadow:var(--u-shadow);overflow:hidden}
+  .wcday{display:flex;align-items:center;gap:8px;padding:10px 13px;background:#F3F7EF;color:var(--u-green);font-size:13px;font-weight:600;border-bottom:1px solid #E7EDE0}
+  .wcday .wd-tag{margin-left:auto;font-size:10px;font-weight:400;color:#8A8983}
+  .wcbody{padding:9px 13px 11px}
+  .wcrow{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #EFEDE4}
+  .wcrow:last-child{border-bottom:0}
+  .wclab{flex:0 0 34px;font-size:11.5px;color:#8A8983;padding-top:4px}
+  .wcval{flex:1;display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:26px}
+  .wcmode{font-size:10px;color:#8A6B28;background:#F7F1E4;border:1px solid #E6DCC9;border-radius:6px;padding:2px 6px}
+  .wcmode-btn{cursor:pointer;font-family:inherit;color:#8A6B28}
+  .wcmode-btn:active{background:#EFE2CE}
+  .lm-arrow{font-size:10px;opacity:.6;margin-left:2px}
+  /* 每周午餐安排模板 */
+  .lunch-mode-box{margin-top:14px}
+  .lm-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 4px}
+  .lm-row{display:flex;align-items:center;gap:8px}
+  .lm-day{flex:0 0 34px;font-size:11.5px;color:var(--ink2)}
+  .lm-pick{flex:1;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:11.5px;font-family:inherit;color:var(--ink);cursor:pointer;min-height:34px;display:flex;justify-content:space-between;align-items:center}
+  .lm-pick.lm-one{background:#EDF3E7;border-color:#C6D9B8;color:#2F5A22}
+  .lm-pick.lm-noodle{background:#F7F1E4;border-color:#E6DCC9;color:#8A6B28}
+  .lm-pick.lm-out{background:#F2F1EC;border-color:#DEDCD4;color:#77756E}
+  .lm-pick:active{opacity:.75}
+  /* 规模概率规则池（2026-12-18）：浅底滑块，深绿节制 */
+  .scale-rule-box{margin-top:14px}
+  .scale-row{margin:10px 0;padding:11px 13px;background:#FBFBF8;border:1px solid var(--line);border-radius:10px}
+  .scale-hd{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink);margin-bottom:9px}
+  .scale-hd b{font-weight:600}
+  .scale-val{font-size:11.5px;color:#2F5A22;background:#EDF3E7;border-radius:7px;padding:3px 8px}
+  .scale-row input[type=range]{width:100%;accent-color:#4E7A3A;height:22px;margin:0}
+  .scale-ends{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px}
+  /* 午晚卡片式：选主 + 滑块微调 */
+  .sc-meal-hd{font-size:13px;font-weight:650;color:var(--ink);margin:14px 0 2px}
+  .sc-meal-hd:first-child{margin-top:2px}
+  .sc-meal-sub{font-size:11px;color:var(--muted);margin-bottom:9px}
+  .sc-cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .sc-card{border:1px solid var(--line);border-radius:11px;padding:12px 8px 10px;text-align:center;cursor:pointer;background:#fff;position:relative;transition:.15s}
+  .sc-card:hover{border-color:#9FB89E}
+  .sc-card.on{border-color:#4E7A3A;background:#F5F9F1;box-shadow:inset 0 0 0 1px #4E7A3A}
+  .sc-card .sc-ic{width:42px;height:42px;border-radius:11px;margin:0 auto 7px;display:flex;align-items:center;justify-content:center}
+  .sc-card .sc-ic svg{width:26px;height:26px}
+  .sc-card .sc-name{font-size:12px;font-weight:600;color:var(--ink);line-height:1.3}
+  .sc-card .sc-pct{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+  .sc-card.on .sc-pct{color:#2F5A22}
+  .sc-ck{position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:50%;border:1px solid #CBD6C4;background:#fff;display:flex;align-items:center;justify-content:center}
+  .sc-card.on .sc-ck{background:#4E7A3A;border-color:#4E7A3A}
+  .sc-ck svg{width:12px;height:12px;display:none}
+  .sc-card.on .sc-ck svg{display:block}
+  .sc-range{margin-top:11px}
+  .sc-range input[type=range]{width:100%;accent-color:#4E7A3A;height:22px;margin:0}
+  .sc-tip{display:flex;align-items:center;gap:6px;background:#FFF9E8;border:1px solid #F0E2B8;border-radius:9px;padding:9px 11px;font-size:11px;color:#8A6D28;margin-top:14px;line-height:1.5}
+  .sc-tip svg{flex:none;width:15px;height:15px}
+  .wcdish{display:inline-flex;align-items:center;gap:3px;background:#F5F7F2;border:1px solid #E6EADF;border-radius:8px;padding:4px 8px;font-size:11.5px;color:var(--ink)}
+  .wcdish small{font-size:9px;color:#9A9992;margin-left:2px}
+  .wc-empty{font-size:11px;color:#B4B3AB}
+  /* 编辑模式：长按后出现的操作按钮 */
+  .wcard.editing .wcday{background:#E7F0DF}
+  .wcard.editing{box-shadow:0 0 0 2px #B9D0AE}
+  .wc-ops{display:inline-flex;gap:3px;align-items:center}
+  .wc-ops button{border:1px solid #E6EADF;background:#fff;border-radius:7px;font-size:10.5px;min-height:26px;padding:0 7px;cursor:pointer;font-family:inherit;color:var(--green2)}
+  .wc-ops button.rm{border-color:#E8C6C0;color:#A04343}
+  .wcdel{position:absolute;top:-6px;right:-6px;width:17px;height:17px;line-height:15px;text-align:center;border-radius:50%;background:#A04343;color:#fff;font-size:12px;border:1px solid #fff;cursor:pointer}
+  .wcdish-wrap{position:relative;display:inline-flex}
+  .wcedit-tip{margin:0 0 11px;font-size:11px;color:#A04343;background:#FCEFEC;border:1px solid #E8C6C0;border-radius:9px;padding:8px 11px}
+  .wcdone{display:flex;gap:8px;margin-top:11px}
+  .wcdone button{flex:1;min-height:38px;border-radius:9px;font-size:12.5px;cursor:pointer;font-family:inherit;border:1px solid var(--line);background:#fff;color:var(--green2)}
 </style>
 </head>
 <body>
 <div class="shell">
   <div class="top">
-    <div><h1>家庭饮食管理</h1><p>食材库 · 菜品库 · 冰箱与库存 · 每周菜单 · 采购清单　|　<span id="mealDayHead">每周日＝家庭饮食管理日</span></p></div>
+    <div><h1>家庭饮食管理</h1><p>食材库 · 菜品库 · 冰箱与库存 · 每周菜单 · 采购清单</p></div>
     <a class="back" href="./index.html">← 回思维树</a>
   </div>
   <div class="tabs">
@@ -238,56 +808,87 @@
   </div>
 
   <div class="panel" id="tabIngredients">
-    <div class="bar"><h2>食材库 <span class="sub" id="ingCount"></span></h2><div class="viewseg" id="ingViewSeg"><button data-ingview="list">📋 清单</button><button data-ingview="edit">✏️ 编辑</button></div><button class="ingeditbtn" id="ingEditBtn">✎ 管理食材</button></div>
-    <div class="mybox">
-      <div class="myhead"><h3>我有的食材</h3><button class="btn primary sm" data-act="ingadd-open">＋ 添加食材</button></div>
-      <div class="mh">点名字改名 / 分类 / 营养，× 移出。</div>
-      <div class="mchips" id="myIngChips"></div>
-    </div>
-    <div class="note"><b>家庭常购食材库 V2.1</b>｜平时会买、会吃的食材总目录，<b>不代表当前库存</b>（当前库存去「冰箱与库存」勾）。按「大类 → 子类 → 食材」。等级：<b>A 常购</b>（定期查、按需补）、<b>B 灵活</b>（按菜单买）、<b>C 偶尔</b>（想吃再买）。食材后小标签＝营养属性（绿＝食物类别，蓝＝营养元素），后台搭配菜单用。</div>
-    <div class="stat" id="ingStat" style="display:inline-block;margin-bottom:12px"></div>
-    <button class="btn primary sm" id="ingAddBtn2" data-act="ingadd-open" style="margin-bottom:10px">＋ 新增食材</button>
+    <div class="bar"><h2>食材库 <span class="sub" id="ingCount"></span></h2><button class="btn primary sm" id="ingAddBtn2" data-act="ingadd-open">＋ 新增食材</button></div>
+    <div class="note"><b>食材总库</b>｜你加过的每一种食材都是一张卡片，有库存、没库存都收在这里，是食材的<b>数据字典</b>，不代表当前库存（库存去「冰箱与库存」）。卡片只记食材本身的固定信息；点卡片可改名 / 分类 / 营养 / 大卡。买入日期、临期天数、数量都在冰箱与库存里。</div>
+    <div class="ingcatnav" id="ingCatNav"></div>
     <input class="search" id="ingSearch" placeholder="搜索食材，例如：番茄 / 酱油" aria-label="搜索食材">
-    <div id="ingList"></div>
+    <div id="ingList" class="ingcards"></div>
   </div>
 
   <div class="panel" id="tabDishes" hidden>
     <div class="bar"><h2>菜品库 <span class="sub" id="dishCount"></span></h2><div><button class="btn" data-act="dish-gen">🎲 自动生成一道菜</button> <button class="btn primary" data-act="dish-add">＋ 自己添加</button></div></div>
-    <div class="note"><b>家庭菜品库</b>。按分类浏览：<b>早餐类</b>（三明治、快手早餐组合等）／猪肉牛肉鸡 / 水产 / 蔬菜豆制品 / 鸡蛋蒸菜 / 汤 / 主食简餐。每张菜上的餐次标签（早餐/主食/荤菜/素菜/汤）决定进哪一餐，可多标。营养标签在「食材库」，后台搭配用、不显示。</div>
-    <div class="viewseg" id="dishViewSeg"><button data-dview="dish" class="on">按菜看</button><button data-dview="ing">按食材看</button></div>
-    <div class="chips" id="dishFilter"></div>
+    <div class="note"><b>家庭菜品库</b>。按四个维度挑菜：餐次（何时吃）／菜品类型（是什么，含饮品、甜品）／食材（用什么做）／风味（什么口味）。一份菜贴多标签，按哪个维度都能找到它，不用重复建菜。营养标签在「食材库」，后台搭配用、不显示。</div>
+    <div class="dimseg" id="dishDimSeg"></div>
+    <div class="chips dishfilter" id="dishFilter"></div>
     <div class="dishgrid" id="dishGrid"></div>
   </div>
 
   <div class="panel" id="tabFridge" hidden>
-    <div class="bar"><h2>冰箱与库存 <span class="sub" id="fridgeCount"></span></h2><button class="btn" data-act="fridge-reset">清空标记</button></div>
-    <div class="note"><b>冰箱固定分区（简化版·收纳建议，非温度标准）</b>｜生肉水产密封放，避免汁液接触熟食；实际以冰箱温度和说明书为准。点食材名选它的固定位置，再勾「有 / 补 / 不买」。标了「有」的会进<b>先吃榜</b>，越易坏的排越前。</div>
-    <div class="fridge" id="fridgeMap"></div>
-    <div class="stat" id="fridgeStat" style="display:inline-block;margin:12px 0"></div>
-    <div class="prio" id="prioBox"></div>
-    <input class="search" id="fridgeSearch" placeholder="搜索食材，例如：猪肉 / 鸡蛋" aria-label="搜索食材">
-    <div id="fridgeList"></div>
+    <div class="bar"><h2>库存与存放 <span class="sub" id="fridgeCount"></span></h2><button class="btn" data-act="fridge-reset">清空标记</button></div>
+    <div class="locseg" id="locSeg"><button data-loc="fridge" class="on">🧊 冰箱（冷藏 / 冷冻）</button><button data-loc="shelf">🏬 货架（常温存放）</button></div>
+    <div class="week-sub" id="viewFridge">
+      <div class="statbar" id="fridgeStats"></div>
+      <div class="prio slim" id="prioBox"></div>
+      <div class="fridge-zonelist" id="fridgeMap"></div>
+      <button class="btn primary" data-act="ingadd-open" style="width:100%;margin-top:12px">＋ 添加食材</button>
+      <div class="note" style="margin-top:12px">米面粮油 · 调料 · 干货等常温物品不放冰箱，请切到「货架」存放。</div>
+    </div>
+    <div class="week-sub" id="viewShelf" hidden>
+      <div class="statbar" id="shelfStats"></div>
+      <div class="fridge-zonelist shelfzone" id="shelfMap"></div>
+      <button class="btn primary" data-act="ingadd-open" style="width:100%;margin-top:12px">＋ 添加常温食材</button>
+      <div class="note" style="margin-top:12px">货架管常温食品（米面粮油 / 调味 / 干货 / 饮品冲调）。冰箱与货架共用同一套库存 / 到期 / 数量 / 采购字段，只是存放位置不同。</div>
+    </div>
+    <!-- 旧列表容器保留但隐藏，兼容既有引用 -->
+    <div class="stat" id="fridgeStat" style="display:none"></div>
+    <input class="search" id="fridgeSearch" style="display:none" placeholder="搜索食材，例如：猪肉 / 鸡蛋" aria-label="搜索食材">
+    <div id="fridgeList" style="display:none"></div>
   </div>
 
   <div class="panel" id="tabWeek" hidden>
-    <div class="bar"><h2>每周菜单 <span class="sub" id="weekModeLabel"></span></h2><button class="btn" data-act="clear-week">清空</button></div>
-    <div class="sunday" id="sundayBox"></div>
-    <div class="note">三餐定位：<b>早餐</b>快手、营养、孩子方便吃（按类目凑一组 2～4 类，每类最多一样）；<b>午餐</b>妈妈一人食为主、尽量简单；<b>晚餐</b>一家三口共享、荤素搭配（一荤一素一汤）。早餐点「换一组」重配，其他格子点一下单独换菜。</div>
-    <div class="modebar">
-      <div class="segmode" id="weekMode">
-        <button data-wmode="fridge" class="on">用现有食材生成</button>
-        <button data-wmode="random">随机生成 + 采购清单</button>
-      </div>
-      <button class="btn primary" data-act="gen-week">生成一周菜单</button>
+    <div class="bar"><h2>本周菜单 <span class="sub" id="weekModeLabel"></span></h2><button class="btn sm" data-act="gen-setting" title="菜单设置" aria-label="菜单设置">菜单设置</button></div>
+    <div class="wkbar wkbar-mode">
+      <button class="btn primary wkgen modegen" data-act="gen-random"><b>随机菜单</b><small>完整菜品库</small></button>
+      <button class="btn primary wkgen modegen" data-act="gen-fridge"><b>食材菜单</b><small>优先现有食材</small></button>
     </div>
-    <div class="modehint" id="modeHint"></div>
-    <div class="wtable" id="weekWrap"></div>
-    <div class="review" id="reviewBox"></div>
+    <!-- 本周菜单明细：每天一张卡 -->
+    <div class="wcards" id="weekWrap"></div>
+    <div class="ecard green" data-goto="shop">
+      <span class="ec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12h10.8L21 7H6"/></svg></span>
+      <span class="ec-tx"><b>去采购清单 · 算这周缺什么</b><small>看看清单，确认有没有需要的蔬菜，再去买买补什么</small></span>
+      <span class="ec-ar">›</span>
+    </div>
+    <!-- 三入口卡：外观照效果图，点击展开不改功能 -->
+    <details class="ecard-fold" style="margin-top:9px"><summary>
+      <span class="ec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8 12 3l9 7.8"/><path d="M5.5 9.6V21h13V9.6"/><path d="M9.7 21v-6.4h4.6V21"/></svg></span>
+      <span class="ec-tx"><b>家庭饮食管理 · 4 步流程 · 三餐定位</b><small>午餐：简单 · 晚餐：家庭餐，三餐各就各位</small></span>
+      <span class="ec-ar">›</span>
+    </summary>
+      <div><div class="sunday" id="sundayBox"></div>
+      <div class="note" style="margin-top:10px;margin-bottom:0">三餐定位：<b>早餐</b>快手、营养、孩子方便吃（按类目凑一组 2～4 类，每类最多一样）；<b>午餐</b>妈妈一人食为主、尽量简单；<b>晚餐</b>一家三口共享，搭配按「每周晚餐安排」来，可每天不同。早餐点「换一组」重配，其他格子点一下单独换菜。</div></div>
+    </details>
+    <details class="ecard-fold"><summary>
+      <span class="ec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg></span>
+      <span class="ec-tx"><b>每周复盘（3 个输入框）</b><small>记下这周，下周更省心</small></span>
+      <span class="ec-ar">›</span>
+    </summary>
+      <div><div class="review" id="reviewBox"></div>
+        <div class="md-inline"><button class="btn sm" id="mealDayHead" data-mdopen="1">每周日＝家庭饮食管理日 · 点击设置</button><span class="md-hint">关联日历排期后，日历改期会自动同步</span></div>
+      </div>
+    </details>
+    <button class="btn" data-act="clear-week" style="width:100%;margin-top:6px">清空本周菜单</button>
+    <div class="week-foot">
+      <svg class="leaf" viewBox="0 0 60 44" fill="none"><path d="M4 42C4 22 17 6 44 3c1 22-12 39-40 39z" fill="#BBD9AC"/><path d="M4 42C14 28 27 15 44 3" stroke="#90BE7C" stroke-width="1.6"/><path d="M12 33c6-1 12-4 16-10M20 39c6-2 11-6 15-12" stroke="#90BE7C" stroke-width="1.1"/></svg>
+      <span class="wm"><span>让每一餐更简单 · 更健康 · 更有温度</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C6.2 16.2 3 12 3 8.6 3 6 5 4 7.6 4c1.9 0 3.4 1.2 4.4 2.7C13 5.2 14.5 4 16.4 4 19 4 21 6 21 8.6 21 12 17.8 16.2 12 21z"/></svg></span>
+      <svg class="leaf r" viewBox="0 0 60 44" fill="none"><path d="M4 42C4 22 17 6 44 3c1 22-12 39-40 39z" fill="#BBD9AC"/><path d="M4 42C14 28 27 15 44 3" stroke="#90BE7C" stroke-width="1.6"/><path d="M12 33c6-1 12-4 16-10M20 39c6-2 11-6 15-12" stroke="#90BE7C" stroke-width="1.1"/></svg>
+    </div>
   </div>
 
   <div class="panel" id="tabShop" hidden>
     <div class="bar"><h2>本周采购清单 <span class="sub" id="shopCount"></span></h2><button class="btn primary" data-act="gen-shop">按菜单重新生成</button></div>
-    <div class="note">从本周菜单自动汇总需要的食材（含调料），并读取库存标记。<b>标了「有库存」的不会列入</b>；买好了就打勾。等级：<b>A 常购</b>标了「补」会自动进清单（不必等菜单用到），B/C 按菜单汇总。清单按「需补货优先、同级 A→B→C」排序。</div>
+    <details class="foldnote"><summary>等级说明 · 采购规则（A/B/C、怎么排序）</summary>
+      <div class="note" style="margin:0;border-radius:0;border:0;border-top:1px solid var(--line)">从本周菜单自动汇总需要的食材（含调料），并读取库存标记。<b>标了「有库存」的不会列入</b>；买好了就打勾。等级：<b>A 常购</b>标了「补」会自动进清单（不必等菜单用到），B/C 按菜单汇总。清单按「需补货优先、同级 A→B→C」排序。</div>
+    </details>
     <div id="shopList"></div>
   </div>
 </div>
@@ -307,6 +908,7 @@
       <div class="ntitle">食物类别</div><div class="chips" id="igNutriCat"></div>
       <div class="ntitle">营养元素</div><div class="chips" id="igNutriFit"></div>
     </div>
+    <div class="fld"><label>热量 / 大卡（每 100g，可留空，后期再填）</label><input id="igKcal" type="number" min="0" step="1" inputmode="numeric" placeholder="例如：120" aria-label="热量大卡"></div>
     <div class="fld"><label>所属分类（改了会同步到大纲位置）</label><div class="chips" id="igCatChips"></div></div>
     <div class="mact"><button class="btn" id="igCancel">取消</button><button class="btn primary" id="igSave">保存</button></div>
   </div>
@@ -330,6 +932,57 @@
     <div class="chips" id="ppList" style="max-height:170px;overflow:auto"></div>
     <div class="fld"><label>漏了什么？直接添加（自动算现有食材）</label><input id="ppAdd" placeholder="例如：西兰花、虾（逗号分隔）"></div>
     <div class="mact"><button class="btn" id="ppGoto">去食材库</button><button class="btn" id="ppCancel">取消</button><button class="btn primary" id="ppGo">就用这些，生成菜单</button></div>
+  </div>
+</div>
+<div class="igmask" id="setMask" hidden>
+  <div class="modal setmodal">
+    <div class="zhd" id="setZhd"><span class="zhd-back" id="setZhdBack" hidden>‹</span><span id="setTitle">菜单偏好设置</span><button id="setClose">完成</button></div>
+    <div class="setbody" id="setBody">
+      <!-- 首页：四入口（主页按钮管执行，这里只管长期偏好，不放生成方式） -->
+      <div id="setHome">
+        <div class="settip">以下偏好将同时用于随机菜单和食材菜单。设一次就记住，每次点主页按钮直接生效。</div>
+        <div class="set-entry" data-setgo="bf"><span class="se-ic se-o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none"/></svg></span><span class="se-txt"><b>早餐搭配</b><small id="sumBf">6 种类型 · 均衡搭配</small></span><span class="se-ar">›</span></div>
+        <div class="set-entry" data-setgo="meal"><span class="se-ic se-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v6.5a2 2 0 0 0 2 2v9.5"/><path d="M7 3v4M9.8 3v4"/><path d="M16.5 3c-1.8 0-2.6 2.6-2.6 5 0 2 .8 3.5 2.6 3.5V21"/></svg></span><span class="se-txt"><b>午餐 / 晚餐结构</b><small id="sumMeal">午餐偏简餐 · 晚餐家庭餐</small></span><span class="se-ar">›</span></div>
+        <div class="set-entry" data-setgo="flavor"><span class="se-ic se-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5a8 8 0 0 1 16 0"/><path d="M2.8 16.5h18.4"/><path d="M12 8.5V6.2"/><path d="M10.4 6.2h3.2"/></svg></span><span class="se-txt"><b>风味偏好</b><small id="sumFlavor">家常菜 · 正常</small></span><span class="se-ar">›</span></div>
+        <div class="set-entry" data-setgo="goal"><span class="se-ic se-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="se-txt"><b>饮食模式</b><small id="sumGoal">日常均衡</small></span><span class="se-ar">›</span></div>
+      </div>
+      <!-- 二级整页：01早餐 / 02午晚 / 03风味 / 04目标 -->
+      <div id="setDetail" hidden>
+        <div id="setDetailBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="igmask" id="zoneMask" hidden>
+  <div class="modal zonemodal">
+    <div class="zhd"><span id="zoneTitle">区域详情</span><button id="zoneClose">返回</button></div>
+    <div class="zsug" id="zoneSub" data-sugtoggle role="button" tabindex="0"></div>
+    <div class="zlist" id="zoneList"></div>
+    <button class="zadd" id="zoneAddBtn">＋ 添加食材到这一格</button>
+    <div class="zadd-choose" id="zoneAddChoose" hidden>
+      <button id="zoneNewBtn">新建食材<span class="zc-sub2">库里没有的，直接建</span></button>
+      <button id="zonePickBtn">从食材库选择<span class="zc-sub2">库里已有的，挑一个</span></button>
+    </div>
+    <div class="zfoot">点一下看详情 · 长按食材直接编辑</div>
+  </div>
+</div>
+<div class="igmask" id="pickMask" hidden>
+  <div class="modal zonemodal">
+    <div class="zhd"><span>从食材库选择</span><button id="pickClose">返回</button></div>
+    <input id="pickSearch" placeholder="搜索食材名，例如：生菜 / 鸡蛋" style="margin:12px 14px 0;width:calc(100% - 28px);box-sizing:border-box;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12px;font-family:inherit;background:#fff">
+    <div class="pick-list" id="pickList"></div>
+  </div>
+</div>
+<div class="igmask" id="itemMask" hidden>
+  <div class="modal itemmodal">
+    <div class="zhd"><span id="itemTitle">单品食材卡</span><button id="itemClose">返回</button></div>
+    <div id="itemBody"></div>
+  </div>
+</div>
+<div class="igmask" id="detailMask" hidden>
+  <div class="modal detailmodal">
+    <div class="zhd"><span id="detailTitle">食材详情</span><button id="detailBack">返回</button></div>
+    <div id="detailBody"></div>
   </div>
 </div>
 <div class="igmask" id="ingAddMask" hidden>
@@ -369,10 +1022,8 @@
 
   var isFood=!!document.getElementById('tabIngredients');
   var bar=document.createElement('div');bar.className='verbar';bar.id='verBar';
-  var acts='<button class="vbtn" data-vact="notes" id="vNotes" hidden>更新记录</button>'+
-           '<button class="vbtn" data-vact="check">检查更新</button>'+
-           (isFood?'<button class="vbtn" data-vact="backup">备份数据</button><button class="vbtn" data-vact="restore">导入备份</button><input type="file" id="verFile" accept="application/json" hidden>':'')+
-           '<button class="vbtn primary" data-vact="update" id="vUpdate" hidden>立即更新</button>';
+  /* 精简：砍「检查更新/立即更新/更新记录」（静态站多半失效），只留版本号 + 备份导入 */
+  var acts=(isFood?'<button class="vbtn" data-vact="backup">备份数据</button><button class="vbtn" data-vact="restore">导入备份</button><input type="file" id="verFile" accept="application/json" hidden>':'');
   bar.innerHTML='<span class="vtxt" id="verTxt">v'+escv(APP_INFO.v)+' · '+escv(shortDate(APP_INFO.date))+' 更新</span><span class="vacts">'+acts+'</span>';
   var shell=document.querySelector('.shell');
   var nav=document.getElementById('bottomNav');
@@ -460,7 +1111,7 @@
     else if(a==='restore'){if(vf)vf.click();}
   });
   mask.addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
-  if(location.protocol.indexOf('http')===0)setTimeout(function(){checkUpdate(true);},1500);
+  /* 精简：不再自动检查更新；checkUpdate/doUpdate/showNotes 函数保留但不暴露入口 */
 })();
 
 (function(){
@@ -468,25 +1119,80 @@
 var KEY='familyFood.v1';
 var DISH_SET=2; /* 菜品库版本：1=旧47道，2=第一版52道。换版时替换种子菜、保留用户自建菜 */
 var BF_SET=1;   /* 早餐类回归版本：把「早餐分类」的菜补回菜品库（纯增量，只加不删） */
+var DD_SET=1;   /* 饮品甜品补入版本：纯增量，只加名字不存在的菜，不替换/不删除任何已有菜 */
 var DAYS=['周一','周二','周三','周四','周五','周六','周日'];
 var TYPES=['早餐','荤菜','素菜','汤','主食'];
 /* 家庭菜品库第一版：六类分类（用户定稿）。餐次标签仍用于菜单生成，分类用于浏览筛选。 */
 var DISH_CATS=['早餐类','猪肉牛肉鸡类','水产类','蔬菜豆制品类','鸡蛋蒸菜类','汤类','主食简餐类'];
+/* 菜品库四维浏览：餐次 / 菜品类型 / 食材 / 风味。均为展示层标签，不改菜单生成逻辑。
+   菜品类型含「饮品/甜品」——从原风味组的「饮品/甜品」归位而来（详见设计师方案）。 */
+var DISH_DIMS=[{k:'meal',n:'餐次'},{k:'kind',n:'菜品类型'},{k:'ing',n:'食材'},{k:'flavor',n:'风味'}];
+var DISH_KINDS=['全部','荤菜','素菜','汤羹','主食','饮品','甜品'];
+var DISH_MEALS=['全部','早餐','午餐','晚餐','加餐'];
+var DISH_FLAVORS=['全部','家常','西餐','轻食','快手','小吃','融合菜'];
+/* 饮品甜品：结构同 SEED_DISHES，第 8 位为菜品类型（kind）。type 一律用「早餐」，
+   不进午餐/晚餐的 pick('荤菜'/'素菜'/'汤'/'主食')，因此不影响生成算法与采购。 */
+var SEED_DRINK_DESSERT=[
+ ['纯牛奶','早餐',['牛奶'],'直接饮用','',null,'其他','饮品'],
+ ['酸奶','早餐',['酸奶'],'直接饮用','',null,'其他','饮品'],
+ ['豆浆','早餐',['豆浆'],'直接饮用','',null,'其他','饮品'],
+ ['咖啡（成人）','早餐',['咖啡（成人）'],'成人饮用，孩子不排','',null,'其他','饮品'],
+ ['瑞士卷','早餐',['鸡蛋','面粉','牛奶'],'甜品，也可当早餐','',null,'其他','甜品'],
+ ['银耳羹','早餐',['银耳'],'甜汤羹，可当早餐或甜品','',null,'其他','甜品'],
+ ['布丁','早餐',['鸡蛋','牛奶'],'甜品','',null,'其他','甜品'],
+ ['红豆汤','早餐',['红豆'],'甜汤羹','',null,'其他','甜品']
+];
+/* 派生：菜品类型（がない字段时按现有 type 推，绝不改原数据） */
+function dishKind(d){
+  if(d.kind)return d.kind;
+  if(d.type==='荤菜')return '荤菜';
+  if(d.type==='素菜')return '素菜';
+  if(d.type==='汤')return '汤羹';
+  if(d.type==='主食')return '主食';
+  if(d.type==='早餐')return (/汤|羹|粥/.test(d.name||'')?'汤羹':'主食');
+  return '其他';
+}
+/* 派生：餐次标签 */
+function dishMeals(d){
+  if(d.meals&&d.meals.length)return d.meals;
+  var m=[],tg=d.tags||[];
+  ['早餐','午餐','晚餐','加餐'].forEach(function(x){if(tg.indexOf(x)>=0)m.push(x);});
+  if(!m.length)m=(d.type==='早餐')?['早餐']:['午餐','晚餐'];
+  return m;
+}
+/* 派生：风味标签（按菜名关键词，兜底家常） */
+function dishFlavor(d){
+  if(d.flavor)return d.flavor;
+  var n=d.name||'';
+  if(/西式|西餐|贝果|三明治|吐司|咖啡|瑞士/.test(n))return '西餐';
+  if(/轻食|沙拉/.test(n))return '轻食';
+  if(/快手|早餐/.test(n))return '快手';
+  if(/小吃|卷|饼/.test(n))return '小吃';
+  return '家常';
+}
 /* 冰箱固定分区（收纳建议，非温度标准）。位置是食材的「固定摆放位」，与库存状态分开。 */
 var ZONES=[
- {k:'c1',n:'冷藏第1层',u:'早餐、奶制品、即食食品',t:'cold'},
- {k:'c2',n:'冷藏第2层',u:'鸡蛋、豆制品、日常备菜',t:'cold'},
- {k:'c3',n:'冷藏第3层',u:'熟食、剩菜、待处理食材',t:'cold'},
- {k:'cl',n:'冷藏左抽屉',u:'蔬菜',t:'cold'},
- {k:'cr',n:'冷藏右抽屉',u:'水果',t:'cold'},
- {k:'door',n:'左右门架',u:'调味品、酱料、饮品等',t:'cold'},
- {k:'f1',n:'冷冻左1',u:'猪肉类',t:'frozen'},
- {k:'f2',n:'冷冻左2',u:'牛羊肉类',t:'frozen'},
- {k:'f3',n:'冷冻左3',u:'鸡肉、水产',t:'frozen'},
- {k:'f4',n:'冷冻右1',u:'丸类、加工肉',t:'frozen'},
- {k:'f5',n:'冷冻右2',u:'水饺、馄饨、汤圆、包子等',t:'frozen'},
- {k:'f6',n:'冷冻右3',u:'手抓饼、瑞士卷及其他速冻食品',t:'frozen'}
+ {k:'c1',n:'冷藏第1层',sn:'第1层',u:'早餐、奶制品、即食食品',pv:'鸡蛋、牛奶、酸奶、芝士片、奶酪、肉松',t:'cold'},
+ {k:'c2',n:'冷藏第2层',sn:'第2层',u:'鸡蛋、豆制品、日常备菜',pv:'香菇、鲜香菇、干香菇、金针菇、木耳、粉丝',t:'cold'},
+ {k:'c3',n:'冷藏第3层',sn:'第3层',u:'熟食、剩菜、待处理食材',pv:'卤味、凉拌菜、隔夜菜、分装盒',t:'cold'},
+ {k:'cl',n:'冷藏左抽屉',sn:'冷藏左抽屉',u:'蔬菜',pv:'生菜、油麦菜、包心菜、娃娃菜、白菜、土豆',t:'cold'},
+ {k:'cr',n:'冷藏右抽屉',sn:'冷藏右抽屉',u:'水果',pv:'香蕉、苹果、橙子、火龙果、西瓜、蓝莓',t:'cold'},
+ {k:'door',n:'左右门架',sn:'左右门架',u:'调味品、酱料、饮品等',pv:'吐司、面包、燕麦、牛角包、贝果、米饭',t:'cold'},
+ {k:'f1',n:'冷冻左1',sn:'冷冻左1',u:'猪肉类',pv:'猪肉馅、排骨、里脊、五花肉',t:'frozen'},
+ {k:'f2',n:'冷冻左2',sn:'冷冻左2',u:'牛羊肉类',pv:'牛肉片、牛腩、羊肉卷',t:'frozen'},
+ {k:'f3',n:'冷冻左3',sn:'冷冻左3',u:'鸡肉、水产',pv:'鸡胸、鸡翅、虾仁、鱼片',t:'frozen'},
+ {k:'f4',n:'冷冻右1',sn:'冷冻右1',u:'丸类、加工肉',pv:'肉丸、鱼丸、香肠、培根',t:'frozen'},
+ {k:'f5',n:'冷冻右2',sn:'冷冻右2',u:'水饺、馄饨、汤圆、包子等',pv:'水饺、馄饨、汤圆、包子',t:'frozen'},
+ {k:'f6',n:'冷冻右3',sn:'冷冻右3',u:'手抓饼、瑞士卷及其他速冻食品',pv:'手抓饼、瑞士卷、薯条',t:'frozen'}
 ];
+/* 货架分区也注册进 zone 体系，复用 openZoneDetail/renderZoneList，不改底层字段 */
+ZONES.push({k:'s1',n:'货架·米面区',sn:'米面区',u:'大米、面粉、面条、杂粮',pv:'大米、面粉、挂面、小米',t:'shelf'});
+ZONES.push({k:'s2',n:'货架·调味区',sn:'调味区',u:'酱油、醋、盐、糖、香料',pv:'生抽、老抽、香醋、白糖、八角',t:'shelf'});
+ZONES.push({k:'s3',n:'货架·干货区',sn:'干货区',u:'干货、菌菇、汤料',pv:'木耳、香菇、枸杞、红枣',t:'shelf'});
+ZONES.push({k:'s4',n:'货架·饮品冲调区',sn:'饮品冲调区',u:'茶叶、咖啡、冲调饮品',pv:'茶叶、咖啡、麦片、蜂蜜',t:'shelf'});
+function zoneByKey(k){for(var i=0;i<ZONES.length;i++)if(ZONES[i].k===k)return ZONES[i];return null;}
+var COLD_ROWS=[['c1'],['c2'],['c3'],['cl','cr'],['door']];  /* 冷藏：三层横向贯通＋双抽屉＋门架 */
+var FROZEN_ROWS=[['f1','f4'],['f2','f5'],['f3','f6']];      /* 冷冻：左右两列配对 */
 function zoneName(k){for(var i=0;i<ZONES.length;i++)if(ZONES[i].k===k)return ZONES[i].n;return '';}
 /* 按食材类别给一个默认建议位置（用户可改），只在大类里推断，不瞎猜具体温度 */
 var ZONE_GUESS={
@@ -513,6 +1219,19 @@ var BCATS=[
 var BF_CAT={};
 BCATS.forEach(function(c){c.items.forEach(function(n){BF_CAT[n]=c.k;});});
 function bfCatOf(n){return BF_CAT[n]||null;}
+/* ===== 菜单设置 v2（2026-12-18 设计稿落地）=====
+   档位：点击标签循环 正常→多出现→少出现→不参与，权重真的影响生成。 */
+var LV_ORDER=['normal','more','less','off'];
+var LV_NAME={normal:'正常',more:'多出现',less:'少出现',off:'不参与'};
+var LV_W={normal:2,more:4,less:1,off:0};
+var BF_TYPE_DEF=[
+ {k:'中式',d:'包子、豆浆、鸡蛋',items:['包子','馒头','花卷','小馄饨','馄饨','饺子','手抓饼','面条','豆浆','鸡蛋','青菜','苹果']},
+ {k:'西式',d:'三明治、咖啡、水果',items:['吐司','面包','贝果','牛角包','三明治','咖啡（成人）','牛奶','酸奶','奶酪','芝士片','蓝莓','草莓','香蕉']},
+ {k:'简单',d:'牛奶、鸡蛋、面包/吐司',items:['牛奶','鸡蛋','吐司','面包','燕麦','香蕉','苹果','酸奶']},
+ {k:'快手',d:'快速准备、简单搭配',items:['吐司','鸡蛋','牛奶','香蕉','燕麦','酸奶','包子','手抓饼','即食鸡胸肉']},
+ {k:'懒人',d:'尽量减少制作步骤',items:['牛奶','面包','鸡蛋','香蕉','酸奶','燕麦','吐司']},
+ {k:'儿童',d:'儿童早餐组合',items:['牛奶','鸡蛋','香蕉','苹果','酸奶','包子','三明治','玉米','红薯','小番茄']}
+];
 function catOf(n){
   /* 按营养映射的第一个「食物类别」标签归类，让肉类等新食材自动归到蛋白质 */
   var ks=nutriFor(n);
@@ -785,6 +1504,52 @@ var SHELF={'生菜':2,'油麦菜':2,'青菜':2,'豆芽':2,'肉馅':2,'虾':2,'�
 function shelfDays(n){return SHELF.hasOwnProperty(n)?SHELF[n]:7;}
 function shelfTier(n){var d=shelfDays(n);return d<=3?'bad':(d>=8?'keep':'mid');}
 function shelfLabel(n){var t=shelfTier(n);return t==='bad'?'易坏·'+shelfDays(n)+'天内':(t==='keep'?'耐存·约'+shelfDays(n)+'天':'一般·约'+shelfDays(n)+'天');}
+/* ===== 食材图标（2026-12-15）：自定义字符优先，老食材按名称自动配 emoji，兜底通用图标 ===== */
+var ICON_RULES=[
+  ['鸡蛋','🥚'],['蛋','🥚'],
+  ['鸡胸','🍗'],['鸡腿','🍗'],['鸡翅','🍗'],['鸡肉','🍗'],['中翅','🍗'],['翅尖','🍗'],['鸡','🍗'],
+  ['牛奶','🥛'],['酸奶','🥛'],['奶酪','🧀'],['奶','🥛'],
+  ['猪肉','🥩'],['排骨','🥩'],['肉馅','🥩'],['培根','🥓'],['火腿','🌭'],['午餐肉','🥫'],['牛肉','🥩'],['肉','🥩'],
+  ['虾','🦐'],['三文鱼','🐟'],['鱼','🐟'],['蟹','🦀'],['花甲','🐚'],['蛤','🐚'],
+  ['小番茄','🍅'],['番茄','🍅'],['西红柿','🍅'],
+  ['黄瓜','🥒'],['小黄瓜','🥒'],['茄子','🍆'],['胡萝卜','🥕'],['白萝卜','🥕'],['土豆','🥔'],['洋葱','🧅'],['南瓜','🎃'],['红薯','🍠'],['玉米','🌽'],['莲藕','🪷'],['莴笋','🥬'],['丝瓜','🥒'],['冬瓜','🥒'],
+  ['香菇','🍄'],['蘑菇','🍄'],['木耳','🍄'],['金针菇','🍄'],
+  ['西兰花','🥦'],['花菜','🥦'],['生菜','🥬'],['油麦菜','🥬'],['青菜','🥬'],['白菜','🥬'],['娃娃菜','🥬'],['包心菜','🥬'],['芹菜','🥬'],['四季豆','🫛'],['豆芽','🌱'],['蒜苔','🧄'],['姜','🫚'],['蒜','🧄'],['辣椒','🌶️'],
+  ['豆腐乳','🧈'],['内酯豆腐','🧈'],['豆腐','🧈'],['榨菜','🥬'],['紫菜','🌿'],['海带','🌿'],
+  ['苹果','🍎'],['香蕉','🍌'],['橙子','🍊'],['橙','🍊'],['西瓜','🍉'],['草莓','🍓'],['蓝莓','🫐'],['火龙果','🐉'],['牛油果','🥑'],['梨','🍐'],['桃','🍑'],['葡萄','🍇'],
+  ['方便面','🍜'],['面条','🍜'],['米线','🍜'],['面粉','🌾'],['燕麦','🌾'],['大米','🍚'],['米饭','🍚'],['米','🍚'],
+  ['食用油','🫒'],['油','🫒'],['盐','🧂'],['糖','🍬'],['面包','🍞'],['粉丝','🍜'],['粉条','🍜'],
+  ['咖啡','☕'],['茶','🍵']
+];
+function autoEmoji(n){
+  n=String(n||'');
+  for(var i=0;i<ICON_RULES.length;i++){if(n.indexOf(ICON_RULES[i][0])>=0)return ICON_RULES[i][1];}
+  return '🍽️';
+}
+function foodIcon(p){return (p&&p.icon)?p.icon:autoEmoji(p&&p.name);}
+/* ===== 单品食材卡 · 日期区（2026-12-13）===== */
+/* 到期状态：填天数(从生产日算) / 填到期日 / 长期(不提醒)。不显示购买日。 */
+function fcParseDate(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function fcMD(d){return (d.getMonth()+1)+'/'+d.getDate();}
+function fcExpInfo(p){
+  p=p||{};var mode=p.expMode||'';
+  if(mode==='long'||(!mode&&!p.expDays&&!p.expDate))return {tier:'none',label:'长期',date:''};
+  var due=null;
+  if(mode==='date'&&p.expDate){due=fcParseDate(p.expDate);}
+  else if(mode==='days'){
+    var base=fcParseDate(p.prodDate)||new Date(),d=parseInt(p.expDays,10);
+    if(!isNaN(d)&&d>0){due=new Date(base.getTime());due.setDate(due.getDate()+d);}
+  }
+  if(!due||isNaN(due.getTime()))return {tier:'none',label:'长期',date:''};
+  var today=new Date();today.setHours(0,0,0,0);due.setHours(0,0,0,0);
+  var diff=Math.round((due.getTime()-today.getTime())/86400000),md=fcMD(due);
+  if(diff<0)return {tier:'bad',label:'已过期 '+(-diff)+' 天',date:md};
+  if(diff===0)return {tier:'bad',label:'今天到期',date:md};
+  if(diff<=2)return {tier:'mid',label:'临期 '+diff+' 天',date:md};
+  return {tier:'keep',label:'剩 '+diff+' 天',date:md};
+}
+var fcardOpen={};
+var zoneFold={};
 function pantryIndex(){
   var idx={};
   PANTRY_V21.forEach(function(g){
@@ -804,11 +1569,34 @@ function pantryIndex(){
 }
 var uid=0;
 function nid(){uid++;return 'f'+Date.now().toString(36)+uid.toString(36);}
+/* 单品食材卡日期区：一次性占位示例（可随时改/清），只补空字段、不覆盖已填数据 */
+function applyFcDemo(d){
+  if(!d||d.fcDemo||!d.pantry)return;
+  var demos={
+    '生菜':{qty:'1 把',expMode:'days',expDays:'2',note:'妈妈买的，先吃这个'},
+    '鸡蛋':{qty:'10 个',expMode:'days',expDays:'15',note:''},
+    '食用油':{qty:'1 瓶',expMode:'long',note:'大桶，耐存'},
+    '番茄':{qty:'3 个',expMode:'date',note:''}
+  };
+  d.pantry.forEach(function(p){
+    var v=demos[p.name];if(!v)return;
+    if(!p.qty)p.qty=v.qty;
+    if(!p.expMode)p.expMode=v.expMode;
+    if(v.expMode==='days'&&!p.expDays)p.expDays=v.expDays;
+    if(v.note&&!p.note)p.note=v.note;
+    if(!p.status)p.status='have';
+    if(v.expMode==='date'&&!p.expDate){
+      var dd=new Date();dd.setDate(dd.getDate()+5);
+      p.expDate=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2);
+    }
+  });
+  d.fcDemo=true;
+}
 function seed(){
   uid=0;
   return {version:1,
-    dishes:SEED_DISHES.concat(SEED_BREAKFAST).map(function(d){
-      var o={id:nid(),name:d[0],type:d[1],tags:tagsOf(d),ings:d[2],note:d[3],time:d[4]||'',cat:d[6]||''};
+    dishes:SEED_DISHES.concat(SEED_BREAKFAST,SEED_DRINK_DESSERT).map(function(d){
+      var o={id:nid(),name:d[0],type:d[1],tags:tagsOf(d),ings:d[2],note:d[3],time:d[4]||'',cat:d[6]||'',kind:d[7]||''};
       o.nutri=nutriOf(o.ings);return o;
     }),
     pantry:(function(){
@@ -820,8 +1608,14 @@ function seed(){
       });});});
       return a;
     })(),
-    week:null,bought:{},boughtPrev:{},ingNutriOv:{},dishFilter:'全部',dishView:'dish',nutriFilter:'',weekMode:'fridge',genInfo:null,dishSet:DISH_SET,bfSet:BF_SET,
-    fridge:{},sunday:[false,false,false,false],review:{left:'',love:'',next:''},pantryGone:[],ingOpen:{},ingEdit:false,mealDay:null,ingView:'list',ingAddCat:'',catOv:{}
+    week:null,bought:{},boughtPrev:{},ingNutriOv:{},dishFilter:'全部',dishView:'dish',dishDim:'kind',nutriFilter:'',weekMode:'fridge',genInfo:null,lunchModes:LUNCH_DEFAULT.slice(),dinnerModes:DINNER_DEFAULT.slice(),scaleRules:{lunch:{solo:SCALE_DEFAULT.lunch.solo},dinner:{solo:SCALE_DEFAULT.dinner.solo}},dishSet:DISH_SET,bfSet:BF_SET,ddSet:DD_SET,
+    cuisineGroups:{flavor:{name:'风味菜系',sub:'管：尝长什么样（口味风格）',items:['家常','西餐','轻食','快手','小吃','融合菜','饮品','甜品'],open:true,pick:'家常'},goal:{name:'目标规则',sub:'管：按什么目标配餐',items:['减脂餐','健身食谱','增肌','控糖'],open:true,pick:''}},
+    /* 菜单设置v2：早餐类型档位 / 风味档位 / 目标模式（新字段，旧数据由 load 补默认，不迁移不覆盖） */
+    bfPref:(function(){var o={};BF_TYPE_DEF.forEach(function(t){o[t.k]='normal';});return o;})(),
+    bfPct:{中式:20,西式:20,简单:15,快手:15,懒人:15,儿童:15},
+    flavorPref:(function(){var o={};['家常','西餐','轻食','快手','小吃','融合菜','饮品','甜品'].forEach(function(n){o[n]='normal';});return o;})(),
+    goalMode:'日常均衡',
+    fridge:{},sunday:[false,false,false,false],review:{left:'',love:'',next:''},pantryGone:[],ingOpen:{},ingEdit:false,mealDay:null,ingView:'list',ingAddCat:'',ingCatNav:'',catOv:{}
   };
 }
 var state,modalCtx=null;
@@ -829,6 +1623,33 @@ function load(){
   try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.dishes&&d.pantry){
     if(!d.weekMode)d.weekMode='fridge';
     if(d.nutriFilter===undefined)d.nutriFilter='';
+    /* 午餐模式模板：旧数据补默认七天，不覆盖已存 */
+    if(!Array.isArray(d.lunchModes)||d.lunchModes.length!==7)d.lunchModes=LUNCH_DEFAULT.slice();
+    if(!Array.isArray(d.dinnerModes)||d.dinnerModes.length!==7)d.dinnerModes=DINNER_DEFAULT.slice();
+    /* 规模概率：旧数据补默认（午餐 solo70 / 晚餐 solo30），不覆盖已存 */
+    if(!d.scaleRules||typeof d.scaleRules!=='object')d.scaleRules={};
+    if(!d.scaleRules.lunch||typeof d.scaleRules.lunch!=='object'||typeof d.scaleRules.lunch.solo!=='number')d.scaleRules.lunch={solo:SCALE_DEFAULT.lunch.solo};
+    if(!d.scaleRules.dinner||typeof d.scaleRules.dinner!=='object'||typeof d.scaleRules.dinner.solo!=='number')d.scaleRules.dinner={solo:SCALE_DEFAULT.dinner.solo};
+    /* 菜系分组：旧数据补默认，不覆盖用户已自定义的 */
+    if(!d.cuisineGroups||!d.cuisineGroups.flavor||!d.cuisineGroups.goal){
+      var def=seed().cuisineGroups;
+      d.cuisineGroups=def;
+    }else{
+      if(d.cuisineGroups.flavor.items===undefined)d.cuisineGroups.flavor.items=['家常','西餐','轻食','快手','小吃','融合菜','饮品','甜品'];
+      if(d.cuisineGroups.goal.items===undefined)d.cuisineGroups.goal.items=['减脂餐','健身食谱','增肌','控糖'];
+      if(d.cuisineGroups.flavor.open===undefined)d.cuisineGroups.flavor.open=true;
+      if(d.cuisineGroups.goal.open===undefined)d.cuisineGroups.goal.open=true;
+    }
+    /* 菜单设置v2：新增偏好字段补默认，不覆盖用户已存的档位/模式 */
+    var defSeed=seed();
+    if(!d.bfPref||typeof d.bfPref!=='object')d.bfPref=defSeed.bfPref;
+    else BF_TYPE_DEF.forEach(function(t){if(d.bfPref[t.k]===undefined)d.bfPref[t.k]='normal';});
+    /* 早餐百分比：新增字段补默认，不覆盖已存 */
+    if(!d.bfPct||typeof d.bfPct!=='object')d.bfPct=defSeed.bfPct;
+    else BF_TYPE_DEF.forEach(function(t){if(typeof d.bfPct[t.k]!=='number')d.bfPct[t.k]=defSeed.bfPct[t.k];});
+    if(!d.flavorPref||typeof d.flavorPref!=='object')d.flavorPref=defSeed.flavorPref;
+    else (d.cuisineGroups.flavor.items||[]).forEach(function(n){if(d.flavorPref[n]===undefined)d.flavorPref[n]='normal';});
+    if(d.goalMode===undefined)d.goalMode='日常均衡';
     /* 菜品库换版：种子菜整体替换为新版 52 道 + 早餐类；用户自建菜（不在旧种子/新种子里）保留。
        用户对种子菜的手动改动会随版本升级重置——这是「全部替换」的预期行为。 */
     if(!d.dishSet||d.dishSet<DISH_SET){
@@ -873,6 +1694,19 @@ function load(){
       });
       d.bfSet=BF_SET;
     }
+    /* 饮品甜品补入：纯增量，只补名字不存在的菜；不删不替换任何已有菜 */
+    if(!d.ddSet||d.ddSet<DD_SET){
+      var haveDD={};
+      d.dishes.forEach(function(x){haveDD[x.name]=1;});
+      SEED_DRINK_DESSERT.forEach(function(x){
+        if(haveDD[x.name])return;
+        var o={id:nid(),name:x[0],type:x[1],tags:tagsOf(x),ings:x[2],note:x[3],time:x[4]||'',cat:'其他',kind:x[6]};
+        o.nutri=nutriOf(o.ings);
+        d.dishes.push(o);haveDD[x.name]=1;
+      });
+      d.ddSet=DD_SET;
+    }
+    if(!d.dishDim)d.dishDim='kind';
     /* 冰箱分区 / 周日流程 / 每周复盘：新字段补默认值 */
     if(!d.fridge)d.fridge={};
     if(!Array.isArray(d.sunday)||d.sunday.length!==4)d.sunday=[false,false,false,false];
@@ -894,6 +1728,7 @@ function load(){
     });
 
     /* 新清单里的新食材补齐，去重；被用户删除/改名的原名不补回 */
+    applyFcDemo(d);
     if(!Array.isArray(d.pantryGone))d.pantryGone=[];
     if(!d.boughtPrev||typeof d.boughtPrev!=='object')d.boughtPrev={};
     if(!d.ingNutriOv||typeof d.ingNutriOv!=='object')d.ingNutriOv={};
@@ -907,7 +1742,7 @@ function load(){
     });
     return d;
   }}}catch(e){}
-  return seed();
+  var fresh=seed();applyFcDemo(fresh);return fresh;
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('保存失败');}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -960,9 +1795,70 @@ function catNutri(ck){
   if(ck==='drink')return ['calcium'];
   return [];
 }
+/* 按早餐类型偏好加权抽一个类型；返回 null 表示全部不参与（退回原逻辑） */
+function drawBfType(){
+  /* 百分比真生效：按 bfPct 抽类型（百分比=权重，闭合到100）。开关关的类型不参与。
+     旧数据无 bfPct 时回退四档权重，保证不破坏已存的偏好。 */
+  var pct=(state.bfPct&&typeof state.bfPct==='object')?state.bfPct:null;
+  var pref=state.bfPref||{};
+  var sum=0;BF_TYPE_DEF.forEach(function(t){if(pct&&typeof pct[t.k]==='number')sum+=Math.max(0,pct[t.k]);});
+  if(sum>0){
+    var pool=[];
+    BF_TYPE_DEF.forEach(function(t){
+      if(pref[t.k]==='off')return;/* 开关关=不参与 */
+      var w=Math.max(0,Math.round(pct[t.k]||0));
+      for(var i=0;i<w;i++)pool.push(t);
+    });
+    return pool.length?rand(pool):null;
+  }
+  /* 回退：旧四档权重 */
+  var pool2=[];
+  BF_TYPE_DEF.forEach(function(t){
+    var lv=pref[t.k]||'normal',w=LV_W[lv]||0;
+    for(var i=0;i<w;i++)pool2.push(t);
+  });
+  return pool2.length?rand(pool2):null;
+}
+/* 早餐百分比加减（阶梯5，闭合到100：加一类就从其他类按比例扣，保证总和100 */
+function bfPctStep(key,delta){
+  if(!state.bfPct)state.bfPct={中式:20,西式:20,简单:15,快手:15,懒人:15,儿童:15};
+  var keys=BF_TYPE_DEF.map(function(t){return t.k;});
+  var cur=Math.max(0,state.bfPct[key]||0);
+  var next=Math.max(0,Math.min(100,cur+delta));
+  var actual=next-cur;if(!actual)return;
+  state.bfPct[key]=next;
+  if(actual>0){
+    /* 从其他类按比例扣，扣到0为止 */
+    var others=keys.filter(function(k){return k!==key;});
+    var total=0;others.forEach(function(k){total+=state.bfPct[k]||0;});
+    if(total>0){
+      var need=Math.min(actual,total);
+      var given=0;
+      others.forEach(function(k,i){
+        var share=(i===others.length-1)?(need-given):Math.floor(need*((state.bfPct[k]||0)/total));
+        if(share>(state.bfPct[k]||0))share=state.bfPct[k]||0;
+        if(share>0){state.bfPct[k]-=share;given+=share;}
+      });
+      /* 余数补扣（取整损耗） */
+      var left=need-given;
+      for(var j=0;j<others.length&&left>0;j++){var take=Math.min(left,state.bfPct[others[j]]||0);state.bfPct[others[j]]-=take;left-=take;}
+    }
+  }else{
+    /* 减少这一类：把差额加回其他类（平均） */
+    var give=-actual,others2=keys.filter(function(k){return k!==key;});
+    var per=Math.floor(give/others2.length),rem=give-per*others2.length;
+    others2.forEach(function(k,i){state.bfPct[k]=(state.bfPct[k]||0)+per+(i<rem?1:0);});
+  }
+  save();
+}
+function bfPctReset(){
+  state.bfPct={中式:20,西式:20,简单:15,快手:15,懒人:15,儿童:15};save();
+}
 /* 生成一组早餐：先定用几个类目，再每类各选一样 */
 function genBreakfast(fridge,have,sea,avoid){
   avoid=avoid||[];
+  /* v2：按偏好抽早餐类型，作为本次候选白名单（多出现权重高、不参与=0） */
+  var bfType=drawBfType(),typeWhitelist=bfType?bfType.items:null;
   /* 1) 决定这次用哪几个类目：2/3/4 类随机，主食与蛋白质优先入选（保证有碳水和蛋白） */
   var want=2+Math.floor(Math.random()*3);   /* 2~4 */
   var order=['staple','protein','fruit','drink'];
@@ -980,6 +1876,11 @@ function genBreakfast(fridge,have,sea,avoid){
     var ck=chosen[ci];
     if(used[ck])continue;
     var cand=catCandidates(ck).filter(function(n){return items.indexOf(n)<0;});
+    /* v2：按早餐类型白名单优先取候选（该类型常出现的食物），没有再退回全类目 */
+    if(typeWhitelist){
+      var inType=cand.filter(function(n){return typeWhitelist.indexOf(n)>=0;});
+      if(inType.length)cand=inType;
+    }
     /* 一周内尽量不重样：优先排除已用过的食材（若全被排除则放宽） */
     if(avoid.length){
       var fresh=cand.filter(function(n){return avoid.indexOf(n)<0;});
@@ -1039,7 +1940,7 @@ function genBreakfast(fridge,have,sea,avoid){
       if(add1.length)fs.push(rand(add1));
     }
     if(!fs.length)return {items:[],time:''};
-    return {items:fs,time:d.time||'',from:d.name,cats:Object.keys(fu)};
+    return {items:fs,time:d.time||'',from:d.name,cats:Object.keys(fu),btype:bfType?bfType.k:''};
   }
   /* 3) 时长：按实际选中的食材估，最花时间的那样决定总时长 */
   var BF_MIN={'吐司':3,'面包':3,'贝果':3,'牛角包':3,'燕麦':5,'三明治':5,'包子':5,'馒头':3,'花卷':5,'小馄饨':8,'馄饨':10,'饺子':10,'手抓饼':8,'面条':10,'米线':10,'玉米面条':10,'玉米':10,'红薯':15,'米饭':2,
@@ -1051,7 +1952,7 @@ function genBreakfast(fridge,have,sea,avoid){
   var time=(maxMin<=3?'3～5 分钟':(maxMin<=6?'5～8 分钟':(maxMin<=10?'8～12 分钟':'12～18 分钟')));
   /* 4) 名称：给这一组起个名字，方便识别 */
   var nm=items.slice(0,2).join('＋')+(items.length>2?' 等 '+items.length+' 样':'');
-  return {items:items,time:time,from:nm,cats:chosen.filter(function(ck){return used[ck];})};
+  return {items:items,time:time,from:nm,cats:chosen.filter(function(ck){return used[ck];}),btype:bfType?bfType.k:''};
 }
 
 /* 自动生成菜品：从食材库里取真实食材，按家常菜规则起名 */
@@ -1093,27 +1994,66 @@ function genDish(){
   state.dishFilter='全部';save();renderAll();toast('已生成：'+name);
 }
 
-/* 菜品库 */
+/* 菜品库：四维浏览（餐次/菜品类型/食材/风味）。筛选只作用于展示，不碰菜单生成 */
+function dimTagOf(d,dim){
+  if(dim==='kind')return dishKind(d);
+  if(dim==='meal')return dishMeals(d);
+  if(dim==='flavor')return [dishFlavor(d)];
+  return [];
+}
 function renderDishes(){
   document.getElementById('dishCount').textContent='共 '+state.dishes.length+' 道';
-  var f=state.dishFilter||'全部';
-  document.getElementById('dishFilter').innerHTML=['全部'].concat(DISH_CATS).map(function(t){
-    var n=t==='全部'?state.dishes.length:state.dishes.filter(function(d){return (d.cat||'')===t;}).length;
+  var dim=state.dishDim||'kind',f=state.dishFilter||'全部';
+  /* 四维切换条 */
+  var seg=document.getElementById('dishDimSeg');
+  if(seg)seg.innerHTML=DISH_DIMS.map(function(x){
+    return '<button class="'+(dim===x.k?'on':'')+'" data-ddim="'+x.k+'">'+x.n+'</button>';
+  }).join('');
+  /* 食材维度：复用「按食材看」一材多用，不显示类型胶囊 */
+  if(dim==='ing'){
+    document.getElementById('dishFilter').hidden=true;
+    return renderDishesByIng();
+  }
+  /* 其余三维的胶囊 */
+  var opts=DISH_KINDS;
+  if(dim==='meal')opts=DISH_MEALS;
+  if(dim==='flavor')opts=DISH_FLAVORS;
+  var fbox=document.getElementById('dishFilter');
+  fbox.hidden=false;
+  fbox.innerHTML=opts.map(function(t){
+    var n=t==='全部'?state.dishes.length:state.dishes.filter(function(d){
+      var tg=dimTagOf(d,dim);return tg.indexOf(t)>=0;
+    }).length;
     return '<span class="chip'+(f===t?' on':'')+'" data-dfilter="'+t+'">'+t+' '+n+'</span>';
   }).join('');
-  var seg=document.getElementById('dishViewSeg');
-  if(seg)seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',(state.dishView||'dish')===b.dataset.dview);});
-  document.getElementById('dishFilter').hidden=(state.dishView==='ing');
-  if(state.dishView==='ing')return renderDishesByIng();
-  var list=state.dishes.filter(function(d){return f==='全部'||(d.cat||'')===f;});
-  document.getElementById('dishGrid').innerHTML=list.length?list.map(function(d){
-    var tags=(d.tags||[d.type]).map(function(t){return '<span class="tp tp-'+t+'">'+t+'</span>';}).join('');
-    return '<div class="dish'+(d.fav?' favd':'')+'"><div class="nm">'+esc(d.name)+'<button class="favbtn'+(d.fav?' on':'')+'" data-fav="'+d.id+'" title="标为常做菜">'+(d.fav?'★':'☆')+'</button></div><span class="tps">'+tags+'</span>'+
-      '<div class="ig">主料：'+esc((d.ings||[]).join('、')||'—')+'</div>'+
-      (d.note?'<div class="nt">'+esc(d.note)+'</div>':'')+
-      (d.time?'<span class="tm">⏱ '+esc(d.time)+'</span>':'')+
-      '<button class="ed" data-dedit="'+d.id+'">编辑</button></div>';
-  }).join(''):'<div class="empty" style="grid-column:1/-1">这个分类下还没有菜，换个分类或点右上角添加。</div>';
+  var list=state.dishes.filter(function(d){
+    if(f==='全部')return true;
+    return dimTagOf(d,dim).indexOf(f)>=0;
+  });
+  /* 单列展示，按菜品类型分组标题（仅当菜品类型维度的「全部」下） */
+  var html='';
+  if(dim==='kind'&&f==='全部'){
+    DISH_KINDS.slice(1).forEach(function(k){
+      var grp=list.filter(function(d){return dishKind(d)===k;});
+      if(!grp.length)return;
+      html+='<div class="dhgroup"><h3>'+k+' <small>'+grp.length+' 道</small></h3>'+grp.map(dishCard).join('')+'</div>';
+    });
+  }else{
+    html=list.length?list.map(dishCard).join(''):'<div class="empty" style="grid-column:1/-1">这个分类下还没有菜，换个分类或点右上角添加。</div>';
+  }
+  document.getElementById('dishGrid').innerHTML=html;
+}
+/* 单张菜品卡：带四维标签 */
+function dishCard(d){
+  var k=dishKind(d),ml=dishMeals(d),fl=dishFlavor(d);
+  var tags='<span class="tp tp-'+k+'">'+k+'</span>';
+  ml.forEach(function(m){if(m!=='午餐'&&m!=='晚餐')tags+='<span class="tp tp-'+m+'">'+m+'</span>';});
+  if(k==='饮品'||k==='甜品')tags+='<span class="tp tp-'+fl+'">'+fl+'</span>';
+  return '<div class="dish'+(d.fav?' favd':'')+'"><div class="nm">'+esc(d.name)+'<button class="favbtn'+(d.fav?' on':'')+'" data-fav="'+d.id+'" title="标为常做菜">'+(d.fav?'★':'☆')+'</button></div><span class="tps">'+tags+'</span>'+
+    '<div class="ig">主料：'+esc((d.ings||[]).join('、')||'—')+'</div>'+
+    (d.note?'<div class="nt">'+esc(d.note)+'</div>':'')+
+    (d.time?'<span class="tm">⏱ '+esc(d.time)+'</span>':'')+
+    '<button class="ed" data-dedit="'+d.id+'">编辑</button></div>';
 }
 /* 按食材看：一种食材能做哪几道菜（一材多用），常做多的食材排前面 */
 function renderDishesByIng(){
@@ -1160,64 +2100,51 @@ function addMyIngredient(){
   save();renderIngredients();renderFridge();renderShop();renderMode();
   toast('已加入现有食材 '+added+' 项'+(already?'（'+already+' 项本来就有）':''));
 }
+/* 食材库＝纯卡片数据总库（2026-12-18 am 定稿）：
+   加过的每种食材一张卡，有/无库存都收；只放静态属性（图标·名称·分类·大卡·保鲜时长·用于N道菜）。
+   不放买入日期、临期天数、数量、有无库存——那些归冰箱与库存。点卡片进编辑。 */
+function ingUsedCount(name){
+  var n=0;(state.dishes||[]).forEach(function(d){if((d.ings||[]).indexOf(name)>=0)n++;});return n;
+}
 function renderIngredients(){
-  var cA=0,cB=0,cC=0,have=0;
-  state.pantry.forEach(function(p){var g=p.grade||'B';if(g==='A')cA++;else if(g==='C')cC++;else cB++;if(p.status==='have')have++;});
-  document.getElementById('ingCount').textContent='共 '+state.pantry.length+' 项 · 现有 '+have+' 项';
-  document.getElementById('ingStat').innerHTML='<span class="grade A">A 常购 '+cA+'</span> <span class="grade B">B 灵活 '+cB+'</span> <span class="grade C">C 偶尔 '+cC+'</span>';
-  /* 双模式显示控制 + 添加分类 chips */
-  var lm=(state.ingView||'list')!=='edit';
-  var eb2=document.getElementById('ingEditBtn');if(eb2)eb2.hidden=lm;
-  var mbx=document.querySelector('#tabIngredients .mybox');if(mbx)mbx.hidden=!lm;
-  var ia2=document.getElementById('ingAddBtn2');if(ia2)ia2.hidden=lm;
-  var se2=document.getElementById('ingSearch');if(se2)se2.hidden=lm;
-  var st2=document.getElementById('ingStat');if(st2)st2.hidden=lm;
-  var nt2=document.querySelector('#tabIngredients .note');if(nt2)nt2.hidden=lm;
-  var il2=document.getElementById('ingList');if(il2)il2.hidden=lm;
-  var vs2=document.getElementById('ingViewSeg');
-  if(vs2)vs2.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',(state.ingView||'list')===b.dataset.ingview);});
-  var acc=document.getElementById('addCatChips');
-  if(acc)acc.innerHTML='<button class="chip'+((state.ingAddCat||'')===''?' on':'')+'" data-addcat="">自动归类</button>'+CATS10.map(function(c){return '<button class="chip'+((state.ingAddCat||'')===c?' on':'')+'" data-addcat="'+esc(c)+'">'+esc(c.replace(/^\d+ /,''))+'</button>';}).join('');
-  var edit=!!state.ingEdit;
-  var eb=document.getElementById('ingEditBtn');if(eb){eb.classList.toggle('on',edit);eb.textContent=edit?'✓ 完成':'✎ 管理食材';}
-  var list=document.getElementById('ingList');if(list)list.classList.toggle('igedit',edit);
-  /* 本周现有食材：所有标「有」的集中显示，点 × 可移出 */
-  var mine=state.pantry.filter(function(p){return p.status==='have';});
-  var mg={};mine.forEach(function(p){var c=p.cat||'其他';(mg[c]=mg[c]||[]).push(p);});
-  var mcats=Object.keys(mg).sort();
-  document.getElementById('myIngChips').innerHTML=mine.length
-    ?mcats.map(function(c){return '<div class="mingcat"><div class="mcat">'+esc(c)+' · '+mg[c].length+'</div>'+mg[c].map(function(p){return '<span class="mchip"><span class="mn" data-igopen="'+p.id+'" title="改名 / 分类 / 营养">'+esc(p.name)+'</span><button class="mx" data-mydel="'+p.id+'" title="移出现有食材">×</button></span>';}).join('')+'</div>';}).join('')
-    :'<div class="mempty">还没有现有食材。点「＋ 添加食材」添加，或切到「编辑」从大纲勾「＋我有」。</div>';
+  document.getElementById('ingCount').textContent='共 '+state.pantry.length+' 种食材';
   var q=(document.getElementById('ingSearch').value||'').trim();
-  var html='',groups={};
-  state.pantry.forEach(function(p){if(q&&p.name.indexOf(q)<0)return;(groups[p.cat]=groups[p.cat]||[]).push(p);});
-  var cats=Object.keys(groups);
-  cats.sort(function(a,b){if(a==='我的食材')return -1;if(b==='我的食材')return 1;return 0;});
-  cats.forEach(function(cat){
-    var open=q?true:!!(state.ingOpen&&state.ingOpen[cat]);
-    html+='<div class="pantrycat'+(open?'':' collapsed')+'"><h3 data-cat="'+esc(cat)+'"><span class="carw">▾</span>'+esc(cat)+'<span class="catcnt"> · '+groups[cat].length+'</span></h3>';
-    var subs={},order=[];
-    groups[cat].forEach(function(p){var s=p.sub||'其他';if(!subs[s]){subs[s]=[];order.push(s);}subs[s].push(p);});
-    order.forEach(function(s){
-      html+='<div class="psub">'+esc(s)+'</div>';
-      subs[s].forEach(function(p){
-        var pnb=nutriFor(p.name).map(function(k){
-          return '<span class="nb'+(NUTRI_DEF[k]&&NUTRI_DEF[k].g==='fit'?' fit':'')+'">'+NUTRI_NAME[k]+'</span>';
-        }).join('');
-        var g=p.grade||'B';
-        var front='<div class="prow igfront">'+(edit?'<span class="iggrip">⋮⋮</span>':'')+'<span class="grade '+g+'">'+g+'</span><span class="pn">'+esc(p.name)+'</span>'+
-          (pnb?'<span class="pnb">'+pnb+'</span>':'')+
-          '<button class="ihave'+(p.status==='have'?' on':'')+'" data-ihave="'+p.id+'" title="标为现有食材 / 取消">'+(p.status==='have'?'✓已有':'＋我有')+'</button></div>';
-        if(edit){
-          html+='<div class="igwrap" data-igid="'+p.id+'">'+front+'<div class="igacts"><button class="igren" data-igren="'+p.id+'">改名</button><button class="ignut" data-ignut="'+p.id+'">营养</button><button class="igdel" data-igdel="'+p.id+'">删除</button></div></div>';
-        }else{
-          html+='<div class="igwrap">'+front+'</div>';
-        }
-      });
-    });
-    html+='</div>';
+  var nav=state.ingCatNav||'';
+  /* 顶部分类导航：数量按全部食材统计（不受搜索影响），选中态浅绿、深绿克制 */
+  var navBox=document.getElementById('ingCatNav');
+  if(navBox){
+    var cntBy={};state.pantry.forEach(function(p){var c=catLabel(p.cat);cntBy[c]=(cntBy[c]||0)+1;});
+    var nh='<button class="icn'+(nav===''?' on':'')+'" data-ingcatnav="">全部 <span>'+state.pantry.length+'</span></button>';
+    CAT_LABELS.forEach(function(c){if(cntBy[c])nh+='<button class="icn'+(nav===c?' on':'')+'" data-ingcatnav="'+esc(c)+'">'+esc(c)+' <span>'+cntBy[c]+'</span></button>';});
+    Object.keys(cntBy).forEach(function(c){if(CAT_LABELS.indexOf(c)<0)nh+='<button class="icn'+(nav===c?' on':'')+'" data-ingcatnav="'+esc(c)+'">'+esc(c)+' <span>'+cntBy[c]+'</span></button>';});
+    navBox.innerHTML=nh;
+  }
+  var arr=state.pantry.filter(function(p){
+    if(q&&p.name.indexOf(q)<0)return false;
+    if(nav&&catLabel(p.cat)!==nav)return false;
+    return true;
   });
-  document.getElementById('ingList').innerHTML=html||'<div class="empty">没找到这个食材</div>';
+  var catOrder={};arr.forEach(function(p){var c=catLabel(p.cat);(catOrder[c]=catOrder[c]||[]).push(p);});
+  var cats=Object.keys(catOrder);
+  cats.sort(function(a,b){var ia=CAT_LABELS.indexOf(a),ib=CAT_LABELS.indexOf(b);if(ia<0)ia=99;if(ib<0)ib=99;return ia-ib;});
+  var html='';
+  cats.forEach(function(cat){
+    html+='<div class="ingcard-cat"><div class="ingcard-cat-hd">'+esc(cat)+' <span>· '+catOrder[cat].length+'</span></div><div class="ingcard-grid">';
+    catOrder[cat].forEach(function(p){
+      var kcal=(p.kcal!==undefined&&p.kcal!==''&&p.kcal!==null)?(esc(p.kcal)+' kcal'):'—';
+      var keep=(p.expDays!==undefined&&p.expDays!==''&&p.expDays!==null)?(esc(p.expDays)+' 天'):'—';
+      var used=ingUsedCount(p.name);
+      html+='<div class="ingcard" data-igopen="'+p.id+'" role="button" tabindex="0" title="点开编辑：改名 / 分类 / 营养 / 大卡">'
+        +'<div class="ingcard-top"><div class="ingcard-nm"><b>'+esc(p.name)+'</b><span>'+esc(p.sub||'')+'</span></div></div>'
+        +'<div class="ingcard-rows">'
+        +'<div><span>大卡</span><b>'+kcal+'</b></div>'
+        +'<div><span>保鲜</span><b>'+keep+'</b></div>'
+        +'<div><span>用于</span><b>'+used+' 道菜</b></div>'
+        +'</div></div>';
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('ingList').innerHTML=html||'<div class="empty">没找到这个食材（换个分类或关键词试试）</div>';
 }
 /* 改名 / 删除：删除原名拉黑，避免 load 时从写死大纲补回 */
 var igEditId=null,igNutPick=[];
@@ -1232,11 +2159,12 @@ function openIngRename(id){
   var p=state.pantry.filter(function(x){return x.id===id;})[0];if(!p)return;
   igEditId=id;
   document.getElementById('igNewName').value=p.name;
+  var kc=document.getElementById('igKcal');if(kc)kc.value=p.kcal||'';
   igNutPick=nutriFor(p.name).slice();
   renderIgNutChips();
   window._igCatPick=p.cat||'';
   var cc=document.getElementById('igCatChips');
-  if(cc)cc.innerHTML=CATS10.map(function(c){return '<button class="chip'+(window._igCatPick===c?' on':'')+'" data-igcat="'+esc(c)+'">'+esc(c.replace(/^\d+ /,''))+'</button>';}).join('');
+  if(cc)cc.innerHTML=CATS10.map(function(c){return '<button class="chip'+(window._igCatPick===c?' on':'')+'" data-igcat="'+esc(c)+'">'+esc(catLabel(c))+'</button>';}).join('');
   document.getElementById('ingMask').hidden=false;
   setTimeout(function(){var el=document.getElementById('igNewName');el.focus();el.select();},30);
 }
@@ -1262,10 +2190,20 @@ function saveIngRename(){
   }
   /* 本次勾选的营养标签写进覆盖层；空数组＝显式清空 */
   state.ingNutriOv[n]=igNutPick.slice();
+  /* 热量 / 大卡：可留空，后期再填 */
+  var kc=document.getElementById('igKcal');
+  p.kcal=kc&&kc.value!==''?kc.value:'';
   recalcDishNutri();
   if(window._igCatPick&&p.cat!==window._igCatPick){p.cat=window._igCatPick;p.sub='其他';if(!state.catOv)state.catOv={};state.catOv[p.name]=window._igCatPick;}
   document.getElementById('ingMask').hidden=true;igEditId=null;igNutPick=[];
-  save();renderAll();toast('已保存：'+n+'（营养标签已同步到菜品菜单）');
+  save();renderAll();
+  if(_ingFromDish&&window._dishDraft){
+    /* 从菜品弹窗新建的：把新食材名带回菜品主料，恢复菜品填写 */
+    if(window._dishDraft.ing.indexOf(p.name)<0)window._dishDraft.ing.push(p.name);
+    restoreDishDraft();
+  }else{
+    toast('已保存：'+n+'（营养标签已同步到菜品菜单）');
+  }
 }
 function deleteIng(id){
   var p=state.pantry.filter(function(x){return x.id===id;})[0];if(!p)return;
@@ -1282,31 +2220,67 @@ function renderFridge(){
   var have=0,need=0,skip=0;
   state.pantry.forEach(function(p){if(p.status==='have')have++;else if(p.status==='need')need++;else if(p.status==='skip')skip++;});
   document.getElementById('fridgeCount').textContent='有 '+have+' · 补 '+need+' · 不买 '+skip;
-  /* 分区图：每格列出放在这格的食材（最多显示 6 个 + 剩余数） */
+
+  /* ===== 顶部库存概况：食材总数 / 有库存 / 临期 / 今日到期 ===== */
+  var nearCnt=0,todayCnt=0;
+  state.pantry.forEach(function(p){
+    if(p.status!=='have')return;
+    var ei=fcExpInfo(p);
+    if(ei.tier==='mid'||(ei.tier==='bad'&&ei.label.indexOf('已过期')<0&&ei.label!=='今天到期'))nearCnt++;
+    if(ei.label==='今天到期')todayCnt++;
+  });
+  document.getElementById('fridgeStats').innerHTML=
+    '<div class="sb"><div class="n">'+state.pantry.length+'</div><div class="lb">食材总数</div></div>'+
+    '<div class="sb"><div class="n">'+have+'</div><div class="lb">有库存</div></div>'+
+    '<div class="sb warn"><div class="n">'+nearCnt+'</div><div class="lb">临期提醒</div></div>'+
+    '<div class="sb danger"><div class="n">'+todayCnt+'</div><div class="lb">今日到期</div></div>';
+
+  /* ===== 分区清单：按食材固定位置统计真实库存（未定位的按类别推断归组） ===== */
   var byZone={};
   state.pantry.forEach(function(p){
     var z=state.fridge[p.id]||guessZone(p);
     if(!z)return;(byZone[z]=byZone[z]||[]).push(p);
   });
-  document.getElementById('fridgeMap').innerHTML=ZONES.map(function(z){
+  var ZONE_ICON={c1:'🥛',c2:'🥚',c3:'🍲',cl:'🥬',cr:'🍎',door:'🧂',f1:'🥩',f2:'🐄',f3:'🍗',f4:'🧆',f5:'🥟',f6:'🧊',s1:'🍚',s2:'🧂',s3:'🍄',s4:'🥤'};
+  function zoneCardHtml(z,frozen){
     var arr=byZone[z.k]||[];
-    var haveArr=arr.filter(function(p){return p.status==='have';});
-    var show=arr.slice(0,6).map(function(p){
-      return esc(p.name)+(p.status==='have'?'<span style="color:#35462D">●</span>':p.status==='need'?'<span style="color:#993C1D">○</span>':'');
-    }).join('、');
-    var more=arr.length>6?' 等 '+arr.length+' 项':'';
-    var body=arr.length?(show+more+'<br><b>'+haveArr.length+' 项有库存</b>'):'<span class="empty">还没放食材</span>';
-    return '<div class="zslot '+z.t+'"><div class="zh">'+z.n+'</div><div class="zu">'+z.u+'</div>'+
-      '<div class="zc'+(arr.length?'':' empty')+'">'+body+'</div></div>';
-  }).join('');
-  /* 先吃榜：标了「有」的按保鲜参考值排序，越靠前越要趁早吃（易坏≤3天最优先） */
+    var hv=arr.filter(function(p){return p.status==='have';});
+    var hasNear=hv.some(function(p){var ei=fcExpInfo(p);return ei.tier==='mid'||ei.tier==='bad';});
+    var badge=!hv.length?'<span class="zbadge">暂无库存</span>':
+      '<span class="zbadge '+(hasNear?'near':'has')+'">'+hv.length+' 项有库存</span>';
+    return '<div class="zr'+(frozen?' frozen':'')+'" data-zone="'+z.k+'" role="button" tabindex="0">'+
+      '<span class="zic">'+(ZONE_ICON[z.k]||'📦')+'</span>'+
+      '<span class="zk"><span class="kn">'+esc(z.sn||z.n)+'</span>'+
+        '<span class="ku">'+esc(z.u)+'</span>'+
+        '<span class="kp">'+esc(z.pv||'')+'</span></span>'+
+      '<span class="zright">'+badge+'<span class="zgo">›</span></span></div>';
+  }
+  function rowsHtml(rows,frozen){
+    return rows.map(function(row){
+      if(row.length===1)return zoneCardHtml(zoneByKey(row[0]),frozen);
+      return '<div class="zgrid2">'+row.map(function(k){return zoneCardHtml(zoneByKey(k),frozen);}).join('')+'</div>';
+    }).join('');
+  }
+  var coldOpen=zoneFold.cold!==true,frozenOpen=zoneFold.frozen!==true;
+  var coldCount=COLD_ROWS.reduce(function(s,r){return s+r.reduce(function(t,k){return t+(byZone[k]||[]).filter(function(p){return p.status==='have';}).length;},0);},0);
+  var frozenCount=FROZEN_ROWS.reduce(function(s,r){return s+r.reduce(function(t,k){return t+(byZone[k]||[]).filter(function(p){return p.status==='have';}).length;},0);},0);
+  document.getElementById('fridgeMap').innerHTML=
+    '<div class="zbox"><div class="zbox-hd" data-fold="cold" role="button" tabindex="0">'+
+      '<span class="snow">❄</span><span class="t">冷藏室｜上层 · 保鲜区</span>'+
+      '<span class="c">'+coldCount+' 项</span><span class="fold">'+(coldOpen?'▾':'▸')+'</span></div>'+
+      (coldOpen?'<div class="zbox-body">'+rowsHtml(COLD_ROWS,false)+'</div>':'')+'</div>'+
+    '<div class="zbox"><div class="zbox-hd frozen-hd" data-fold="frozen" role="button" tabindex="0">'+
+      '<span class="snow">❄</span><span class="t">冷冻室｜下层 · 冷冻区</span>'+
+      '<span class="c">'+frozenCount+' 项</span><span class="fold">'+(frozenOpen?'▾':'▸')+'</span></div>'+
+      (frozenOpen?'<div class="zbox-body">'+rowsHtml(FROZEN_ROWS,true)+'</div>':'')+'</div>';
+
+  /* 先吃榜：精简一行 */
   var haveArr=state.pantry.filter(function(p){return p.status==='have';});
   var tierRank={bad:0,mid:1,keep:2};
   haveArr.sort(function(a,b){return (tierRank[shelfTier(a.name)]-tierRank[shelfTier(b.name)])||(shelfDays(a.name)-shelfDays(b.name));});
-  document.getElementById('prioBox').innerHTML='<b>先吃榜</b>：越靠前越要趁早吃（易坏≤3天的排最前；各地存放条件有差异，闻着看着不对就别吃）。'+
-    (haveArr.length?'<div class="pl">'+haveArr.slice(0,14).map(function(p){
-      return '<span class="pit shelftag '+shelfTier(p.name)+'" style="border-radius:7px">'+esc(p.name)+' · '+esc(shelfLabel(p.name))+'</span>';
-    }).join('')+(haveArr.length>14?'<span class="pit">…还有 '+(haveArr.length-14)+' 项</span>':'')+'</div>':'<div style="margin-top:6px;color:#8A6B28">还没标「有」的食材，去下面勾。</div>');
+  var soon=haveArr.slice(0,4).map(function(p){return p.name;}).join('、');
+  document.getElementById('prioBox').innerHTML='<b>先吃榜</b>：'+
+    (haveArr.length?'最该先吃：'+esc(soon)+(haveArr.length>4?' 等 '+haveArr.length+' 项':'')+'（点区域卡片查看到期）':'还没标「有」的食材。');
   document.getElementById('fridgeStat').innerHTML='有库存 <b>'+have+'</b>　需要补货 <b>'+need+'</b>　暂不购买 <b>'+skip+'</b>　未标记 <b>'+(state.pantry.length-have-need-skip)+'</b>';
   /* 食材行：选位置 + 勾库存 */
   var q=(document.getElementById('fridgeSearch').value||'').trim();
@@ -1324,19 +2298,286 @@ function renderFridge(){
           return '<option value="'+z.k+'"'+(cur===z.k?' selected':'')+'>'+z.n+'</option>';
         }).join('');
         var g=p.grade||'B';
-        var stTag=p.status==='have'?'<span class="shelftag '+shelfTier(p.name)+'">'+esc(shelfLabel(p.name))+'</span>':'';
-        html+='<div class="prow"><span class="grade '+g+'">'+g+'</span><span class="pn">'+esc(p.name)+stTag+'</span>'+
-          '<select data-loc="'+p.id+'" class="locsel" aria-label="'+esc(p.name)+'的位置">'+opts+'</select>'+
-          '<span class="seg3">'+
-          '<button data-status="'+p.id+':have" class="'+(p.status==='have'?'have':'')+'">有</button>'+
-          '<button data-status="'+p.id+':need" class="'+(p.status==='need'?'need':'')+'">补</button>'+
-          '<button data-status="'+p.id+':skip" class="'+(p.status==='skip'?'skip':'')+'">不买</button>'+
-          '</span></div>';
+        /* 单品卡：收起态＝数量/到期状态/位置；展开态＝生产日期/到期三选一/备注 */
+        /* 有日期区数据时用真实到期徽标，避免和静态"易坏·N天"重复 */
+        var stTag=(p.status==='have'&&!p.expMode)?'<span class="shelftag '+shelfTier(p.name)+'">'+esc(shelfLabel(p.name))+'</span>':'';
+        var ei=fcExpInfo(p);
+        var expTag=ei.tier==='none'?'<span class="fc-exp fc-long">长期</span>':
+          '<span class="fc-exp fc-'+ei.tier+'">'+esc(ei.label)+(ei.date?' · '+ei.date:'')+'</span>';
+        var qtyTxt=p.qty||'';
+        var locTxt=ZONES.filter(function(z){return z.k===cur;}).map(function(z){return z.n;})[0]||'未定位';
+        var isOpen=!!fcardOpen[p.id];
+        var head='<div class="fc-head" data-fcopen="'+p.id+'" role="button" tabindex="0">'+
+            '<span class="grade '+g+'">'+g+'</span><span class="pn">'+esc(p.name)+stTag+'</span>'+expTag+
+            '<span class="fc-meta">'+esc(qtyTxt||'—')+' · '+esc(locTxt)+'</span>'+
+            '<span class="fc-caret">'+(isOpen?'▴':'▾')+'</span></div>';
+        var detail='';
+        if(isOpen){
+          var em=p.expMode||'';
+          var tri='<div class="fc-tri">'+
+            '<button data-fcmode="'+p.id+':days" class="'+(em==='days'?'on':'')+'">填天数</button>'+
+            '<button data-fcmode="'+p.id+':date" class="'+(em==='date'?'on':'')+'">填到期日</button>'+
+            '<button data-fcmode="'+p.id+':long" class="'+(em==='long'?'on':'')+'">长期</button></div>';
+          var expBody='';
+          if(em==='days'){
+            expBody='<div class="fc-inline"><input type="number" min="1" placeholder="7" data-fcfield="'+p.id+':expDays" value="'+esc(p.expDays||'')+'" aria-label="保质期天数"> 天'+
+              (p.prodDate?' · 自 '+esc(p.prodDate)+' 算到 '+(ei.date||'—'):'')+'</div>';
+          }else if(em==='date'){
+            expBody='<div class="fc-inline"><input type="date" data-fcfield="'+p.id+':expDate" value="'+esc(p.expDate||'')+'" aria-label="到期日"></div>';
+          }else{
+            expBody='<div class="fc-hint">不进到期提醒、不标红，适合米面油盐、调料、耐存干货</div>';
+          }
+          detail='<div class="fc-detail">'+
+            '<div class="fc-fld"><span class="fc-lb">数量</span><input data-fcfield="'+p.id+':qty" value="'+esc(qtyTxt)+'" placeholder="例如：1 把"></div>'+
+            '<div class="fc-fld"><span class="fc-lb">生产日期</span><input type="date" data-fcfield="'+p.id+':prodDate" value="'+esc(p.prodDate||'')+'" aria-label="生产日期"></div>'+
+            '<div class="fc-fld"><span class="fc-lb">到期</span><div class="fc-expbox">'+tri+expBody+'</div></div>'+
+            '<div class="fc-fld"><span class="fc-lb">备注</span><input data-fcfield="'+p.id+':note" value="'+esc(p.note||'')+'" placeholder="可不填"></div>'+
+            '<div class="fc-foot"><span>点名称收起 · 改完自动存</span><button class="fc-del" data-fcdel="'+p.id+'">移除</button></div>'+
+            '</div>';
+        }
+        html+='<div class="prow fc-card'+(isOpen?' open':'')+'">'+head+detail+
+          '<div class="fc-ops"><select data-loc="'+p.id+'" class="locsel" aria-label="'+esc(p.name)+'的位置">'+opts+'</select></div></div>';
       });
     });
     html+='</div>';
   });
   document.getElementById('fridgeList').innerHTML=html||'<div class="empty">没找到这个食材</div>';
+}
+
+/* ===== 区域详情页：点分区卡片进入，看完整清单 + 增删改 + 数量/位置/到期 ===== */
+var zoneOpenKey='';
+function syncFridge(){
+  renderFridge();
+  renderShelf();
+  if(!document.getElementById('zoneMask').hidden&&zoneOpenKey)renderZoneList();
+}
+/* 方案A（2026-12-18 am 定）：归位到格子 / 填了数量 = 自动算有库存。
+   统一「区域清单（认归位或数量）」与「冰箱概览徽标（认 status=have）」两套判断，
+   解决"已填入却显示暂无库存"。只改 status，不动位置/数量/采购口径。 */
+function markHave(id){
+  var p=state.pantry.filter(function(x){return x.id===id;})[0];
+  if(p)p.status='have';
+}
+function zoneItems(zk){
+  /* 只列"真实有"的：用户明确归位到本格（含新加入的），或填了数量的；纯参考名（未归位且无数量）不进清单 */
+  return state.pantry.filter(function(p){
+    var placed=state.fridge[p.id]===zk;
+    var inZone=(state.fridge[p.id]||guessZone(p))===zk;
+    var real=placed||(!!(p.qty||'').trim());
+    return inZone&&real;
+  });
+}
+var sugExpanded=false;
+function renderSugBox(){
+  var z=zoneByKey(zoneOpenKey);if(!z)return;
+  var box=document.getElementById('zoneSub');
+  box.classList.toggle('open',sugExpanded);
+  box.innerHTML='<div class="zsug-hd"><span><b>建议放：</b>'+esc(z.u)+'</span><span class="zsug-arrow">'+(sugExpanded?'收起 ▴':'看建议 ▾')+'</span></div>'+
+    (sugExpanded?'<div class="zsug-body">可放参考（点名字直接加入）：<div class="zsug-chips">'+
+      (z.pv||'').split('、').filter(Boolean).map(function(nm){
+        return '<span class="zsug-chip" data-sugadd="'+esc(nm)+'">'+esc(nm)+'<i>＋</i></span>';
+      }).join('')+
+      '<div class="zsug-note">只是建议，实际放别的也可以</div></div>':'');
+}
+function openZoneDetail(zk){
+  var z=zoneByKey(zk);if(!z)return;
+  zoneOpenKey=zk;sugExpanded=false;
+  var ch=document.getElementById('zoneAddChoose');if(ch)ch.hidden=true;
+  document.getElementById('zoneTitle').textContent=z.n;
+  renderSugBox();
+  renderZoneList();
+  document.getElementById('zoneMask').hidden=false;
+}
+/* 区域页：紧凑清单行（名称·数量 / 到期状态 / 用掉1·移动）；点整行才进单品卡编辑 */
+function renderZoneList(){
+  var zk=zoneOpenKey,z=zoneByKey(zk);if(!z)return;
+  var arr=zoneItems(zk);
+  var rank={bad:0,mid:1,keep:2,none:3};
+  arr.sort(function(a,b){return (rank[fcExpInfo(a).tier]-rank[fcExpInfo(b).tier]);});
+  var html='';
+  if(!arr.length){
+    html='<div class="zempty">这一格还没有食材<br>点下面「添加食材」放进来</div>';
+  }
+  arr.forEach(function(p){
+    var ei=fcExpInfo(p);
+    /* 参考图3：图标 + 名称/状态 + 数量·到期；临期整卡变色突出；行上无操作按钮 */
+    var st=ei.tier==='bad'?'已过期':(ei.tier==='mid'?'临期':'保存中');
+    var stc=ei.tier==='bad'?'bad':(ei.tier==='mid'?'mid':'keep');
+    var cardCls=ei.tier==='bad'?' danger':(ei.tier==='mid'?' warn':'');
+    var expTxt=ei.tier==='none'?'保质期充足':(ei.label+(ei.date?' · 到期 '+ei.date:''));
+    var qty=p.qty||'';
+    var qtyLine=qty?(esc(qty)+' · '+esc(expTxt)):'暂无库存 · '+esc(expTxt);
+    html+='<div class="zrow'+cardCls+'" data-zitem="'+p.id+'" role="button" tabindex="0">'+
+      '<div class="zrow-name"><span class="zic">'+esc(foodIcon(p))+'</span>'+esc(p.name)+'</div>'+
+      '<div class="zrow-qty">'+esc(qty||'待填数量')+'</div>'+
+      '<div class="zrow-exp">'+esc(expTxt)+'</div>'+
+      '<span class="zst '+stc+'">'+st+'</span>'+
+      '</div>';
+  });
+  document.getElementById('zoneList').innerHTML=html;
+}
+/* 食材详情卡（点行弹出，参考图2）：名称状态数量 + 左右对齐信息 + 编辑/移动/删除；无购买日 */
+var detailOpenId='';
+function openDetailCard(id){
+  var p=state.pantry.filter(function(x){return x.id===id;})[0];if(!p)return;
+  detailOpenId=id;
+  document.getElementById('detailTitle').textContent=p.name+' · 详情';
+  renderDetailCard();
+  document.getElementById('detailMask').hidden=false;
+}
+function renderDetailCard(){
+  var p=state.pantry.filter(function(x){return x.id===detailOpenId;})[0];if(!p)return;
+  var ei=fcExpInfo(p);
+  var st=ei.tier==='bad'?'已过期':(ei.tier==='mid'?'临期':'保存中');
+  var stc=ei.tier==='bad'?'bad':(ei.tier==='mid'?'mid':'keep');
+  var loc=ZONES.filter(function(z){return z.k===(state.fridge[p.id]||guessZone(p));})[0];
+  var expTxt=ei.tier==='none'?'长期':(ei.date+(ei.label?'（'+ei.label+'）':''));
+  var shelf=p.expMode==='long'?'长期':(p.expMode==='days'&&p.expDays?p.expDays+'天':'—');
+  var note=p.note||'无';
+  document.getElementById('detailBody').innerHTML=
+    '<div class="dt-hero"><div class="dt-pic">'+esc(foodIcon(p))+'</div>'+
+      '<div><div class="dt-name">'+esc(p.name)+'<span class="zst '+stc+'">'+st+'</span></div>'+
+      '<div class="dt-qty">'+esc(p.qty||'0 个')+'</div></div></div>'+
+    '<div class="dt-info">'+
+      '<div class="dt-line"><span class="k">存放位置</span><span class="v">'+esc(loc?loc.n:'未定位')+'</span></div>'+
+      '<div class="dt-line"><span class="k">到期日</span><span class="v">'+esc(expTxt)+'</span></div>'+
+      '<div class="dt-line"><span class="k">保质期</span><span class="v">'+esc(shelf)+'</span></div>'+
+      '<div class="dt-line"><span class="k">备注</span><span class="v">'+esc(note)+'</span></div>'+
+    '</div>'+
+    '<div class="dt-acts">'+
+      '<button data-dtedit="'+p.id+'">编辑</button>'+
+      '<button data-dtmove="'+p.id+'">移动位置</button>'+
+      '<button class="dt-del" data-dtdel="'+p.id+'">删除</button>'+
+    '</div>'+
+    '<div class="dt-nobuy">没有购买日 · 只看到期</div>';
+}
+
+/* 单品食材卡编辑（第③层）：名称/数量·生产日期·到期三选一·备注·位置·保存/移除；无购买日 */
+var itemOpenId='';
+var newItemVals=null;
+function harvestItemFields(){
+  var v={};
+  document.querySelectorAll('#itemBody [data-ifield]').forEach(function(el){v[el.dataset.ifield]=el.value;});
+  return v;
+}
+function openItemCard(id){
+  var p=state.pantry.filter(function(x){return x.id===id;})[0];if(!p)return;
+  itemOpenId=id;
+  document.getElementById('itemTitle').textContent=p.name+' · 单品卡';
+  renderItemCard();
+  document.getElementById('itemMask').hidden=false;
+}
+/* 新建食材（路线A）：先不出空数据，保存时才真正入库并归到本格 */
+function openItemNew(){
+  if(!zoneOpenKey)return;
+  itemOpenId='new';
+  newItemVals={name:'',qty:'',icon:'',prodDate:'',expMode:'',expDays:'',expDate:'',note:'',grade:'B',cat:'',sub:''};
+  document.getElementById('itemTitle').textContent='新建食材';
+  renderItemCard();
+  document.getElementById('zoneAddChoose').hidden=true;
+  document.getElementById('itemMask').hidden=false;
+  setTimeout(function(){var n=document.querySelector('#itemBody [data-ifield="name"]');if(n)n.focus();},80);
+}
+function renderItemCard(){
+  var isNew=itemOpenId==='new';
+  var p=isNew?newItemVals:state.pantry.filter(function(x){return x.id===itemOpenId;})[0];
+  if(!p)return;
+  var em=p.expMode||'',ei=fcExpInfo(p);
+  var tri='<div class="it-tri">'+
+    '<button data-imode="days" class="'+(em==='days'?'on':'')+'">填天数</button>'+
+    '<button data-imode="date" class="'+(em==='date'?'on':'')+'">填到期日</button>'+
+    '<button data-imode="long" class="'+(em==='long'?'on':'')+'">长期</button></div>';
+  var expBody='';
+  if(em==='days'){
+    expBody='<div class="it-inline"><input type="number" min="1" placeholder="7" data-ifield="expDays" value="'+esc(p.expDays||'')+'"> 天'+
+      (p.prodDate?' · 自 '+esc(p.prodDate)+' 算到 '+(ei.date||'—'):'')+'</div>';
+  }else if(em==='date'){
+    expBody='<div class="it-inline"><input type="date" data-ifield="expDate" value="'+esc(p.expDate||'')+'"></div>';
+  }else{
+    expBody='<div class="it-hint">不进到期提醒、不标红，适合米面油盐、调料、耐存干货</div>';
+  }
+  var curLoc=isNew?(zoneOpenKey||''):(state.fridge[p.id]||guessZone(p)||'');
+  var opts='<option value="">未定位</option>'+ZONES.map(function(z2){
+    return '<option value="'+z2.k+'"'+(curLoc===z2.k?' selected':'')+'>'+z2.n+'</option>';
+  }).join('');
+  var curIcon=foodIcon(p);
+  document.getElementById('itemBody').innerHTML=
+    '<div class="it-iconrow">'+
+      '<span class="it-iconprev" id="itIconPrev">'+esc(curIcon)+'</span>'+
+      '<div class="it-iconinp"><input data-ifield="icon" id="itIconInput" value="'+esc(p.icon||'')+'" placeholder="'+esc(curIcon)+'" maxlength="8" aria-label="图标字符"><div class="it-icontip">输入 emoji 或任意字符，卡片上就显示它 · 留空自动配</div></div>'+
+    '</div>'+
+    '<div class="it-fld"><span>名称</span><input data-ifield="name" value="'+esc(p.name)+'"></div>'+
+    '<div class="it-fld"><span>数量</span><input data-ifield="qty" value="'+esc(p.qty||'')+'" placeholder="数量，如 6个"></div>'+
+    '<div class="it-fld"><span>生产日期</span><input type="date" data-ifield="prodDate" value="'+esc(p.prodDate||'')+'"></div>'+
+    '<div class="it-fld"><span>到期</span>'+tri+expBody+'</div>'+
+    (isNew?'<div class="it-fld"><span>存放位置</span><span class="it-locfix">'+esc((zoneByKey(zoneOpenKey)||{}).n||'当前格')+' · 保存后可在卡片里改</span></div>'
+      :'<div class="it-fld"><span>存放位置</span><select data-iloc="'+p.id+'" class="locsel">'+opts+'</select></div>')+
+    '<div class="it-fld"><span>备注</span><input data-ifield="note" value="'+esc(p.note||'')+'" placeholder="可不填"></div>'+
+    '<div class="it-nobuy">没有购买日 · 只看到期</div>'+
+    '<div class="it-acts"><button data-iremove="'+p.id+'">移除</button><button class="primary" id="itemSave">保存</button></div>';
+}
+function useOne(id){
+  var p=state.pantry.filter(function(x){return x.id===id;})[0];if(!p)return;
+  var m=/^(\d+)/.exec(p.qty||'');
+  if(!m){toast('先填数量再点用掉');return;}
+  var n=Math.max(0,parseInt(m[1],10)-1);
+  p.qty=p.qty.replace(/^\d+/,String(n));
+  save();renderZoneList();renderFridge();toast(n===0?'用完了：'+p.name:'用掉1，剩 '+p.qty);
+}
+/* 路线B：从食材库挑选——未归位的直接加入，已在别格的移过来 */
+function itemZoneOf(p){
+  if(!p)return '';
+  if(state.fridge[p.id])return state.fridge[p.id];
+  return p.status==='have'?(guessZone(p)||''):'';
+}
+function pickAdd(id){
+  var zk=zoneOpenKey;if(!zk||!id)return;
+  var p=state.pantry.filter(function(x){return x.id===id;})[0];if(!p)return;
+  var cur=itemZoneOf(p);
+  if(cur===zk){toast(p.name+' 已在这一格');return;}
+  state.fridge[p.id]=zk;p.status='have';
+  save();renderPickList();renderZoneList();renderFridge();renderIngredients();renderShop();renderMode();
+  toast('已加入本格：'+p.name);
+}
+function renderPickList(){
+  var zk=zoneOpenKey;if(!zk)return;
+  var q=(document.getElementById('pickSearch').value||'').trim();
+  var free=[],moved=[];
+  state.pantry.forEach(function(p){
+    if(q&&p.name.indexOf(q)<0)return;
+    var cur=itemZoneOf(p);
+    if(cur===zk)return;
+    (cur?moved:free).push(p);
+  });
+  function row(p,cls){
+    var cur=itemZoneOf(p);
+    var zn=cur?((zoneByKey(cur)||{}).n||''):'';
+    return '<div class="pick-row '+cls+'" data-pickid="'+p.id+'" role="button" tabindex="0">'+
+      '<span class="pick-name">'+esc(p.name)+'</span>'+
+      '<span class="pick-note">'+(zn?('已在 '+esc(zn)):'库里 · 未归位')+'</span><span class="pick-go">＋</span></div>';
+  }
+  var html='<div class="pick-group">未归位 · 点了直接加入本格</div>'+
+    (free.length?free.map(function(p){return row(p,'');}).join(''):'<div class="pick-empty">没有匹配的未归位食材</div>')+
+    '<div class="pick-group">已在别格 · 点了移过来</div>'+
+    (moved.length?moved.map(function(p){return row(p,'inzone');}).join(''):'<div class="pick-empty">没有匹配的</div>');
+  if(!free.length&&!moved.length)html='<div class="pick-empty">没找到「'+esc(q)+'」。返回后用「新建食材」建一个。</div>';
+  document.getElementById('pickList').innerHTML=html;
+}
+/* 建议卡联动：点建议名单里的名字直接加入本格 */
+function sugAdd(name){
+  var zk=zoneOpenKey;if(!zk||!name)return;
+  var p=state.pantry.filter(function(x){return x.name===name;})[0];
+  if(p){
+    var cur=itemZoneOf(p);
+    if(cur===zk){toast(name+' 已在本格');return;}
+    state.fridge[p.id]=zk;p.status='have';
+  }else{
+    var id=nid();
+    state.pantry.push({id:id,name:name,cat:'',sub:'',grade:'B',status:'have',qty:'',expMode:'',prodDate:'',expDays:'',expDate:'',note:''});
+    state.fridge[id]=zk;
+  }
+  save();renderZoneList();renderFridge();renderIngredients();renderShop();renderMode();
+  toast('已加入：'+name);
 }
 
 /* 生成模式：现有食材 / 随机 */
@@ -1356,51 +2597,404 @@ function dishFit(d,have,sea){
 function stockSig(){
   return state.pantry.filter(function(p){return p.status==='have';}).map(function(p){return p.name;}).sort().join('|');
 }
+/* ===== 精简重构：视图切换（不改任何业务数据 / 生成算法） ===== */
+var weekEntryView='quick'; /* 快速生成 / 按菜系生成；纯 UI 状态，不进存储 */
+function setWeekEntry(v){
+  weekEntryView=(v==='cuisine')?'cuisine':'quick';
+  var q=document.getElementById('viewQuick'),c=document.getElementById('viewCuisine');
+  if(q)q.hidden=weekEntryView!=='quick';
+  if(c)c.hidden=weekEntryView!=='cuisine';
+  document.querySelectorAll('#weekEntry button').forEach(function(b){b.classList.toggle('on',b.dataset.wentry===weekEntryView);});
+  if(weekEntryView==='cuisine')renderCuisine();
+}
+var locView='fridge'; /* 冰箱 / 货架；纯 UI 状态 */
+function setLoc(v){
+  locView=(v==='shelf')?'shelf':'fridge';
+  var f=document.getElementById('viewFridge'),s=document.getElementById('viewShelf');
+  if(f)f.hidden=locView!=='fridge';
+  if(s)s.hidden=locView!=='shelf';
+  document.querySelectorAll('#locSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.loc===locView);});
+  if(locView==='shelf')renderShelf();
+}
+/* 货架：常温存放（米面粮油/调味/干货/饮品冲调）。只做展示视图，复用 state.pantry / state.fridge，不改字段 */
+var SHELF_ZONES=[
+  {k:'s1',n:'米面区',sn:'米面区',u:'大米、面粉、面条、杂粮',pv:'大米、面粉、挂面、小米',ic:'🍚'},
+  {k:'s2',n:'调味区',sn:'调味区',u:'酱油、醋、盐、糖、香料',pv:'生抽、老抽、香醋、白糖、八角',ic:'🧂'},
+  {k:'s3',n:'干货区',sn:'干货区',u:'干货、菌菇、汤料',pv:'木耳、香菇、枸杞、红枣',ic:'🍄'},
+  {k:'s4',n:'饮品冲调区',sn:'饮品冲调区',u:'茶叶、咖啡、冲调饮品',pv:'茶叶、咖啡、麦片、蜂蜜',ic:'🥤'}
+];
+var SHELF_GUESS={'04 面包与谷物':'s1','05 日常主食':'s1','07 调味品与厨房材料':'s2','08 菌菇、干货与汤料':'s3','10 方便食品与偶尔购买':'s4'};
+function renderShelf(){
+  var st=document.getElementById('shelfStats'),sm=document.getElementById('shelfMap');
+  if(!st||!sm)return;
+  var byZone={};state.pantry.forEach(function(p){
+    var z=state.fridge[p.id];
+    if(z&&z.charAt(0)==='s'){(byZone[z]=byZone[z]||[]).push(p);}
+  });
+  var have=0;state.pantry.forEach(function(p){var z=state.fridge[p.id];if(z&&z.charAt(0)==='s'&&p.status==='have')have++;});
+  st.innerHTML='<div class="sb"><div class="n">'+state.pantry.length+'</div><div class="lb">食材总数</div></div>'+
+    '<div class="sb"><div class="n">'+have+'</div><div class="lb">货架有库存</div></div>'+
+    '<div class="sb"><div class="n">'+SHELF_ZONES.length+'</div><div class="lb">常温分区</div></div>';
+  sm.innerHTML=SHELF_ZONES.map(function(z){
+    var arr=byZone[z.k]||[],hv=arr.filter(function(p){return p.status==='have';});
+    var badge=!hv.length?'<span class="zbadge">暂无库存</span>':'<span class="zbadge has">'+hv.length+' 项有库存</span>';
+    return '<div class="zr" data-zone="'+z.k+'" role="button" tabindex="0">'+
+      '<span class="zic">'+z.ic+'</span><span class="zk"><span class="kn">'+esc(z.n)+'</span>'+
+      '<span class="ku">'+esc(z.u)+'</span><span class="kp">'+esc(z.pv||'')+'</span></span>'+
+      '<span class="zright">'+badge+'<span class="zgo">›</span></span></div>';
+  }).join('');
+}
+
+/* ===== 菜系生成区（两卡片·两列胶囊·抽屉·自定义标签；不动 genWeek 生成算法） ===== */
+var CUI_DISABLED={'健身食谱':1}; /* 待启用：灰色不可选，说明挪进卡片内 */
+var FLAVOR_LV_DESC={more:'更倾向于在菜单中出现',normal:'保持原有出现频率',less:'减少出现频率',off:'不参与菜单生成'}; /* 档位副标题：参考图同款解释 */
+function renderCuisine(){
+  var box=document.getElementById('cuisineBox');if(!box)return;
+  var g=state.cuisineGroups;if(!g)return;
+  function card(key,cls,idx){
+    var grp=g[key],closed=grp.open===false;
+    var h='<div class="cui-card '+cls+(closed?' closed':'')+'">';
+    h+='<div class="cui-head '+cls+'" data-cui-toggle="'+key+'">'
+      +'<span><span class="ct">'+idx+' '+esc(grp.name)+' · 自定义</span><span class="cs">'+esc(grp.sub)+'</span></span>'
+      +'<span class="cui-arrow">'+(closed?'⌄':'⌃')+'</span></div>';
+    h+='<div class="cui-body"><div class="cui-pills">';
+    grp.items.forEach(function(nm){
+      var dis=!!CUI_DISABLED[nm],on=grp.pick===nm&&!dis;
+      h+='<button class="cui-pill'+(on?' on':'')+(dis?' disabled':'')+'"'+(dis?'':' data-cui-pick="'+key+'|'+esc(nm)+'"')+'>'
+        +esc(nm)+(dis?' <span style="font-size:9px">待启用</span>':'')
+        +(grp.cust&&grp.cust[nm]?'<span class="cui-x" data-cui-del="'+key+'|'+esc(nm)+'">×</span>':'')
+        +'</button>';
+    });
+    h+='</div>';
+    if(key==='goal'){
+      h+='<div class="cui-note warn">带数据规则（热量 / 蛋白质）· 和风味分开设，就不混了 · 减脂餐数据待补、健身食谱待启用</div>';
+    }else{
+      h+='<div class="cui-note">你随时增 / 改 / 删 · 不写死（点标签选中，× 删自定义的）</div>';
+    }
+    h+='<span class="cui-add'+(key==='goal'?' g2':'')+'" data-cui-add="'+key+'">＋ 加'+(key==='goal'?'规则':'标签')+'</span>';
+    h+='</div></div>';
+    return h;
+  }
+  box.innerHTML='<div class="cuisine-hd"><b>菜单怎么出</b><span class="tip">拆成两组 · 点标题栏可展开 / 收起（抽屉式）</span></div>'
+    +'<div class="cuisine-grid">'+card('flavor','g1','①')+card('goal','g2','②')+'</div>';
+}
+function cuiToggle(key){var grp=state.cuisineGroups[key];grp.open=grp.open===false;save();renderCuisine();}
+function cuiPick(key,nm){
+  var grp=state.cuisineGroups[key];if(grp.pick===nm){grp.pick='';}else{grp.pick=nm;}
+  save();renderCuisine();renderMode();
+  toast(grp.pick?('已选 '+grp.pick+' · 点「随机菜单 / 食材菜单」即按它配菜'):'已取消，恢复纯随机');
+}
+function afterCuiChange(){
+  renderCuisine();
+  if(SET_SUB)rerenderSetKeepScroll();
+  else renderSetHome();
+}
+function cuiAdd(key){
+  var nm=prompt(key==='goal'?'新规则名（如：增肌 / 控糖）':'新菜系名（如：烘焙 / 面食）','');
+  if(!nm)return;nm=nm.trim();if(!nm)return;
+  var grp=state.cuisineGroups[key];
+  if(grp.items.indexOf(nm)>=0){toast('已经有了');return;}
+  grp.items.push(nm);grp.cust=grp.cust||{};grp.cust[nm]=1;
+  if(key==='flavor'&&state.flavorPref[nm]===undefined)state.flavorPref[nm]='normal';
+  save();afterCuiChange();toast('已加：'+nm+'（会按关键词匹配菜品，生成时生效）');
+}
+function cuiDel(key,nm){
+  var grp=state.cuisineGroups[key];
+  grp.items=grp.items.filter(function(x){return x!==nm;});
+  if(grp.cust)delete grp.cust[nm];
+  if(grp.pick===nm)grp.pick='';
+  if(key==='flavor'&&state.flavorPref)delete state.flavorPref[nm];
+  save();afterCuiChange();toast('已删：'+nm);
+}
+/* 规模概率规则池（2026-12-18 am 定稿）：不再逐日手点排期，改为一键随机读概率。
+   第1层只定「一人食 / 全家」的比例；规模内的菜类组合与营养校准交给 genWeek 随机完成。
+   旧的 lunchModes/dinnerModes 字段保留不动（兼容旧数据），但不再由这里生成、生成也不再读它。 */
+function scaleRulesHTML(){
+  var SOLO_IC='<svg viewBox="0 0 24 24" fill="none" stroke="#E08A2E" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h16"/><path d="M5 12a7 7 0 0 1 14 0"/><path d="M4 12v3a7 7 0 0 0 16 0v-3"/></svg>';
+  var FAM_IC='<svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M14.5 15c2.5-.3 5 1.5 5 4"/></svg>';
+  var CK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5L19 7"/></svg>';
+  function row(meal,name,sub,def){
+    var r=state.scaleRules&&state.scaleRules[meal];
+    var solo=(r&&typeof r.solo==='number')?r.solo:def;
+    var family=100-solo;
+    var soloOn=solo>=50;
+    return '<div class="sc-meal-hd">'+name+'</div>'
+      +'<div class="sc-meal-sub">'+sub+'</div>'
+      +'<div class="sc-cards" data-scale="'+meal+'">'
+        +'<div class="sc-card'+(soloOn?' on':'')+'" data-scalepick="'+meal+'|solo"><span class="sc-ck">'+CK+'</span><span class="sc-ic" style="background:#FFF1E3">'+SOLO_IC+'</span><span class="sc-name">简餐 / 一人食</span><span class="sc-pct">'+solo+'%</span></div>'
+        +'<div class="sc-card'+(!soloOn?' on':'')+'" data-scalepick="'+meal+'|family"><span class="sc-ck">'+CK+'</span><span class="sc-ic" style="background:#E8F1FF">'+FAM_IC+'</span><span class="sc-name">家庭结合餐</span><span class="sc-pct">'+family+'%</span></div>'
+      +'</div>'
+      +'<div class="sc-range"><input type="range" min="0" max="100" step="5" value="'+solo+'" data-scalerange="'+meal+'" aria-label="'+name+'一人食比例"><div class="scale-ends"><span>← 更多一人食</span><span>更多家庭餐 →</span></div></div>';
+  }
+  return row('lunch','午餐','简洁更快捷，家庭餐更丰盛',SCALE_DEFAULT.lunch.solo)
+    +row('dinner','晚餐','家庭陪伴，营养均衡',SCALE_DEFAULT.dinner.solo)
+    +'<div class="sc-tip"><svg viewBox="0 0 24 24" fill="none" stroke="#D9A431" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.1 1 1.7h5.2c.1-.6.4-1.2 1-1.7A6 6 0 0 0 12 3z"/></svg><span>点卡片选主方向，拖动下方滑块可微调比例。具体吃什么由随机＋营养搭配决定。</span></div>';
+}
+window.__scaleHTML=scaleRulesHTML;
+function renderScaleRules(){
+  var box=document.getElementById('scaleRuleBox');if(!box)return;
+  box.innerHTML=scaleRulesHTML();
+}
+function setScaleSolo(meal,val){
+  if(!state.scaleRules)state.scaleRules={};
+  if(!state.scaleRules[meal])state.scaleRules[meal]={};
+  state.scaleRules[meal].solo=Math.max(0,Math.min(100,parseInt(val,10)||0));
+  save();renderScaleRules();
+}
+/* ===== 菜单设置页 v2：首页摘要 + 二级整页 ===== */
+var SET_SUB='';  /* 当前二级页：'' 首页 / bf / meal / flavor / goal */
+var SET_ADV={bf:false,flavor:false};  /* 高级设置展开记忆（会话内） */
+function lvTag(scope,key,lv){
+  return '<span class="lv-tag lv-'+lv+'" data-lv="'+scope+'|'+esc(key)+'" title="点击切换：正常→多出现→少出现→不参与">'+LV_NAME[lv]+'</span>';
+}
+function renderSetHome(){
+  /* 摘要行 */
+  var bMore=BF_TYPE_DEF.filter(function(t){return (state.bfPref[t.k]||'normal')==='more';}).map(function(t){return t.k;});
+  document.getElementById('sumBf').textContent=bMore.length?('偏多：'+bMore.join('、')):('6 种类型 · 均衡搭配');
+  var ls=(state.scaleRules.lunch&&state.scaleRules.lunch.solo),ds=(state.scaleRules.dinner&&state.scaleRules.dinner.solo);
+  document.getElementById('sumMeal').textContent='午餐一人食 '+(typeof ls==='number'?ls:70)+'% · 晚餐 '+(typeof ds==='number'?ds:30)+'%';
+  var fMore=(state.cuisineGroups.flavor.items||[]).filter(function(n){return (state.flavorPref[n]||'normal')==='more';});
+  document.getElementById('sumFlavor').textContent=fMore.length?fMore.join(' · ')+' · 多出现':'家常菜 · 正常';
+  document.getElementById('sumGoal').textContent=state.goalMode||'日常均衡';
+}
+var BF_HERO_SVG='<svg viewBox="0 0 100 72" xmlns="http://www.w3.org/2000/svg">'
+  +'<rect width="100" height="72" rx="10" fill="#F6E7CB"/>'
+  +'<ellipse cx="50" cy="60" rx="34" ry="5" fill="#E4D2AE"/>'
+  +'<path d="M20 34 h16 v22 a8 8 0 0 1 -16 0 z" fill="#fff"/>'
+  +'<path d="M21 40 h14 v15 a7 7 0 0 1 -14 0 z" fill="#DCEAF5"/>'
+  +'<rect x="19" y="32" width="18" height="4" rx="2" fill="#F0F0F0"/>'
+  +'<ellipse cx="63" cy="52" rx="18" ry="12" fill="#D98A3E"/>'
+  +'<ellipse cx="63" cy="50" rx="18" ry="12" fill="#E8A24E"/>'
+  +'<path d="M50 50 q13 -10 26 0" fill="none" stroke="#C97A32" stroke-width="2"/>'
+  +'<circle cx="46" cy="60" r="6" fill="#E24B4A"/><circle cx="62" cy="62" r="5" fill="#D63A38"/>'
+  +'<path d="M46 54 l2 -3 2 3 z" fill="#3B6D11"/><path d="M62 57 l2 -3 2 3 z" fill="#3B6D11"/></svg>';
+var SI_BG={
+  '中式早餐':'#FFF1E3','西式早餐':'#FFF4DE','简单早餐':'#E8F1FF','快手早餐':'#FFECE7','懒人早餐':'#F3EAFB','儿童早餐':'#FFEAF1',
+  '家常':'#FFF1E3','西餐':'#FFF4DE','轻食':'#EAF3DE','快手':'#FFECE7','小吃':'#FCEBEB','融合菜':'#E8F1FF','饮品':'#EAF6E4','甜品':'#FCEBEB',
+  '减脂餐':'#E8F1FF','健身餐':'#FFEAF1','控糖餐':'#FFF4DE','健身食谱':'#FFEAF1','增肌':'#FFEAF1'
+};
+var SI_FG={
+  '中式早餐':'#E08A2E','西式早餐':'#E0A230','简单早餐':'#3B82F6','快手早餐':'#E5603A','懒人早餐':'#9B59B6','儿童早餐':'#D4537E',
+  '家常':'#E08A2E','西餐':'#E0A230','轻食':'#639922','快手':'#E5603A','小吃':'#E24B4A','融合菜':'#3B82F6','饮品':'#1D9E75','甜品':'#D4537E',
+  '减脂餐':'#3B82F6','健身餐':'#D4537E','控糖餐':'#E0A230','健身食谱':'#D4537E','增肌':'#D4537E'
+};
+function siIcon(n){
+  var bg=SI_BG[n]||'#F1F0EC',fg=SI_FG[n]||'#8A8983';
+  var svg='<svg viewBox="0 0 24 24" fill="none" stroke="'+fg+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M8 12h8"/></svg>';
+  if(/中式|家常/.test(n))svg='<svg viewBox="0 0 24 24" fill="none" stroke="'+fg+'" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16"/><path d="M5 12a7 7 0 0 1 14 0"/><path d="M4 12v3a7 7 0 0 0 16 0v-3"/></svg>';
+  else if(/西式|西餐|面包/.test(n))svg='<svg viewBox="0 0 24 24" fill="none" stroke="'+fg+'" stroke-width="1.8"><path d="M6 5c0 3 6 3 6 0 0 3 6 3 6 0 0 4-2 5-2 5v9H8v-9s-2-1-2-5z"/></svg>';
+  else if(/简单|牛奶|饮品/.test(n))svg='<svg viewBox="0 0 24 24" fill="none" stroke="'+fg+'" stroke-width="1.8"><path d="M8 4h8v16H8z"/><path d="M8 9h8"/><path d="M10 4v5"/></svg>';
+  else if(/快手|闪电/.test(n))svg='<svg viewBox="0 0 24 24" fill="'+fg+'"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></svg>';
+  else if(/懒人|融合/.test(n))svg='<svg viewBox="0 0 24 24" fill="none" stroke="'+fg+'" stroke-width="1.8"><path d="M5 10h14v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M19 12h2"/></svg>';
+  else if(/儿童|甜品/.test(n))svg='<svg viewBox="0 0 24 24" fill="none" stroke="'+fg+'" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="'+fg+'"/><circle cx="15" cy="10" r="1" fill="'+fg+'"/><path d="M8 14a4 4 0 0 0 8 0"/></svg>';
+  else if(/轻食|增肌/.test(n))svg='<svg viewBox="0 0 24 24" fill="none" stroke="'+fg+'" stroke-width="1.8"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19c4-5 8-8 12-10"/></svg>';
+  else if(/小吃|控糖/.test(n))svg='<svg viewBox="0 0 24 24" fill="'+fg+'"><path d="M12 3l8 8-8 10-8-10z"/></svg>';
+  else if(/减脂/.test(n))svg='<svg viewBox="0 0 24 24" fill="none" stroke="'+fg+'" stroke-width="1.8"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg>';
+  else if(/健身/.test(n))svg='<svg viewBox="0 0 24 24" fill="none" stroke="'+fg+'" stroke-width="1.8"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>';
+  return '<span class="si-ico" style="background:'+bg+'">'+svg+'</span>';
+}
+function renderSetDetail(){
+  /* 独立页：按 SET_SUB 只渲染当前一页（首页摘要在 setHome） */
+  var box=document.getElementById('setDetailBody');if(!box)return;
+  var h='<div class="dbody">';
+  if(SET_SUB==='bf'){
+    h+='<div class="hcard">'+BF_HERO_SVG+'<div class="t"><b>6 种早餐类型</b><span>均衡参与，营养美味</span></div></div>';
+    h+='<div class="sec-tip">开 = 参与抽签；关 = 不参与。想调「多出现 / 少出现」，展开底部高级设置。</div>';
+    BF_TYPE_DEF.forEach(function(t){
+      var lv=state.bfPref[t.k]||'normal',on=(lv!=='off');
+      h+='<div class="si-item">'+siIcon(t.k+'早餐')+'<span class="si-tx"><b>'+esc(t.k+'早餐')+'</b><span>'+esc(t.d)+'</span></span><span class="sw'+(on?'':' off')+'" data-bfsw="'+esc(t.k)+'" title="点一下切换参与/不参与"></span></div>';
+    });
+    h+='<div class="sd-adv" data-adv="bf">高级设置 · 自定义比例 '+(SET_ADV.bf?'⌃':'⌄')+'</div>';
+    h+='<div class="sd-adv-body'+(SET_ADV.bf?' open':'')+'">';
+    h+='<div class="bpct-hd">自定义每种早餐类型的出现比例（点 − / ＋ 调整，总和保持 100%）</div>';
+    BF_TYPE_DEF.forEach(function(t){
+      var pct=(state.bfPct&&typeof state.bfPct[t.k]==='number')?state.bfPct[t.k]:20;
+      var ico=siIcon(t.k+'早餐');
+      h+='<div class="bpct-row">'+ico+'<span class="bpct-name">'+esc(t.k)+'</span>'
+        +'<span class="bpct-bar"><i style="width:'+pct+'%"></i></span>'
+        +'<span class="bpct-num">'+pct+'%</span>'
+        +'<span class="bpct-op"><button data-bfpct="'+esc(t.k)+'|−5" title="减少5%">−</button><button data-bfpct="'+esc(t.k)+'|+5" title="增加5%">＋</button></span></div>';
+    });
+    var psum=0;BF_TYPE_DEF.forEach(function(t){psum+=(state.bfPct&&typeof state.bfPct[t.k]==='number')?state.bfPct[t.k]:0;});
+    h+='<div class="bpct-sum"><span>比例总和</span><b>'+psum+'% '+(psum===100?'✓':'（应为100%）')+'</b></div>';
+    h+='<div class="bpct-act"><button class="reset" data-bfpreset="1">恢复默认</button><button class="done" data-bfdone="1">保存</button></div>';
+    h+='</div>';
+  }else if(SET_SUB==='meal'){
+    h+='<div class="sec-tip" style="margin-top:2px">只定「几个人吃」的比例，具体吃什么由随机＋营养搭配决定。生成后可长按某天随意改菜。</div>';
+    h+='<div id="setScaleHost"></div>';
+  }else if(SET_SUB==='flavor'){
+    var flItems=(state.cuisineGroups.flavor.items||[]).filter(function(n){return !CUI_DISABLED[n];});
+    var flPicked=flItems.filter(function(n){return (state.flavorPref[n]||'normal')!=='normal';}).length;
+    h+='<div class="flavor-cnt">已选 '+flPicked+' 种风味<span style="font-weight:400;color:var(--muted)"> · 非「正常」的已计入</span></div>';
+    h+='<div class="sec-tip" style="margin-top:2px">选你喜欢的风味，系统会按档位调整出现频率。点右侧标签切换：少出现 → 正常 → 多出现 → 不参与。</div>';
+    (state.cuisineGroups.flavor.items||[]).forEach(function(n){
+      var lv=state.flavorPref[n]||'normal',dis=!!CUI_DISABLED[n];
+      h+='<div class="si-item">'+siIcon(n)+'<span class="si-tx"><b>'+esc(n)+'</b><span>'+(dis?'待启用':(FLAVOR_LV_DESC[lv]||'影响午餐和晚餐菜品'))+'</span></span>'+(dis?'<span class="goal-tag gt-wait">待启用</span>':lvTag('flavor',n,lv))+'</div>';
+    });
+    h+='<span class="set-cui-add" data-cui-add="flavor">＋ 加标签</span>';
+    h+='<div class="sd-adv" data-adv="flavor">高级设置 · 自定义比例 '+(SET_ADV.flavor?'⌃':'⌄')+'</div>';
+    h+='<div class="sd-adv-body'+(SET_ADV.flavor?' open':'')+'">多出现的风味菜优先入选，少出现降低概率，不参与则不选。你自己加的标签会按关键词去菜名/食材里匹配，匹配到就生效。</div>';
+  }else if(SET_SUB==='goal'){
+    var on=state.goalMode==='日常均衡';
+    h+='<div class="goal-main'+(on?'':' off')+'" data-goalmode="日常均衡"><span class="gm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.8"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7v3M13 6v4M17 7v3" stroke="#639922"/></svg></span><span class="gm-tx"><b>日常均衡</b><span>不额外限制，营养均衡</span></span>'+(on?'<span class="gm-ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5L19 7"/></svg></span>':'<span class="gm-ck"></span>')+'</div>';
+    h+='<div class="goal-h">专项目标（可选）</div>';
+    ['减脂餐','健身餐','控糖餐'].forEach(function(g){
+      var wait=(g==='健身餐'),sel=state.goalMode===g;
+      h+='<div class="si-item" data-goalmode="'+g+'" style="cursor:pointer">'+siIcon(g)+'<span class="si-tx"><b>'+g+'</b><span>'+(g==='减脂餐'?'控制热量，轻食搭配':g==='健身餐'?'高蛋白，助力运动':'低糖健康，科学搭配')+'</span></span><span class="goal-tag '+(sel?'gt-def':(wait?'gt-wait':'gt-opt'))+'">'+(sel?'已选':(wait?'待配置':'可选目标'))+'</span></div>';
+    });
+    h+='<span class="set-cui-add" data-cui-add="goal">＋ 加规则</span>';
+    h+='<div class="note"><svg viewBox="0 0 24 24" fill="#5A8FD8"><circle cx="12" cy="12" r="9"/><path d="M12 10v7" stroke="#fff" stroke-width="2"/><circle cx="12" cy="7" r="1.2" fill="#fff"/></svg><span>更多饮食目标，敬请期待...</span></div>';
+  }
+  h+='</div>';
+  box.innerHTML=h;
+  var host=document.getElementById('setScaleHost');
+  if(host&&window.__scaleHTML)host.innerHTML=window.__scaleHTML();
+}
+var SUB_TITLE={bf:'早餐搭配',meal:'午餐 / 晚餐结构',flavor:'风味偏好',goal:'饮食模式'};
+function setSubPage(sub){
+  SET_SUB=sub;
+  document.getElementById('setHome').hidden=!!sub;
+  document.getElementById('setDetail').hidden=!sub;
+  var zhd=document.getElementById('setZhd'),bk=document.getElementById('setZhdBack'),cl=document.getElementById('setClose');
+  if(sub){
+    zhd.classList.add('sub');
+    bk.hidden=false;
+    document.getElementById('setTitle').textContent=SUB_TITLE[sub]||'菜单偏好设置';
+    cl.textContent='保存';
+    renderSetDetail();
+    document.getElementById('setBody').scrollTop=0;
+  }else{
+    zhd.classList.remove('sub');
+    bk.hidden=true;
+    document.getElementById('setTitle').textContent='菜单偏好设置';
+    cl.textContent='完成';
+    renderSetHome();
+    document.getElementById('setBody').scrollTop=0;
+  }
+}
+function rerenderSetKeepScroll(){
+  var body=document.getElementById('setBody'),top=body?body.scrollTop:0;
+  renderSetDetail();renderSetHome();renderMode();
+  if(body)body.scrollTop=top;
+}
+function cycleLv(scope,key){
+  var pool=(scope==='bf')?state.bfPref:state.flavorPref;
+  if(!pool)return;
+  var cur=pool[key]||'normal';
+  var nx=LV_ORDER[(LV_ORDER.indexOf(cur)+1)%LV_ORDER.length];
+  pool[key]=nx;save();rerenderSetKeepScroll();
+  toast(key+' · '+LV_NAME[nx]);
+}
+function setGoalMode(g){
+  if(g==='健身餐'){toast('健身餐待配置，暂不可用');return;}
+  state.goalMode=g;save();rerenderSetKeepScroll();
+  toast('饮食模式：'+g);
+}
+function openSetPage(){
+  var m=document.getElementById('setMask');if(!m)return;
+  m.hidden=false;SET_SUB='';
+  document.getElementById('setHome').hidden=false;
+  document.getElementById('setDetail').hidden=true;
+  document.getElementById('setZhd').classList.remove('sub');
+  document.getElementById('setZhdBack').hidden=true;
+  document.getElementById('setClose').textContent='完成';
+  document.getElementById('setTitle').textContent='菜单偏好设置';
+  renderSetHome();
+}
+/* 旧函数保留为空壳：外部旧调用不报错；设置面板已改用规模概率，不再逐日排期 */
+function renderLunchModes(){}
+function renderDinnerModes(){}
+function cycleLunchMode(){}
+function cycleDinnerMode(){}
 function renderMode(){
   var m=state.weekMode==='random'?'random':'fridge';
-  document.getElementById('weekModeLabel').textContent='· '+(m==='random'?'随机生成 + 采购清单':'用现有食材生成');
-  document.querySelectorAll('#weekMode button').forEach(function(b){b.classList.toggle('on',b.dataset.wmode===m);});
-  var h=document.getElementById('modeHint'),g=state.genInfo;
-  h.className='modehint'+(m==='random'?' random':'');
-  if(m==='random'){
-    h.innerHTML='<b>随机模式</b>：不考虑家里现有食材，按一荤一素一汤随机搭配，生成后到「采购清单」一键汇总要买的东西。';
-  }else if(!g||g.mode!=='fridge'){
-    h.innerHTML='<b>现有食材模式</b>：只从你勾选「有库存」的食材能做出来的菜里生成，缺的调料会列进采购清单。先去「冰箱与库存」勾选，再点生成。';
-  }else if(Object.keys(haveSet()).length===0){
-    h.innerHTML='你还没勾选任何「有库存」的食材，本次先按随机生成了。去「冰箱与库存」勾选现有的菜和调料后再点生成，就能按现有食材配菜；或切到<b>随机生成 + 采购清单</b>模式。';
-  }else if(g.sig!==stockSig()){
-    h.innerHTML='库存标记有更新，点「生成一周菜单」按新库存重新配菜。上次生成：<b>'+g.ready+'/'+g.total+'</b> 道完全用现有食材。';
-  }else{
-    h.innerHTML='已按现有食材生成：本周 <b>'+g.ready+'/'+g.total+'</b> 道菜完全用现有食材做'+
-      (g.miss.length?'，还需补：<b>'+esc(g.miss.slice(0,10).join('、'))+(g.miss.length>10?' 等':'')+'</b>（已进采购清单）':'，调料也都齐，无需采购。');
-  }
+  var fpick=(state.cuisineGroups&&state.cuisineGroups.flavor&&state.cuisineGroups.flavor.pick)||'';
+  var gpick=(state.cuisineGroups&&state.cuisineGroups.goal&&state.cuisineGroups.goal.pick)||'';
+  var rule=[(state.goalMode&&state.goalMode!=='日常均衡'?state.goalMode:''),gpick].filter(Boolean).join('+');
+  var bMore=(state.bfPref?BF_TYPE_DEF.filter(function(t){return state.bfPref[t.k]==='more';}).length:0);
+  var fMore=(state.flavorPref?(state.cuisineGroups.flavor.items||[]).filter(function(n){return state.flavorPref[n]==='more';}).length:0);
+  var extra=[];if(bMore)extra.push('早餐偏多'+bMore);if(fMore)extra.push('风味偏多'+fMore);
+  var lbl=document.getElementById('weekModeLabel');
+  if(lbl)lbl.textContent='· 上次：'+(m==='random'?'随机菜单':'食材菜单')+(rule?' · 按 '+rule:'')+(extra.length?' · '+extra.join('、'):'');
 }
 function setMode(m){
   state.weekMode=m;save();renderMode();
-  toast(m==='random'?'已切到随机生成 + 采购清单':'已切到用现有食材生成');
 }
 
-/* 一周菜单 */
+/* 三层随机搭配（2026-12-18 am 定稿）：规模(概率) → 规模内菜类随机 → 营养旧规则校准。
+   规模只有两级：solo=一人食（一个人的简单一餐）、family=全家（够多人分食的多菜组合）。
+   边界流动：全家规模内也能出一人一份的简餐（牛排/意面/面条），故 family 配方混入了主食类。 */
+var MEAL_MODES=['一人食','面食简餐','一荤一素','两荤一素','一荤一素一汤','两荤一素一汤','外出/灵活'];
+var LUNCH_MODES=MEAL_MODES;
+var LUNCH_DEFAULT=['一人食','一人食','面食简餐','外出/灵活','一人食','外出/灵活','一人食'];
+var DINNER_MODES=MEAL_MODES;
+var DINNER_DEFAULT=['一荤一素一汤','一荤一素一汤','一荤一素一汤','一荤一素一汤','一荤一素一汤','一荤一素一汤','一荤一素一汤'];
+/* 规模概率默认：午餐一人食偏多（~70%），晚餐全家偏多。百分比整数，family=100-solo。 */
+var SCALE_DEFAULT={lunch:{solo:70},dinner:{solo:30}};
+/* 每种结构的取菜配方：[类型, 道数]（生成与单天切换补菜共用） */
+var MEAL_STRUCT_RECIPE={'一人食':[['主食',1],['素菜',1]],'面食简餐':[['主食',1]],'一荤一素':[['荤菜',1],['素菜',1]],'两荤一素':[['荤菜',2],['素菜',1]],'一荤一素一汤':[['荤菜',1],['素菜',1],['汤',1]],'两荤一素一汤':[['荤菜',2],['素菜',1],['汤',1]]};
+/* 一人食：主食若本身就是完整一餐（水饺/面条/炒饭/馄饨等），只出这一道，不再配炒菜；
+   只有基底主食（米饭/馒头/玉米/红薯等）才按配方配 1 道菜。避免「水饺 + 辣椒炒香干」这种两张皮 */
+var SOLO_FULL_RE=/饺|面|饭|馄饨|米线|粉|粥|披萨|意面|牛排|盖浇|咖喱|猪排/;
+function isFullSoloStaple(n){return SOLO_FULL_RE.test(n||'');}
+/* 规模内可选结构（第2层随机抽取）。一人食：主食打底+简餐/融合/一菜一汤一饭；
+   全家：荤/素/汤多菜组合，并保留一人一份简餐（面食简餐、一人食）体现边界流动。
+   凉菜暂用素菜池近似（菜品库无独立凉菜类型，不动菜品结构）。 */
+var SOLO_STRUCTS=['一人食','面食简餐','一荤一素','一荤一素一汤'];
+var FAMILY_STRUCTS=['一荤一素','两荤一素','一荤一素一汤','两荤一素一汤','面食简餐','一人食'];
+/* 菜品类型（弹窗点选用）：展示名 → 内部 type 映射（饮品/甜品归早餐池，汤羹内部仍叫"汤"，老数据兼容） */
+var DISH_KIND_PICK=['荤菜','素菜','汤羹','主食','饮品','甜品'];
+var KIND_TO_TYPE={'荤菜':'荤菜','素菜':'素菜','汤羹':'汤','主食':'主食','饮品':'早餐','甜品':'早餐'};
+var MEAL_PICK=['早餐','加餐'];
+/* 一周菜单：每天一张卡。menuEditing 为纯 UI 状态，长按切换，不进存储 */
+var menuEditing=false;
 function renderWeek(){
-  if(!state.week){document.getElementById('weekWrap').innerHTML='<div class="empty">还没有本周菜单，点「生成一周菜单」开始。</div>';return;}
-  var h='<table class="week"><tr><th>日期</th><th>早餐</th><th>午餐</th><th>晚餐（一荤一素一汤）</th></tr>';
+  var wrap=document.getElementById('weekWrap');
+  if(!state.week){wrap.innerHTML='<div class="wk-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.7h5.4c.1-.7.4-1.3.9-1.7A6 6 0 0 0 12 3z"/></svg><span>还没有本周菜单，点击上方按钮开始吧~</span></div>';return;}
+  var h='';
+  if(menuEditing)h+='<div class="wcedit-tip">编辑模式：点菜品可换，点 × 删除，点 ＋ 添加。改完点下方「完成编辑」。</div>';
   state.week.forEach(function(d,i){
-    h+='<tr><td class="day">'+d.day+'</td>';
-    h+='<td>'+breakfastCell(d,i)+'</td>';
-    h+='<td><button class="meal mode">'+esc(d.lunchMode)+'</button>'+d.lunch.map(function(n){return mealBtn(i,'lunch',n);}).join('')+'</td>';
-    h+='<td>'+d.dinner.map(function(n){return mealBtn(i,'dinner',n);}).join('')+'</td></tr>';
+    var ed=menuEditing?' editing':'';
+    h+='<div class="wcard'+ed+'" data-wcard="'+i+'">';
+    h+='<div class="wcday">'+esc(d.day)+'<span class="wd-tag">长按这一天可编辑</span></div>';
+    h+='<div class="wcbody">';
+    h+=weekRow(i,'breakfast','早餐',d.breakfast,d.btime);
+    h+=weekRow(i,'lunch','午餐',d.lunch,d.lunchMode);
+    h+=weekRow(i,'dinner','晚餐',d.dinner,d.dinnerMode);
+    h+='</div></div>';
   });
-  document.getElementById('weekWrap').innerHTML=h+'</table>';
+  if(menuEditing)h+='<div class="wcdone"><button data-act="wedit-done">✓ 完成编辑</button></div>';
+  wrap.innerHTML=h;
 }
-function breakfastCell(d,i){
-  if(!d.breakfast||!d.breakfast.length)return '<button class="meal empty" data-bswap="'+i+'">＋ 生成一组</button>';
-  var names=d.breakfast.map(function(n){return '<span>'+esc(n)+'</span>';}).join('、');
-  var tm=d.btime?'<span class="btime">⏱ '+esc(d.btime)+'</span>':'';
-  return tm+'<div class="bcombo">'+names+'</div><button class="bswap" data-bswap="'+i+'">换一组</button>';
+function weekRow(i,key,label,arr,meta){
+  arr=arr||[];
+  var h='<div class="wcrow"><div class="wclab">'+label+'</div><div class="wcval">';
+  if(meta&&key==='lunch'){
+    if(menuEditing)h+='<button class="wcmode wcmode-btn" data-lswitch="'+i+'" title="点一下切换这天的午餐模式">'+esc(meta)+' <span class="lm-arrow">⇄</span></button>';
+    else h+='<span class="wcmode">'+esc(meta)+'</span>';
+  }else if(meta){
+    h+='<span class="wcmode">'+esc(meta)+'</span>';
+  }
+  if(!arr.length){
+    h+='<span class="wc-empty">（未安排）</span>';
+  }else{
+    arr.forEach(function(n,k){
+      var dish=findDish(n),tm=dish&&dish.time?('<small>⏱ '+esc(dish.time)+'</small>'):'';
+      if(menuEditing){
+        h+='<span class="wcdish-wrap"><button class="wcdish" data-meal="'+i+':'+key+':'+esc(n)+'" title="点一下换菜">'+esc(n)+tm+'</button>'
+          +'<span class="wcdel" data-wdel="'+i+':'+key+':'+k+'" title="删除这道菜">×</span></span>';
+      }else{
+        h+='<span class="wcdish">'+esc(n)+tm+'</span>';
+      }
+    });
+  }
+  if(menuEditing)h+='<span class="wc-ops"><button data-wadd="'+i+':'+key+'" title="添加一道菜">＋ 加菜</button>'
+    +(key==='breakfast'?'<button data-bswap="'+i+'" title="整组换早餐">换一组</button>':'')+'</span>';
+  h+='</div></div>';
+  return h;
 }
 function swapBreakfast(i){
   var fridge=state.weekMode!=='random',have=haveSet(),sea=seasoningSet();
-  /* avoid = 本周其他天已用过的早餐食材，保证换一组也不与别天重样 */
   var bItems=[];
   state.week.forEach(function(d,j){if(j!==i)(d.breakfast||[]).forEach(function(x){if(bItems.indexOf(x)<0)bItems.push(x);});});
   var b=genBreakfast(fridge,have,sea,bItems);
@@ -1409,15 +3003,118 @@ function swapBreakfast(i){
   day.breakfast=b.items;day.btime=b.time;day.bfrom=b.from||'';
   state.genInfo=null;save();renderWeek();renderShop();renderMode();toast(day.day+'早餐已换成：'+b.items.join(' + '));
 }
-function mealBtn(i,meal,name){
-  if(!name)return '';
-  var d=findDish(name),tm=d&&d.time?'<small class="mt">⏱ '+esc(d.time)+'</small>':'';
-  return '<button class="meal" data-meal="'+i+':'+meal+':'+esc(name)+'">'+esc(name)+tm+'</button>';
+/* 编辑模式：切换某天午餐模式。只改 week[i].lunchMode 与 lunch 数组 */
+function switchDayLunchMode(i){
+  var day=state.week[i];if(!day)return;
+  var cur=day.lunchMode||'一人食';
+  var idx=LUNCH_MODES.indexOf(cur);
+  var next=LUNCH_MODES[(idx+1)%LUNCH_MODES.length];
+  day.lunchMode=next;
+  if(!MEAL_STRUCT_RECIPE[next]){
+    day.lunch=[];
+  }else if(!(day.lunch&&day.lunch.length)){
+    /* 从「外出灵活」切回有菜结构且当天没菜：按该结构配方补一组默认菜，用户可再换 */
+    var have=haveSet(),sea=seasoningSet();
+    var bItems=[];state.week.forEach(function(d,j){if(j!==i)(d.breakfast||[]).forEach(function(x){if(bItems.indexOf(x)<0)bItems.push(x);});});
+    var picked=[];
+    if(next==='一人食'){
+      var st=pickStandalone('主食',have,sea,bItems.concat(picked));
+      if(st){
+        picked.push(st);
+        if(!isFullSoloStaple(st)){
+          var vg=pickStandalone('素菜',have,sea,bItems.concat(picked));
+          if(vg)picked.push(vg);
+        }
+      }
+    }else{
+      MEAL_STRUCT_RECIPE[next].forEach(function(sp){
+        for(var k=0;k<sp[1];k++){
+          var nm=pickStandalone(sp[0],have,sea,bItems.concat(picked));
+          if(nm)picked.push(nm);
+        }
+      });
+    }
+    day.lunch=picked;
+  }
+  state.genInfo=null;save();renderWeek();renderShop();renderMode();
+  toast(day.day+'午餐改为：'+next);
+}
+/* 独立取一道某类型的菜（供单天切换补菜用），不写回菜品库 */
+function pickStandalone(type,have,sea,exclude){
+  exclude=exclude||[];
+  var arr=(state.dishes||[]).filter(function(d){return hasTag(d,type)&&exclude.indexOf(d.name)<0;});
+  if(!arr.length)arr=(state.dishes||[]).filter(function(d){return hasTag(d,type);});
+  if(!arr.length)return null;
+  var good=arr.filter(function(d){return dishFit(d,have,sea).level>=1;});
+  if(good.length)arr=good;
+  return rand(arr).name;
+}
+/* 编辑模式：加菜 / 删菜。只改 breakfast/lunch/dinner 三个数组 */
+function wDel(i,key,k){
+  var day=state.week[i];if(!day||!day[key])return;
+  var nm=day[key][k];
+  day[key].splice(k,1);
+  state.genInfo=null;save();renderWeek();renderShop();toast('已移除：'+nm);
+}
+function wAddOpen(i,key){
+  modalCtx={kind:'wadd',i:i,key:key};
+  document.getElementById('mTitle').textContent='添加一道'+(key==='breakfast'?'早餐':key==='lunch'?'午餐':'晚餐')+'菜';
+  var want=key==='breakfast'?'早餐':key==='lunch'?'午餐':'晚餐';
+  var list=state.dishes.filter(function(x){return hasTag(x,want);});
+  if(!list.length)list=state.dishes.slice();
+  document.getElementById('mBody').innerHTML='<div class="picklist">'+list.map(function(x){
+    return '<button class="pick" data-wpick="'+x.id+'">'+esc(x.name)+(x.time?'<small class="pt">⏱ '+esc(x.time)+'</small>':'')+'</button>';
+  }).join('')+'</div>'+(list.length?'':'<div class="empty">菜品库还没有菜，先去添加。</div>');
+  document.getElementById('mDel').hidden=true;
+  document.getElementById('mask').hidden=false;
 }
 function genWeek(){
   var fridge=state.weekMode!=='random';
   var have=haveSet(),sea=seasoningSet();
   var pools={};TYPES.forEach(function(t){pools[t]=state.dishes.filter(function(d){return hasTag(d,t);});});
+  /* 生成规则：风味（菜系）+ 目标（健康标准）真的影响选菜。
+     只调候选优先级、不删数据、不写回菜——符合的优先，没有就退回全池，保证一定有菜出。 */
+  /* v2：风味档位 + 目标模式真的影响选菜。
+     加的自定义标签/规则走关键词匹配（菜名+食材），匹配到就生效——不再只存名字。 */
+  var fpick=(state.cuisineGroups&&state.cuisineGroups.flavor&&state.cuisineGroups.flavor.pick)||'';
+  var gpick=(state.cuisineGroups&&state.cuisineGroups.goal&&state.cuisineGroups.goal.pick)||'';
+  var flavorPref=state.flavorPref||{},goalMode=state.goalMode||'日常均衡';
+  function textOf(d){return ((d.name||'')+' '+(d.ings||[]).join(' ')+' '+(d.tags||[]).join(' '));}
+  function flavorHit(d,nm){
+    /* 内置风味走 dishFlavor；自定义标签走关键词（加标签真生效） */
+    var builtin=['家常','西餐','轻食','快手','小吃','融合菜','饮品','甜品'];
+    if(builtin.indexOf(nm)>=0)return dishFlavor(d)===nm;
+    return textOf(d).indexOf(nm)>=0;
+  }
+  function ruleScore(d){
+    var s=0,df=dishFlavor(d);
+    /* 风味档位：每道菜按其风味档位加分；自定义标签命中也按档位生效 */
+    (state.cuisineGroups.flavor.items||[]).forEach(function(nm){
+      var lv=flavorPref[nm]||'normal';
+      if(lv==='off')return;
+      if(flavorHit(d,nm)){
+        s+=(lv==='more'?9:lv==='less'?1:4)*(df===nm?1:0.6);
+      }
+    });
+    /* 兼容旧的单选 pick：仍生效，避免旧用户设置丢失 */
+    if(fpick&&fpick!=='家常'&&df===fpick)s+=6;
+    /* 目标模式：内置目标走营养打分；自定义规则走关键词命中 */
+    var nt=nutriTags(d)||[];
+    if(goalMode==='减脂餐'){s+=(nt.indexOf('fiber')>=0?3:0)+(nt.indexOf('protein')>=0?2:0)+(nt.indexOf('fat')>=0?-4:0)+(nt.indexOf('carb')>=0?-1:0);}
+    else if(goalMode==='控糖餐'){s+=(nt.indexOf('carb')>=0?-5:0)+(nt.indexOf('fiber')>=0?3:0)+(nt.indexOf('protein')>=0?2:0);}
+    else if(goalMode==='增肌'){s+=(nt.indexOf('protein')>=0?6:0)+(nt.indexOf('calcium')>=0?1:0);}
+    else if(goalMode!=='日常均衡'){
+      /* 自定义规则：关键词命中菜名/食材/标签就加分 */
+      if(textOf(d).indexOf(goalMode)>=0)s+=8;
+    }
+    if(gpick){ /* 兼容旧单选目标 */
+      if(gpick==='减脂餐'){s+=(nt.indexOf('fiber')>=0?2:0);}
+      else if(gpick==='控糖'){s+=(nt.indexOf('carb')>=0?-3:0);}
+      else if(textOf(d).indexOf(gpick)>=0)s+=4;
+    }
+    return s;
+  }
+  var hasRule=!!(fpick||gpick||goalMode!=='日常均衡'||Object.keys(flavorPref).some(function(k){return flavorPref[k]!=='normal';}));
   var used={},missAll={},ready=0,total=0;
   /* 营养搭配只在生成时用，不写进菜单显示。原则：同一餐营养互补、一周覆盖均衡。 */
   var cover={};
@@ -1430,7 +3127,7 @@ function genWeek(){
       s+=(c?0:5)+(5-Math.min(5,c));
       if(slot.indexOf(k)>=0)s-=4;
     });
-    return s+(n?0:1);
+    return s+(n?0:1)+ruleScore(d);
   }
   function pick(t,slot){
     slot=slot||[];
@@ -1461,16 +3158,45 @@ function genWeek(){
     arr.filter(Boolean).forEach(function(d){nutriTags(d).forEach(function(k){if(s.indexOf(k)<0)s.push(k);});});
     return s;
   }
-  var modes=['一人食','一人食','面食简餐','外出/灵活','一人食','外出/灵活','一人食'];
+  /* 午晚共用结构配菜：逐类取菜时把已选菜的营养累积进 slot，传给下一道 pick 做同餐互补。
+     第3层营养校准由 fitScore/ruleScore 完成，这里不重复实现。 */
+  function mealStruct(mode){
+    var r=MEAL_STRUCT_RECIPE[mode],out=[],slot=[];
+    if(!r)return out;
+    /* 一人食特殊：先取主食，若主食本身是完整一餐（水饺/面条/炒饭…），只留这一道，不再配炒菜 */
+    if(mode==='一人食'){
+      var st=pick('主食',[]);
+      if(!st)return out;
+      out.push(st);
+      if(isFullSoloStaple(st.name))return out;
+      var d=pick('素菜',slotOf(out));
+      if(d)out.push(d);
+      return out;
+    }
+    r.forEach(function(sp){
+      for(var k=0;k<sp[1];k++){
+        var d=pick(sp[0],slot.slice());
+        if(d){out.push(d);slotOf(out).forEach(function(x){if(slot.indexOf(x)<0)slot.push(x);});}
+      }
+    });
+    return out;
+  }
+  /* 第1层：按规模概率抽 solo/family。solo=一人食规模，family=全家规模。
+     family=100-solo，外出/灵活不在这里——概率规则池默认每天都有餐，外出留给编辑态手改。 */
+  function drawScale(meal){
+    var r=state.scaleRules&&state.scaleRules[meal];
+    var solo=(r&&typeof r.solo==='number')?r.solo:(SCALE_DEFAULT[meal]?SCALE_DEFAULT[meal].solo:50);
+    solo=Math.max(0,Math.min(100,solo));
+    return (Math.random()*100<solo)?'solo':'family';
+  }
+  /* 第2层：规模内随机抽结构。一人食规模只在 SOLO_STRUCTS 里抽，全家规模只在 FAMILY_STRUCTS 里抽。 */
+  function drawStruct(scale){
+    var pool=scale==='solo'?SOLO_STRUCTS:FAMILY_STRUCTS;
+    return rand(pool);
+  }
   var bItems=[];
   state.week=DAYS.map(function(day,i){
-    var mode=modes[i],lunch=[];
-    if(mode==='一人食'){
-      var st=pick('主食'),vg=pick('素菜',st?slotOf([st]):[]);
-      lunch=[st,vg].filter(Boolean);
-    }else if(mode==='面食简餐'){
-      lunch=[pick('主食')].filter(Boolean);
-    }
+    var lscale=drawScale('lunch'),lmode=drawStruct(lscale),lunch=mealStruct(lmode);
     var b=genBreakfast(fridge,have,sea,bItems);
     b.items.forEach(function(x){if(bItems.indexOf(x)<0)bItems.push(x);});
     if(fridge&&b.items.length){
@@ -1479,12 +3205,16 @@ function genWeek(){
       if(allHave)ready++;
       else b.items.forEach(function(x){if(!have[x])missAll[x]=1;});
     }
-    var mn=pick('荤菜'),vn=pick('素菜',mn?slotOf([mn]):[]),sn=pick('汤',slotOf([mn,vn]));
-    return {day:day,breakfast:b.items,btime:b.time,bfrom:b.from||'',lunch:names(lunch),lunchMode:mode,dinner:names([mn,vn,sn])};
+    var dscale=drawScale('dinner'),dmode=drawStruct(dscale),dinner=mealStruct(dmode);
+    return {day:day,breakfast:b.items,btime:b.time,bfrom:b.from||'',btype:b.btype||'',lunch:names(lunch),lunchMode:lmode,lunchScale:lscale,dinner:names(dinner),dinnerMode:dmode,dinnerScale:dscale};
   });
   state.genInfo=fridge?{mode:'fridge',sig:stockSig(),ready:ready,total:total,miss:Object.keys(missAll)}:{mode:'random'};
   state.bought={};save();renderWeek();renderShop();renderMode();
-  toast(fridge?'已按营养搭配生成（用现有食材），点格子可换菜':'已按营养搭配随机生成，点格子可换菜');
+  var rule=[goalMode!=='日常均衡'?goalMode:'',gpick].filter(Boolean).join('+');
+  var bMore=BF_TYPE_DEF.filter(function(t){return (state.bfPref[t.k]||'normal')==='more';}).length;
+  var fMore=(state.cuisineGroups.flavor.items||[]).filter(function(n){return (flavorPref[n]||'normal')==='more';}).length;
+  var tags=[];if(bMore)tags.push('早餐偏多');if(fMore)tags.push('风味偏多');if(rule)tags.push(rule);
+  toast('已生成'+(tags.length?'（'+tags.join(' · ')+'）':'')+'：长按某天可编辑菜单');
 }
 
 /* 采购清单 */
@@ -1536,23 +3266,100 @@ function renderShop(){
   }).join(''):'<div class="empty">还没有菜单，或需要买的都已标记「有库存」。</div>';
 }
 
+/* ===== 菜品「主要食材」库选择器：输入即搜食材库，选中写入 _ingPick；搜不到可新建并登记 ===== */
+var _ingDraftName='';   /* 「新建并登记」时暂存的名字，跳到食材库建卡后带回菜品 */
+var _ingFromDish=false; /* 正在从菜品弹窗新建食材 */
+function renderIngSel(){
+  var box=document.getElementById('ingSelChips');if(!box)return;
+  box.innerHTML=(window._ingPick||[]).map(function(n,i){
+    return '<span class="ischip">'+esc(n)+'<button class="isx" data-ingrm="'+i+'" title="移除">×</button></span>';
+  }).join('')||'<span class="isempty">还没选食材，在下方搜索食材库</span>';
+}
+function renderIngSug(){
+  var inp=document.getElementById('dIngSearch'),sug=document.getElementById('ingSelSug');if(!inp||!sug)return;
+  var q=(inp.value||'').trim();
+  if(!q){sug.innerHTML='';return;}
+  var picked=window._ingPick||[];
+  var match=state.pantry.filter(function(p){return p.name.indexOf(q)>=0&&picked.indexOf(p.name)<0;}).slice(0,8);
+  var exact=state.pantry.some(function(p){return p.name===q;});
+  var html=match.map(function(p){
+    return '<button class="isopt" data-ingadd="'+esc(p.name)+'"><span>'+esc(p.name)+'</span><small>食材库 · '+esc(p.grade||'B')+'</small></button>';
+  }).join('');
+  if(!exact)html+='<button class="isopt isnew" data-ingnew="'+esc(q)+'">＋ 新建「'+esc(q)+'」并登记进食材库</button>';
+  sug.innerHTML=html;
+}
+function ingSelAdd(name){
+  if(!window._ingPick)window._ingPick=[];
+  if(window._ingPick.indexOf(name)<0)window._ingPick.push(name);
+  var inp=document.getElementById('dIngSearch');if(inp)inp.value='';
+  renderIngSel();renderIngSug();
+}
+function ingSelRm(i){if(window._ingPick&&window._ingPick[i]!==undefined){window._ingPick.splice(i,1);renderIngSel();}}
+function newIngFromDish(name){
+  /* 关闭菜品弹窗前，先把已填字段暂存，建完卡好带回 */
+  harvestDishDraft();
+  _ingDraftName=name;_ingFromDish=true;
+  closeModal();
+  setTab('ingredients');
+  /* 创建最小食材卡，跳到食材库详情编辑，让用户补大卡等信息；默认只进库、不预设等级/位置 */
+  var p={id:nid(),name:name,cat:guessCat(name),sub:'其他',grade:'B',status:'',kcal:''};
+  state.pantry.push(p);save();renderAll();
+  toast('已登记新食材「'+name+'」，补全信息后保存即带回菜品');
+  openIngRename(p.id);
+}
+function harvestDishDraft(){
+  if(!modalCtx||modalCtx.kind!=='dish')return;
+  var g=function(id){var e=document.getElementById(id);return e?e.value:'';};
+  window._dishDraft={id:modalCtx.id,name:g('dName'),kind:(window._kindPick||''),tags:(window._tagPick||[]).slice(),
+    nutri:(window._nutriPick||[]).slice(),ing:(window._ingPick||[]).slice(),time:g('dTime'),note:g('dNote')};
+}
+function restoreDishDraft(){
+  var dr=window._dishDraft;if(!dr)return;
+  window._dishDraft=null;_ingDraftName='';_ingFromDish=false;
+  var d=dr.id?state.dishes.filter(function(x){return x.id===dr.id;})[0]:null;
+  modalCtx={kind:'dish',id:dr.id};
+  document.getElementById('mTitle').textContent=d?'编辑菜品':'添加菜品';
+  document.getElementById('mBody').innerHTML=
+    '<div class="fld"><label>菜名</label><input id="dName" value="'+esc(dr.name)+'" placeholder="例如：番茄炒蛋"></div>'+
+    '<div class="fld"><label>菜品类型（点选，决定这道菜扮什么角色）</label><div class="chips" id="kindChips">'+DISH_KIND_PICK.map(function(k){return '<span class="chip'+(window._kindPick===k?' on':'')+'" data-kindpick="'+k+'">'+k+'</span>';}).join('')+'</div></div>'+
+    '<div class="fld"><label>餐次（可多选；都不选＝午餐晚餐通用）</label><div class="chips" id="tagChips">'+MEAL_PICK.map(function(t){return '<span class="chip'+(window._tagPick.indexOf(t)>=0?' on':'')+'" data-tag="'+t+'">'+t+'</span>';}).join('')+'</div></div>'+
+    '<div class="fld"><label>营养标签（可多选，两组视角）</label>'+
+      '<div class="ntitle">食物类别</div><div class="chips" id="nutriChips">'+NUTRI_CAT.map(function(x){return '<span class="chip nchip'+(dr.nutri.indexOf(x.k)>=0?' on':'')+'" data-ntag="'+x.k+'" title="'+x.desc+'">'+x.n+'</span>';}).join('')+'</div>'+
+      '<div class="ntitle">营养元素（营养师 / 健身视角）</div><div class="chips" id="nutriFitChips">'+NUTRI_FIT.map(function(x){return '<span class="chip nchip fit'+(dr.nutri.indexOf(x.k)>=0?' on':'')+'" data-ntag="'+x.k+'" title="'+x.desc+'">'+x.n+'</span>';}).join('')+'</div></div>'+
+    '<div class="fld"><label>主要食材（从食材库挑选；搜不到可新建并登记）</label>'+
+      '<div class="ingsel" id="ingSelChips"></div>'+
+      '<input id="dIngSearch" placeholder="输入食材名搜索食材库…" autocomplete="off">'+
+      '<div class="ingsel-sug" id="ingSelSug"></div>'+
+    '</div>'+
+    '<div class="fld"><label>制作时长（可留空）</label><input id="dTime" value="'+esc(dr.time||'')+'" placeholder="例如：5～10 分钟 / 提前准备"></div>'+
+    '<div class="fld"><label>备注</label><textarea id="dNote" placeholder="可留空">'+esc(dr.note||'')+'</textarea></div>';
+  document.getElementById('mDel').hidden=!d;
+  window._tagPick=(dr.tags||[]).filter(function(t){return MEAL_PICK.indexOf(t)>=0;});
+  var drKind=dr.kind||'主食';window._kindPick=DISH_KIND_PICK.indexOf(drKind)>=0?drKind:'主食';
+  window._nutriPick=dr.nutri.slice();window._ingPick=dr.ing.slice();
+  renderIngSel();
+  document.getElementById('mask').hidden=false;
+  toast('已把新食材带回菜品，确认后保存即可');
+}
+
 /* 弹窗 */
 function openDish(id){
   modalCtx={kind:'dish',id:id};
   var d=id?state.dishes.filter(function(x){return x.id===id;})[0]:null;
   document.getElementById('mTitle').textContent=d?'编辑菜品':'添加菜品';
-  var curTags=d?(d.tags||[d.type]):['早餐'];
-  window._tagPick=curTags.slice();
+  var curTags=d?(d.tags||[d.type]):[];
   var curNutri=d?nutriTags(d):[];
+  window._tagPick=curTags.filter(function(t){return MEAL_PICK.indexOf(t)>=0;});
   window._nutriPick=curNutri.slice();
-  var curCat=d?(d.cat||DISH_CATS[0]):DISH_CATS[0];
+  var curKind=d?dishKind(d):'主食';
+  window._kindPick=DISH_KIND_PICK.indexOf(curKind)>=0?curKind:'主食';
   document.getElementById('mBody').innerHTML=
     '<div class="fld"><label>菜名</label><input id="dName" value="'+esc(d?d.name:'')+'" placeholder="例如：番茄炒蛋"></div>'+
-    '<div class="fld"><label>菜品分类</label><select id="dCat">'+DISH_CATS.map(function(c){
-      return '<option value="'+c+'"'+(curCat===c?' selected':'')+'>'+c+'</option>';
-    }).join('')+'</select></div>'+
-    '<div class="fld"><label>餐次标签（可多选，决定进哪一餐）</label><div class="chips" id="tagChips">'+TYPES.map(function(t){
-      return '<span class="chip'+(curTags.indexOf(t)>=0?' on':'')+'" data-tag="'+t+'">'+t+'</span>';
+    '<div class="fld"><label>菜品类型（点选，决定这道菜扮什么角色）</label><div class="chips" id="kindChips">'+DISH_KIND_PICK.map(function(k){
+      return '<span class="chip'+(window._kindPick===k?' on':'')+'" data-kindpick="'+k+'">'+k+'</span>';
+    }).join('')+'</div></div>'+
+    '<div class="fld"><label>餐次（可多选；都不选＝午餐晚餐通用）</label><div class="chips" id="tagChips">'+MEAL_PICK.map(function(t){
+      return '<span class="chip'+(window._tagPick.indexOf(t)>=0?' on':'')+'" data-tag="'+t+'">'+t+'</span>';
     }).join('')+'</div></div>'+
     '<div class="fld"><label>营养标签（可多选，两组视角）</label>'+
       '<div class="ntitle">食物类别</div><div class="chips" id="nutriChips">'+NUTRI_CAT.map(function(x){
@@ -1561,10 +3368,16 @@ function openDish(id){
       '<div class="ntitle">营养元素（营养师 / 健身视角）</div><div class="chips" id="nutriFitChips">'+NUTRI_FIT.map(function(x){
         return '<span class="chip nchip fit'+(curNutri.indexOf(x.k)>=0?' on':'')+'" data-ntag="'+x.k+'" title="'+x.desc+'">'+x.n+'</span>';
       }).join('')+'</div></div>'+
-    '<div class="fld"><label>主要食材（用顿号或逗号分隔）</label><input id="dIng" value="'+esc(d?(d.ings||[]).join('、'):'')+'" placeholder="番茄、鸡蛋"></div>'+
+    '<div class="fld"><label>主要食材（从食材库挑选；搜不到可新建并登记）</label>'+
+      '<div class="ingsel" id="ingSelChips"></div>'+
+      '<input id="dIngSearch" placeholder="输入食材名搜索食材库…" autocomplete="off">'+
+      '<div class="ingsel-sug" id="ingSelSug"></div>'+
+    '</div>'+
     '<div class="fld"><label>制作时长（可留空）</label><input id="dTime" value="'+esc(d?d.time||'':'')+'" placeholder="例如：5～10 分钟 / 提前准备"></div>'+
     '<div class="fld"><label>备注</label><textarea id="dNote" placeholder="可留空">'+esc(d?d.note:'')+'</textarea></div>';
   document.getElementById('mDel').hidden=!d;
+  window._ingPick=d?(d.ings||[]).slice():[];
+  renderIngSel();
   document.getElementById('mask').hidden=false;
 }
 function openPick(i,meal,name){
@@ -1585,18 +3398,20 @@ function saveModal(){
   if(!modalCtx||modalCtx.kind!=='dish')return;
   var n=document.getElementById('dName').value.trim();
   if(!n){toast('菜名不能为空');return;}
-  var tags=window._tagPick&&window._tagPick.length?window._tagPick.slice():['主食'];
-  var t=tags[0];
+  /* 类型点选 → 内部 type；餐次只存 早餐/加餐，不选＝午晚通用（生成算法本来就按类型配午晚餐） */
+  var kind=(window._kindPick&&DISH_KIND_PICK.indexOf(window._kindPick)>=0)?window._kindPick:'主食';
+  var t=KIND_TO_TYPE[kind]||kind;
+  var tags=[t];
+  (window._tagPick||[]).forEach(function(m){if(MEAL_PICK.indexOf(m)>=0&&tags.indexOf(m)<0)tags.push(m);});
   var nutri=(window._nutriPick||[]).slice();
-  var cat=document.getElementById('dCat').value;
-  var ings=document.getElementById('dIng').value.split(/[、,，]/).map(function(x){return x.trim();}).filter(Boolean);
+  var ings=(window._ingPick||[]).slice();
   var note=document.getElementById('dNote').value.trim();
   var time=document.getElementById('dTime').value.trim();
   if(modalCtx.id){
     var d=state.dishes.filter(function(x){return x.id===modalCtx.id;})[0];
-    d.name=n;d.type=t;d.cat=cat;d.tags=tags;d.ings=ings;d.note=note;d.time=time;d.nutri=nutri;
+    d.name=n;d.type=t;d.kind=kind;d.tags=tags;d.ings=ings;d.note=note;d.time=time;d.nutri=nutri;
   }else{
-    state.dishes.push({id:nid(),name:n,type:t,cat:cat,tags:tags,ings:ings,note:note,time:time,nutri:nutri});
+    state.dishes.push({id:nid(),name:n,type:t,kind:kind,tags:tags,ings:ings,note:note,time:time,nutri:nutri});
   }
   save();closeModal();renderAll();toast('已保存');
 }
@@ -1641,6 +3456,16 @@ function cardDates(cid){
 }
 /* 新食材自动归类：按名字关键词猜大类；猜不到进「偶尔购买」 */
 var CATS10=['01 肉类与水产','02 蔬菜与豆制品','03 蛋奶类与早餐搭配','04 面包与谷物','05 日常主食','06 水果与鲜食蔬果','07 调味品与厨房材料','08 菌菇、干货与汤料','09 冷冻食品与半成品','10 方便食品与偶尔购买'];
+/* 分类显示统一名（2026-12-18 am 定稿）：10 类统一成 4 字纯类别名，风格一致。
+   只改显示层，底层 p.cat 值（含编号）原样保留，不动任何已存数据。 */
+var CAT_LABELS=['肉禽水产','蔬菜豆类','蛋奶乳品','面包谷物','米面主食','水果鲜蔬','调味用品','菌菇干货','冷冻食品','方便速食'];
+var CAT_LABEL_MAP={};
+CATS10.forEach(function(c,i){CAT_LABEL_MAP[c.replace(/^\d+\s*/,'')]=CAT_LABELS[i];});
+function catLabel(cat){
+  if(!cat)return '其他';
+  var base=String(cat).replace(/^\d+\s*/,'');
+  return CAT_LABEL_MAP[base]||base;
+}
 var CAT_HINTS=[
   ['04 面包与谷物','蛋糕|吐司|面包|麦片|燕麦|谷物|贝果|可颂'],
   ['03 蛋奶类与早餐搭配','鸡蛋|鸭蛋|鹌鹑蛋|皮蛋|蛋|酸奶|牛奶|奶酪|芝士|黄油|奶油|奶粉'],
@@ -1793,6 +3618,8 @@ document.getElementById('ppCancel').addEventListener('click',function(){ppAddDo(
 document.getElementById('ppGoto').addEventListener('click',function(){ppAddDo();document.getElementById('pantryMask').hidden=true;setTab('ingredients');});
 document.getElementById('ppGo').addEventListener('click',function(){ppAddDo();document.getElementById('pantryMask').hidden=true;genWeek();});
 document.getElementById('pantryMask').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
+document.getElementById('setClose').addEventListener('click',function(){document.getElementById('setMask').hidden=true;});
+document.getElementById('setMask').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
 /* 每周复盘 */
 function renderReview(){
   document.getElementById('reviewBox').innerHTML='<h4>每周复盘</h4>'+
@@ -1800,7 +3627,7 @@ function renderReview(){
     '<label>哪些菜品受欢迎？</label><input data-review="love" value="'+esc(state.review.love)+'" placeholder="例如：番茄炒蛋、莲藕排骨汤">'+
     '<label>下周采购和菜单怎么调整？</label><input data-review="next" value="'+esc(state.review.next)+'" placeholder="例如：少买叶菜，多备鸡蛋">';
 }
-function renderAll(){renderIngredients();renderDishes();renderFridge();renderWeek();renderShop();renderMode();renderSunday();renderReview();renderHead();}
+function renderAll(){renderIngredients();renderDishes();renderFridge();renderShelf();renderCuisine();renderScaleRules();renderWeek();renderShop();renderMode();renderSetHome();renderSunday();renderReview();renderHead();}
 function setTab(t){
   ['ingredients','dishes','fridge','week','shop'].forEach(function(x){document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)).hidden=(x!==t);});
   document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});
@@ -1809,15 +3636,43 @@ function setTab(t){
 
 document.addEventListener('click',function(e){
   var t=e.target;
+  /* 菜系生成区：删除自定义标签 → 选中 → 折叠 → 新增（顺序敏感：× 在 pill 内） */
+  var cx=t.closest('[data-cui-del]');if(cx){e.stopPropagation();var q=cx.dataset.cuiDel.split('|');cuiDel(q[0],q[1]);return;}
+  var cp=t.closest('[data-cui-pick]');if(cp){var q2=cp.dataset.cuiPick.split('|');cuiPick(q2[0],q2[1]);return;}
+  var ct=t.closest('[data-cui-toggle]');if(ct){cuiToggle(ct.dataset.cuiToggle);return;}
+  var ca=t.closest('[data-cui-add]');if(ca){cuiAdd(ca.dataset.cuiAdd);return;}
+  /* 菜单设置v2：首页入口 / 返回 / 档位 / 目标 / 高级（生成方式已删：模式由主页按钮决定） */
+  var sg=t.closest('[data-setgo]');if(sg){setSubPage(sg.dataset.setgo);return;}
+  if(t.closest('#setZhdBack')){setSubPage('');return;}
+  var bs=t.closest('[data-bfsw]');if(bs){var bk=bs.dataset.bfsw,cur=state.bfPref[bk]||'normal';state.bfPref[bk]=(cur==='off')?'normal':'off';save();rerenderSetKeepScroll();toast(bk+'早餐 · '+(state.bfPref[bk]==='off'?'不参与':'参与'));return;}
+  var lv=t.closest('[data-lv]');if(lv){var q3=lv.dataset.lv.split('|');cycleLv(q3[0],q3[1]);return;}
+  var gm=t.closest('[data-goalmode]');if(gm){setGoalMode(gm.dataset.goalmode);return;}
+  var bfp=t.closest('[data-bfpct]');if(bfp){var q4=bfp.dataset.bfpct.split('|');bfPctStep(q4[0],q4[1]==='+5'?5:-5);rerenderSetKeepScroll();return;}
+  var sp=t.closest('[data-scalepick]');if(sp){var q5=sp.dataset.scalepick.split('|');setScaleSolo(q5[0],q5[1]==='solo'?80:20);rerenderSetKeepScroll();return;}
+  if(t.closest('[data-bfpreset]')){bfPctReset();rerenderSetKeepScroll();toast('早餐比例已恢复默认');return;}
+  if(t.closest('[data-bfdone]')){save();toast('早餐比例已保存');return;}
+  var adv=t.closest('[data-adv]');if(adv){var ak=adv.dataset.adv;SET_ADV[ak]=!SET_ADV[ak];rerenderSetKeepScroll();return;}
+  /* 编辑模式：当天午餐模式切换 */
+  var lw=t.closest('[data-lswitch]');if(lw){switchDayLunchMode(+lw.dataset.lswitch);return;}
+  /* 精简重构：菜单二级入口 / 冰箱·货架切换 / 采购快捷跳转 */
+  var we=t.closest('[data-wentry]');if(we){setWeekEntry(we.dataset.wentry);return;}
+  var lo=t.closest('[data-loc]');if(lo){setLoc(lo.dataset.loc);return;}
+  var gt=t.closest('[data-goto]');if(gt){setTab(gt.dataset.goto);return;}
   var tb=t.closest('.tabs button');if(tb){setTab(tb.dataset.tab);return;}
+  var ddi=t.closest('[data-ddim]');if(ddi){state.dishDim=ddi.dataset.ddim;state.dishFilter='全部';save();renderDishes();return;}
   var df=t.closest('[data-dfilter]');if(df){state.dishFilter=df.dataset.dfilter;save();renderDishes();return;}
   var de=t.closest('[data-dedit]');if(de){openDish(de.dataset.dedit);return;}
   var fv=t.closest('[data-fav]');if(fv){var fd=state.dishes.filter(function(x){return x.id===fv.dataset.fav;})[0];if(fd){fd.fav=!fd.fav;save();renderDishes();toast(fd.fav?'已标为常做菜，生成菜单会优先用':'已取消常做菜');}return;}
   var dv=t.closest('[data-dview]');if(dv){state.dishView=dv.dataset.dview;save();renderDishes();return;}
   var tg=t.closest('[data-tag]');if(tg&&window._tagPick){
     var name=tg.dataset.tag,ix=window._tagPick.indexOf(name);
-    if(ix<0)window._tagPick.push(name);else if(window._tagPick.length>1)window._tagPick.splice(ix,1);
+    if(ix<0)window._tagPick.push(name);else window._tagPick.splice(ix,1);
     document.querySelectorAll('#tagChips .chip').forEach(function(b){b.classList.toggle('on',window._tagPick.indexOf(b.dataset.tag)>=0);});
+    return;
+  }
+  var kp=t.closest('[data-kindpick]');if(kp&&window._kindPick!==undefined){
+    window._kindPick=kp.dataset.kindpick;
+    document.querySelectorAll('#kindChips .chip').forEach(function(b){b.classList.toggle('on',b.dataset.kindpick===window._kindPick);});
     return;
   }
   var nt=t.closest('[data-ntag]');if(nt&&window._nutriPick){
@@ -1826,6 +3681,10 @@ document.addEventListener('click',function(e){
     document.querySelectorAll('#nutriChips .chip,#nutriFitChips .chip').forEach(function(b){b.classList.toggle('on',window._nutriPick.indexOf(b.dataset.ntag)>=0);});
     return;
   }
+  /* 主要食材库选择器：选食材 / 移除 / 新建并登记 */
+  var ia=t.closest('[data-ingadd]');if(ia){ingSelAdd(ia.dataset.ingadd);return;}
+  var ir=t.closest('[data-ingrm]');if(ir){ingSelRm(+ir.dataset.ingrm);return;}
+  var inw=t.closest('[data-ingnew]');if(inw){newIngFromDish(inw.dataset.ingnew);return;}
   var catH=t.closest('[data-cat]');if(catH){var ck=catH.dataset.cat;if(!state.ingOpen)state.ingOpen={};state.ingOpen[ck]=!state.ingOpen[ck];save();renderIngredients();return;}
   var igR=t.closest('[data-igren]');if(igR){openIngRename(igR.dataset.igren);return;}
   var igN=t.closest('[data-ignut]');if(igN){openIngRename(igN.dataset.ignut);return;}
@@ -1834,6 +3693,7 @@ document.addEventListener('click',function(e){
   var igH=t.closest('.igfront');if(igH&&state.ingEdit&&!t.closest('button')){var wrap=igH.closest('.igwrap');if(wrap)wrap.classList.toggle('swiped');return;}
   var iv=t.closest('[data-ingview]');if(iv){state.ingView=iv.dataset.ingview;if(state.ingView==='edit')state.ingOpen={};save();renderIngredients();return;}
   var ac=t.closest('[data-addcat]');if(ac){state.ingAddCat=ac.dataset.addcat;save();renderIngredients();return;}
+  var icn=t.closest('[data-ingcatnav]');if(icn){state.ingCatNav=icn.dataset.ingcatnav||'';save();renderIngredients();return;}
   var igo=t.closest('[data-igopen]');if(igo){openIngRename(igo.dataset.igopen);return;}
   var icc=t.closest('[data-igcat]');if(icc){window._igCatPick=icc.dataset.igcat;document.querySelectorAll('#igCatChips .chip').forEach(function(b){b.classList.toggle('on',b.dataset.igcat===window._igCatPick);});return;}
   var mo=t.closest('[data-mdopen]');if(mo){openMealDay();return;}
@@ -1846,9 +3706,68 @@ document.addEventListener('click',function(e){
     var ip=state.pantry.filter(function(x){return x.id===ih.dataset.ihave;})[0];
     if(ip){ip.status=(ip.status==='have'?'':'have');save();renderIngredients();renderFridge();renderShop();renderMode();if(!document.getElementById('pantryMask').hidden)ppRender();toast(ip.status==='have'?'已加入现有食材：'+ip.name:'已移出现有食材：'+ip.name);}return;
   }
-  var st=t.closest('[data-status]');if(st){var a=st.dataset.status.split(':'),p=state.pantry.filter(function(x){return x.id===a[0];})[0];p.status=(p.status===a[1]?'':a[1]);save();renderIngredients();renderFridge();renderShop();renderMode();return;}
-  var wm=t.closest('[data-wmode]');if(wm){setMode(wm.dataset.wmode);return;}
+  /* 冰箱分区清单：点区域卡片进详情 */
+  var zc=t.closest('[data-zone]');if(zc){openZoneDetail(zc.dataset.zone);return;}
+  /* 区域页：建议卡折叠 / 展开 */
+  var sa=t.closest('[data-sugadd]');if(sa){sugAdd(sa.dataset.sugadd);return;}
+  var sg=t.closest('[data-sugtoggle]');if(sg){sugExpanded=!sugExpanded;renderSugBox();return;}
+  var pk=t.closest('[data-pickid]');if(pk){pickAdd(pk.dataset.pickid);return;}
+  /* 区域页：点食材行 → 食材详情卡（长按由 pointer 事件单独处理，见下） */
+  var zi=t.closest('[data-zitem]');if(zi){if(window.__zLongFired){window.__zLongFired=false;return;}openDetailCard(zi.dataset.zitem);return;}
+  /* 详情卡：编辑 / 移动位置 / 删除 */
+  var de=t.closest('[data-dtedit]');if(de){openItemCard(de.dataset.dtedit);return;}
+  var dm=t.closest('[data-dtmove]');if(dm){openItemCard(dm.dataset.dtmove);setTimeout(function(){var s=document.querySelector('#itemBody [data-iloc]');if(s)s.focus();},80);return;}
+  var dd=t.closest('[data-dtdel]');if(dd){
+    var dp=state.pantry.filter(function(x){return x.id===dd.dataset.dtdel;})[0];
+    if(dp&&confirm('把「'+dp.name+'」从冰箱移除？（食材保留在库，清空数量与日期）')){
+      dp.qty='';dp.prodDate='';dp.expDays='';dp.expDate='';dp.note='';dp.expMode='';
+      state.fridge[dp.id]='';save();document.getElementById('detailMask').hidden=true;
+      renderZoneList();renderFridge();renderIngredients();renderShop();toast('已移除：'+dp.name);
+    }return;
+  }
+  /* 单品卡：到期三选一 / 移除 / 关闭 */
+  var im=t.closest('[data-imode]');if(im){
+    var nm=im.dataset.imode;
+    if(itemOpenId==='new'){
+      if(newItemVals){var hv0=harvestItemFields();Object.keys(hv0).forEach(function(k){if(k!=='expMode')newItemVals[k]=hv0[k];});
+        newItemVals.expMode=(newItemVals.expMode===nm?'':nm);}
+      renderItemCard();
+    }else{
+      var ip2=state.pantry.filter(function(x){return x.id===itemOpenId;})[0];
+      if(ip2){var hv1=harvestItemFields();Object.keys(hv1).forEach(function(k){
+          if(k==='name'){var tv=(hv1[k]||'').trim();if(tv)ip2.name=tv;}
+          else if(k!=='expMode')ip2[k]=hv1[k];});
+        ip2.expMode=(ip2.expMode===nm?'':nm);save();renderItemCard();syncFridge();}
+    }
+    return;}
+  var ir=t.closest('[data-iremove]');if(ir){
+    var rp=state.pantry.filter(function(x){return x.id===ir.dataset.iremove;})[0];
+    if(rp&&confirm('把「'+rp.name+'」从这里移除？（食材保留在库，清空数量与日期）')){
+      rp.qty='';rp.prodDate='';rp.expDays='';rp.expDate='';rp.note='';rp.expMode='';
+      state.fridge[rp.id]='';save();document.getElementById('itemMask').hidden=true;
+      renderZoneList();renderFridge();renderIngredients();renderShop();toast('已移除：'+rp.name);
+    }return;
+  }
+  /* 冰箱大分类：冷藏室 / 冷冻室 收起展开 */
+  var fz=t.closest('[data-fold]');if(fz){var zk2=fz.dataset.fold;zoneFold[zk2]=!zoneFold[zk2];renderFridge();return;}
+  /* 单品食材卡：展开 / 到期三选一 / 移除 */
+  var fo=t.closest('[data-fcopen]');if(fo){var fid=fo.dataset.fcopen;fcardOpen[fid]=!fcardOpen[fid];renderFridge();return;}
+  var fm=t.closest('[data-fcmode]');if(fm){var ma=fm.dataset.fcmode.split(':'),mp=state.pantry.filter(function(x){return x.id===ma[0];})[0];
+    if(mp){mp.expMode=(mp.expMode===ma[1]?'':ma[1]);save();syncFridge();}return;}
+  var fd2=t.closest('[data-fcdel]');if(fd2){var dp=state.pantry.filter(function(x){return x.id===fd2.dataset.fcdel;})[0];
+    if(dp&&confirm('从冰箱移除「'+dp.name+'」？（食材本身保留，日期清空）')){dp.status='';dp.qty='';dp.prodDate='';dp.expDays='';dp.expDate='';dp.note='';dp.expMode='';delete fcardOpen[dp.id];save();renderFridge();renderIngredients();renderShop();toast('已从冰箱移除：'+dp.name);}return;}
+  var st=t.closest('[data-status]');if(st){var a=st.dataset.status.split(':'),p=state.pantry.filter(function(x){return x.id===a[0];})[0];p.status=(p.status===a[1]?'':a[1]);save();renderIngredients();syncFridge();renderShop();renderMode();return;}
   var bs=t.closest('[data-bswap]');if(bs){swapBreakfast(+bs.dataset.bswap);return;}
+  var wd=t.closest('[data-wdel]');if(wd){var q=wd.dataset.wdel.split(':');wDel(+q[0],q[1],+q[2]);return;}
+  var wa=t.closest('[data-wadd]');if(wa){var q2=wa.dataset.wadd.split(':');wAddOpen(+q2[0],q2[1]);return;}
+  var wp=t.closest('[data-wpick]');if(wp){
+    var addD=state.dishes.filter(function(x){return x.id===wp.dataset.wpick;})[0];
+    if(addD&&modalCtx&&modalCtx.kind==='wadd'){
+      var day=state.week[modalCtx.i],arr=day[modalCtx.key]=day[modalCtx.key]||[];
+      if(arr.indexOf(addD.name)<0)arr.push(addD.name);
+      state.genInfo=null;save();closeModal();renderWeek();renderShop();toast('已添加：'+addD.name);
+    }return;
+  }
   var ml=t.closest('[data-meal]');if(ml){var b=ml.dataset.meal.split(':');openPick(+b[0],b[1],b[2]);return;}
   var pk=t.closest('[data-pick]');if(pk){
     var d=state.dishes.filter(function(x){return x.id===pk.dataset.pick;})[0];
@@ -1870,14 +3789,28 @@ document.addEventListener('click',function(e){
   }
   var ac=t.closest('[data-act]');if(ac){act(ac.dataset.act);}
 });
+/* 按指定模式生成：随机菜单直接出，食材菜单先弹现有食材确认。
+   覆盖确认通过后才切模式，取消时不改变当前模式。 */
+function genWithMode(m){
+  if(state.week&&state.week.some(function(d){return (d.breakfast||[]).length||(d.lunch||[]).length||(d.dinner||[]).length;})){
+    if(!confirm('重新生成会覆盖本周菜单（包括手动改过的菜），继续吗？'))return;
+  }
+  menuEditing=false;
+  setMode(m);
+  openPantryPick();
+}
 function act(a){
   switch(a){
     case 'ingadd-open':openIngAdd();break;
     case 'mying-add':addMyIngredient();break;
     case 'dish-gen':genDish();break;
     case 'dish-add':openDish(null);break;
-    case 'gen-week':openPantryPick();break;
-    case 'clear-week':if(confirm('清空本周菜单？')){state.week=null;state.bought={};state.boughtPrev={};state.genInfo=null;save();renderWeek();renderShop();renderMode();toast('已清空');}break;
+    case 'gen-random':genWithMode('random');break;
+    case 'gen-fridge':genWithMode('fridge');break;
+    case 'gen-week':genWithMode(state.weekMode==='random'?'random':'fridge');break;
+    case 'gen-setting':openSetPage();break;
+    case 'wedit-done':menuEditing=false;renderWeek();toast('已退出编辑模式');break;
+    case 'clear-week':if(confirm('清空本周菜单？')){state.week=null;state.bought={};state.boughtPrev={};state.genInfo=null;menuEditing=false;save();renderWeek();renderShop();renderMode();toast('已清空');}break;
     case 'gen-shop':renderShop();toast('已按当前菜单和库存更新');break;
     case 'fridge-reset':if(confirm('清空所有库存标记？（冰箱位置保留）')){state.pantry.forEach(function(p){p.status='';});state.bought={};state.boughtPrev={};save();renderIngredients();renderFridge();renderShop();renderMode();toast('已清空标记');}break;
   }
@@ -1885,10 +3818,35 @@ function act(a){
 document.getElementById('ingSearch').addEventListener('input',renderIngredients);
 document.getElementById('myIngInput').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addMyIngredient();}});
 document.getElementById('fridgeSearch').addEventListener('input',renderFridge);
+/* 规模概率滑块：实时存值；不重绘整个 box（否则拖动被打断），只更新本行文字 */
+document.addEventListener('input',function(e){
+  var sr=e.target.closest?e.target.closest('[data-scalerange]'):null;if(!sr)return;
+  var meal=sr.dataset.scalerange,val=Math.max(0,Math.min(100,parseInt(sr.value,10)||0));
+  if(!state.scaleRules)state.scaleRules={};if(!state.scaleRules[meal])state.scaleRules[meal]={};
+  state.scaleRules[meal].solo=val;save();
+  var row=sr.closest('[data-scale]');
+  if(row){
+    var cards=row.querySelectorAll('.sc-card');
+    if(cards.length===2){
+      cards[0].classList.toggle('on',val>=50);
+      cards[1].classList.toggle('on',val<50);
+      var p0=cards[0].querySelector('.sc-pct'),p1=cards[1].querySelector('.sc-pct');
+      if(p0)p0.textContent=val+'%';if(p1)p1.textContent=(100-val)+'%';
+    }
+  }
+});
 document.addEventListener('change',function(e){
   var el=e.target;
+  /* 单品卡日期区字段：改完自动存，保持展开不重绘整块 */
+  var ff=el.closest?el.closest('[data-fcfield]'):null;
+  if(ff){var fa=ff.dataset.fcfield.split(':'),fp=state.pantry.filter(function(x){return x.id===fa[0];})[0];
+    if(fp){fp[fa[1]]=el.value;if(fa[1]==='qty'&&String(el.value||'').trim())markHave(fp.id);save();syncFridge();}return;}
   var ls=el.closest?el.closest('[data-loc]'):null;
   if(ls){state.fridge[ls.dataset.loc]=ls.value;save();renderFridge();return;}
+  var zl=el.closest?el.closest('[data-zloc]'):null;
+  if(zl){state.fridge[zl.dataset.zloc]=zl.value;if(zl.value)markHave(zl.dataset.zloc);save();syncFridge();toast('已移动位置');return;}
+  var il=el.closest?el.closest('[data-iloc]'):null;
+  if(il){state.fridge[il.dataset.iloc]=il.value;if(il.value)markHave(il.dataset.iloc);save();syncFridge();toast('已改存放位置');return;}
   var su=el.closest?el.closest('[data-sun]'):null;
   if(su){state.sunday[+su.dataset.sun]=su.checked;save();renderSunday();return;}
   var rv=el.closest?el.closest('[data-review]'):null;
@@ -1897,16 +3855,124 @@ document.addEventListener('change',function(e){
 document.getElementById('mCancel').onclick=closeModal;
 document.getElementById('mSave').onclick=saveModal;
 document.getElementById('mDel').onclick=function(){if(modalCtx&&modalCtx.kind==='dish')delDish(modalCtx.id);};
+document.getElementById('zoneClose').addEventListener('click',function(){document.getElementById('zoneMask').hidden=true;zoneOpenKey='';renderFridge();});
+document.getElementById('zoneMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;zoneOpenKey='';}});
+document.getElementById('zoneAddBtn').addEventListener('click',function(){var c=document.getElementById('zoneAddChoose');c.hidden=!c.hidden;});
+document.getElementById('zoneNewBtn').addEventListener('click',openItemNew);
+document.getElementById('zonePickBtn').addEventListener('click',function(){
+  document.getElementById('zoneAddChoose').hidden=true;
+  document.getElementById('pickSearch').value='';
+  renderPickList();document.getElementById('pickMask').hidden=false;
+});
+document.getElementById('pickClose').addEventListener('click',function(){document.getElementById('pickMask').hidden=true;});
+document.getElementById('pickMask').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
+document.getElementById('pickSearch').addEventListener('input',renderPickList);
+/* 图标字符输入 → 实时预览（留空回到自动 emoji） */
+document.getElementById('itemBody').addEventListener('input',function(e){
+  if(!e.target||e.target.id!=='itIconInput')return;
+  var pv=document.getElementById('itIconPrev');if(!pv)return;
+  var v=(e.target.value||'').trim();
+  pv.textContent=v||autoEmoji((document.querySelector('#itemBody [data-ifield="name"]')||{}).value||'');
+});
+function saveItemCard(){
+  var vals={};
+  document.querySelectorAll('#itemBody [data-ifield]').forEach(function(el){vals[el.dataset.ifield]=el.value;});
+  if(itemOpenId==='new'){
+    var name=(vals.name||'').trim();
+    if(!name){toast('先填食材名字');return;}
+    var id=nid();
+    state.pantry.push({id:id,name:name,cat:'',sub:'',grade:'B',status:'have',
+      qty:vals.qty||'',icon:(vals.icon||'').trim()||autoEmoji(name),expMode:(newItemVals&&newItemVals.expMode)||'',prodDate:vals.prodDate||'',expDays:vals.expDays||'',expDate:vals.expDate||'',note:vals.note||''});
+    if(zoneOpenKey)state.fridge[id]=zoneOpenKey;
+    newItemVals=null;itemOpenId='';
+    save();document.getElementById('itemMask').hidden=true;
+    syncFridge();renderIngredients();renderShop();renderMode();
+    toast('已新建并加入：'+name);
+    return;
+  }
+  var p=state.pantry.filter(function(x){return x.id===itemOpenId;})[0];if(!p)return;
+  document.querySelectorAll('#itemBody [data-ifield]').forEach(function(el){
+    var f=el.dataset.ifield;
+    if(f==='name'){var v=(el.value||'').trim();if(v)p.name=v;}
+    else if(f==='icon'){p.icon=(el.value||'').trim()||autoEmoji(p.name);}
+    else p[f]=el.value;
+  });
+  /* 方案A 补漏：分区格里通过单品卡填了数量 = 算有库存（这条路径上次没挂 markHave） */
+  if(String(p.qty||'').trim())markHave(p.id);
+  save();document.getElementById('itemMask').hidden=true;
+  syncFridge();renderIngredients();renderShop();renderMode();
+  if(!document.getElementById('detailMask').hidden)renderDetailCard();
+  toast('已保存：'+p.name);
+}
+document.getElementById('itemClose').addEventListener('click',function(){document.getElementById('itemMask').hidden=true;window.__zLongFired=false;newItemVals=null;if(itemOpenId==='new')itemOpenId='';});
+document.getElementById('itemMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;newItemVals=null;if(itemOpenId==='new')itemOpenId='';}});
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='itemSave')saveItemCard();});
+/* 详情卡：返回 / 点遮罩关闭 */
+document.getElementById('detailBack').addEventListener('click',function(){document.getElementById('detailMask').hidden=true;});
+document.getElementById('detailMask').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
+/* 长按食材行（>500ms）→ 直接弹编辑表单；短按仍由 click 委托进详情卡 */
+(function(){
+  var timer=null,moved=false,sx=0,sy=0;
+  document.addEventListener('pointerdown',function(e){
+    var row=e.target.closest?e.target.closest('#zoneList [data-zitem]'):null;
+    if(!row||e.button>0)return;
+    moved=false;sx=e.clientX;sy=e.clientY;
+    var id=row.dataset.zitem;
+    timer=setTimeout(function(){
+      if(moved)return;
+      window.__zLongFired=true;
+      setTimeout(function(){window.__zLongFired=false;},800);
+      openItemCard(id);
+    },500);
+  });
+  document.addEventListener('pointermove',function(e){
+    if(timer&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8)){moved=true;clearTimeout(timer);timer=null;}
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+    document.addEventListener(ev,function(){if(timer){clearTimeout(timer);timer=null;}});
+  });
+})();
+/* 长按每周菜单某一天（>500ms）→ 进入编辑模式（跟日历清单同一套手感）；平时是干净清单，无操作按钮 */
+(function(){
+  var timer=null,moved=false,sx=0,sy=0;
+  document.addEventListener('pointerdown',function(e){
+    var card=e.target.closest?e.target.closest('#weekWrap .wcard'):null;
+    if(!card||e.button>0)return;
+    /* 已显示的操作按钮上不触发长按 */
+    if(e.target.closest('button,.wcdel'))return;
+    moved=false;sx=e.clientX;sy=e.clientY;
+    timer=setTimeout(function(){
+      if(moved)return;
+      window.__menuLongFired=true;
+      setTimeout(function(){window.__menuLongFired=false;},800);
+      if(!menuEditing){menuEditing=true;renderWeek();toast('已进入编辑模式：换 / × 删 / ＋ 加');}
+    },500);
+  });
+  document.addEventListener('pointermove',function(e){
+    if(timer&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8)){moved=true;clearTimeout(timer);timer=null;}
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+    document.addEventListener(ev,function(){if(timer){clearTimeout(timer);timer=null;}});
+  });
+})();
 document.getElementById('iaCancel').addEventListener('click',function(){document.getElementById('ingAddMask').hidden=true;});
 document.getElementById('iaDone').addEventListener('click',function(){document.getElementById('ingAddMask').hidden=true;});
 document.getElementById('ingAddMask').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
-document.getElementById('ingEditBtn').addEventListener('click',function(){
+var _ingEditBtn=document.getElementById('ingEditBtn');
+if(_ingEditBtn)_ingEditBtn.addEventListener('click',function(){
   state.ingEdit=!state.ingEdit;if(!state.ingEdit)document.querySelectorAll('.igwrap').forEach(function(w){w.classList.remove('swiped');});
   save();renderIngredients();toast(state.ingEdit?'管理食材：左滑食材行可改名/营养/删除':'已退出管理');
 });
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='dIngSearch')renderIngSug();
+});
 document.getElementById('igSave').addEventListener('click',saveIngRename);
-document.getElementById('igCancel').addEventListener('click',function(){document.getElementById('ingMask').hidden=true;igEditId=null;});
-document.getElementById('ingMask').addEventListener('click',function(e){if(e.target===this){this.hidden=true;igEditId=null;}});
+function closeIngMask(){
+  document.getElementById('ingMask').hidden=true;igEditId=null;igNutPick=[];
+  if(_ingFromDish&&window._dishDraft){_ingFromDish=false;restoreDishDraft();}
+}
+document.getElementById('igCancel').addEventListener('click',closeIngMask);
+document.getElementById('ingMask').addEventListener('click',function(e){if(e.target===this)closeIngMask();});
 /* 左滑手势：编辑模式下按住食材行左滑露出改名/删除 */
 (function(){
   var sx=0,sy=0,cur=null;
@@ -1923,6 +3989,15 @@ document.getElementById('ingMask').addEventListener('click',function(e){if(e.tar
 document.getElementById('mask').addEventListener('click',function(e){if(e.target===this)closeModal();});
 
 state=load();renderAll();setTab('ingredients');save();
+/* 测试钩子：只读暴露内部函数/状态，供自动化验证生成是否真读新偏好 */
+window.__T={
+  get state(){return state;},
+  openSetPage:openSetPage,setSubPage:setSubPage,cycleLv:cycleLv,setGoalMode:setGoalMode,renderSetHome:renderSetHome,renderSetDetail:renderSetDetail,
+  genWeek:genWeek,genBreakfast:genBreakfast,dishFlavor:dishFlavor,ruleScoreOf:function(){return null;},
+  drawBfType:drawBfType,BF_TYPE_DEF:BF_TYPE_DEF,LV_NAME:LV_NAME,
+  bfPctStep:bfPctStep,bfPctReset:bfPctReset,
+  setScaleSolo:setScaleSolo,scaleRulesHTML:scaleRulesHTML
+};
 })();
 </script>
 </body>
